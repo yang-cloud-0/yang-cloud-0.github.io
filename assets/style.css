@@ -395,6 +395,10 @@ footer a { text-underline-offset: 3px }
 @media (max-width: 640px) {
   .stream-grid { grid-template-columns: minmax(0, 1fr) }
 }
+@media (max-width: 560px) {
+  .honors-strip ul { grid-template-columns: minmax(0, 1fr); gap: 2px }
+  .honors-strip li { font-size: 11.5px }
+}
 @media (max-width: 680px) {
   .wrap { width: calc(100% - 32px) }
   nav .wrap { min-height: 0; flex-wrap: wrap; gap: 0; padding-top: 7px; position: relative; padding-right: 52px }
