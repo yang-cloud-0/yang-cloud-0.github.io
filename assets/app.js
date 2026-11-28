@@ -89,9 +89,9 @@ updateThemeButton();
 /* ---------- game preview dock ---------- */
 (function(){
   var dock=$('#game-dock'), trigger=$('.game-trigger',dock), preview=$('#game-preview');
-  // 首屏不再自动弹出游戏预览，避免遮挡“项目亮点”卡片；鼠标悬停或点按钮仍会展开
+  // 进入页面时先展示约 2.6 秒游戏预览，随后自动收进右侧竖排按钮；悬停或点击仍可展开
   var intro=false;
-  var hovered=false, expanded=false, introTimer;
+  var hovered=false, expanded=false, showTimer, hideTimer;
 
   function update(){
     var visible=intro||hovered||expanded;
@@ -99,7 +99,7 @@ updateThemeButton();
     preview.hidden=!visible;
   }
   function close(){
-    clearTimeout(introTimer);
+    clearTimeout(showTimer);clearTimeout(hideTimer);
     intro=hovered=expanded=false;
     update();
   }
@@ -138,7 +138,12 @@ updateThemeButton();
     }
   });
   preview.addEventListener('click',close);
-  if(intro)introTimer=setTimeout(function(){intro=false;update();},1600);
+  if(!reduce&&matchMedia('(min-width:881px)').matches){
+    showTimer=setTimeout(function(){
+      intro=true;update();
+      hideTimer=setTimeout(function(){intro=false;update();},2600);
+    },350);
+  }
   update();
 })();
 
