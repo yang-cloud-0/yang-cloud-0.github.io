@@ -431,7 +431,7 @@ footer a { text-underline-offset: 3px }
   .hero-aside ul { grid-template-columns: 1fr; gap: 10px }
   .hero-stream { order: 3 }
   .hero-aside h3 { font-size: 19.5px; margin-bottom: 12px }
-  .hero-aside li { font-size: 13.3px; line-height: 1.68 }
+  .hero-aside li { font-size: 13.3px; line-height: 1.68; min-height: 0 }
   .honors-strip { grid-template-columns: minmax(0, 1fr); padding: 0 0 12px }
   .honors-strip ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 10px }
   .honors-strip li { padding: 3px 5px; font-size: 12px; overflow-wrap: anywhere }
