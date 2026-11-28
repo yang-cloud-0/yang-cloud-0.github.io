@@ -6,14 +6,14 @@
 <title>郭朝阳 · 个人主页</title>
 <meta name="description" content="郭朝阳的个人主页：Java 后端 / AI Agent 应用开发实习求职。项目附交互演示（基于仓库真实测试与评测输出），均可通过 GitHub 提交记录核实。">
 <link rel="icon" href="assets/img/lr-icon.png">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#projects">跳到项目</a>
 <div id="progress" aria-hidden="true"></div>
 <nav aria-label="站内导航"><div class="wrap">
   <a class="brand" href="#top"><span class="seal" aria-hidden="true">郭</span>郭朝阳</a>
-  <div class="links"><a href="#projects">项目演示</a><a href="#games">游戏作品</a><a href="#about">教育与技能</a><a href="#contact">联系</a></div>
+  <div class="links"><a href="#projects">AI 项目</a><a href="#practice">工程实践</a><a href="#games">游戏作品</a><a href="#about">教育技能</a><a href="#contact">联系</a></div>
   <button id="themeBtn" type="button" aria-label="深色模式" aria-pressed="false" title="切换深浅色">◐</button>
 </div></nav>
 
@@ -27,6 +27,7 @@
       <div class="btns">
         <a class="btn primary" href="#projects">查看项目演示</a>
         <a class="btn" href="https://github.com/yang-cloud-0" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://gitee.com/sky_gcy" target="_blank" rel="noopener">Gitee</a>
         <a class="btn plain" href="mailto:13013806823@163.com">邮件联系</a>
       </div>
     </div>
@@ -41,10 +42,10 @@
       </div>
     </a>
     <dl class="stats" aria-label="作品统计">
-      <div class="stat"><dd>4</dd><dt>交互演示</dt></div>
+      <div class="stat"><dd>7</dd><dt>交互演示</dt></div>
       <div class="stat"><dd>2</dd><dt>可玩游戏</dt></div>
-      <div class="stat"><dd>7</dd><dt>收录仓库</dt></div>
-      <div class="stat"><dd>99</dd><dt>次提交 <small>截至 2026.11.28</small></dt></div>
+      <div class="stat"><dd>7</dd><dt>GitHub 收录仓库</dt></div>
+      <div class="stat"><dd>99</dd><dt>GitHub 提交 <small>截至 2026.11.28</small></dt></div>
     </dl>
   </div>
 </header>
@@ -89,19 +90,104 @@
   </div>
   <noscript><p>启用 JavaScript 可筛选项目和运行演示。<a href="https://github.com/yang-cloud-0?tab=repositories">浏览 GitHub 源码</a></p></noscript>
 
-  <h3 class="secondary-title">学习记录</h3>
-  <div class="grid mini">
-    <article class="card">
-      <h3>Vue3 商城练习</h3>
-      <p class="one">学习 Vue3 时跟做的商城项目：Vite 工程、布局与一级导航渲染、吸顶导航、Pinia 管理导航数据、首页结构拆分。</p>
-      <div class="tags"><span class="tag">Vue 3</span><span class="tag">Vite</span><span class="tag">Pinia</span></div>
-      <div class="card-actions">
-        <a href="https://github.com/yang-cloud-0/Vue3_study" target="_blank" rel="noopener">仓库</a>
-        <a href="https://github.com/yang-cloud-0/Vue3_study/commits" target="_blank" rel="noopener">13 次提交</a>
-        <span>2025-07-15</span>
-      </div>
-    </article>
+</div></section>
+
+<section id="practice"><div class="wrap">
+  <div class="section-head">
+    <div><h2>工程实践</h2><p class="sub">三个早期手写项目。用浏览器示例操作关键功能，再看原始实现。</p></div>
+    <a class="btn" href="https://gitee.com/sky_gcy" target="_blank" rel="noopener">Gitee · sky_gcy</a>
   </div>
+  <div id="practice-showcase" v-cloak>
+    <div class="practice-grid">
+      <article v-for="project in projects" :key="project.id" class="card practice-card">
+        <div class="practice-cover" :class="project.id">
+          <span>{{ project.area }}</span>
+          <strong>{{ project.focus }}</strong>
+        </div>
+        <div class="practice-content">
+          <h3>{{ project.title }}</h3>
+          <p class="one">{{ project.summary }}</p>
+          <div class="tags"><span v-for="tag in project.tags" :key="tag" class="tag">{{ tag }}</span></div>
+          <div class="card-actions">
+            <button type="button" class="btn demo" @click="open(project)">交互演示</button>
+            <a :href="project.repo" target="_blank" rel="noopener">Gitee 源码</a>
+            <a v-if="project.github" :href="project.github" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <dialog id="practice-dialog" ref="dialog" aria-labelledby="practice-title" @click.self="$refs.dialog.close()">
+      <div class="dhead"><h3 id="practice-title">{{ active?.title }}</h3><button type="button" class="x" aria-label="关闭" @click="$refs.dialog.close()">×</button></div>
+      <div v-if="active" class="dbody">
+        <p class="practice-note">{{ active.note }} 数据仅在当前浏览器演示中使用。</p>
+
+        <div v-if="active.id === 'mall'" class="sandbox">
+          <div class="sandbox-panel">
+            <h4>选择杯子规格</h4>
+            <div class="choice-row" role="group" aria-label="商品规格">
+              <button v-for="sku in skus" :key="sku.id" type="button" class="btn" :aria-pressed="selectedSku === sku.id" @click="selectedSku = sku.id">{{ sku.label }} · ¥{{ sku.price }}</button>
+            </div>
+            <button type="button" class="btn demo" @click="changeQuantity(selectedSku, 1)">加入购物车</button>
+          </div>
+          <div class="sandbox-panel">
+            <h4>购物车</h4>
+            <p v-if="!cart.length" class="practice-note">购物车为空。</p>
+            <div v-for="item in cart" :key="item.id" class="sandbox-line">
+              <span>{{ item.label }} · ¥{{ item.price }}</span>
+              <div class="choice-row">
+                <button type="button" class="qty" :aria-label="'减少' + item.label + '数量'" @click="changeQuantity(item.id, -1)">−</button>
+                <span>{{ item.quantity }}</span>
+                <button type="button" class="qty" :aria-label="'增加' + item.label + '数量'" @click="changeQuantity(item.id, 1)">+</button>
+              </div>
+            </div>
+            <p class="box-result" aria-live="polite">{{ cartCount }} 件 · 合计 <strong>¥{{ cartTotal }}</strong></p>
+          </div>
+        </div>
+
+        <div v-else-if="active.id === 'news'" class="sandbox">
+          <div class="sandbox-panel">
+            <h4>文章列表</h4>
+            <label class="filter-field">分类
+              <select v-model="articleCategory"><option value="">全部</option><option v-for="category in articleCategories" :key="category">{{ category }}</option></select>
+            </label>
+            <div v-for="article in filteredArticles" :key="article.title" class="sandbox-line">
+              <span>{{ article.title }}</span><span class="tag">{{ article.state }}</span>
+            </div>
+          </div>
+          <div class="sandbox-panel">
+            <h4>筛选结果 · 状态统计</h4>
+            <div v-for="entry in articleStats" :key="entry.label" class="chart-row">
+              <span>{{ entry.label }}</span>
+              <div class="chart-track" aria-hidden="true"><div :style="{ width: entry.width + '%' }"></div></div>
+              <strong>{{ entry.count }}</strong>
+            </div>
+            <p class="box-result" aria-live="polite">当前分类共 {{ filteredArticles.length }} 篇</p>
+          </div>
+        </div>
+
+        <div v-else class="sandbox">
+          <div class="sandbox-panel">
+            <h4>菜品列表</h4>
+            <div v-for="dish in dishes" :key="dish.name" class="sandbox-line">
+              <span>{{ dish.name }} <span class="tag">{{ dish.enabled ? '售卖中' : dish.inSet ? '套餐关联' : '已停售' }}</span></span>
+              <button type="button" class="btn" :aria-label="'尝试删除' + dish.name" @click="removeDish(dish)">尝试删除</button>
+            </div>
+            <button type="button" class="btn plain" @click="resetDishes">重置列表</button>
+          </div>
+          <div class="sandbox-panel">
+            <h4>删除校验</h4>
+            <code>DELETE /admin/dish</code>
+            <ol class="dish-rules"><li>确认菜品已停售</li><li>确认未被套餐关联</li><li>通过后删除菜品和口味记录</li></ol>
+            <p class="box-result" aria-live="polite">{{ dishResult }}</p>
+          </div>
+        </div>
+
+        <p class="practice-source"><a :href="active.source" target="_blank" rel="noopener">对照 Gitee 源码 · {{ active.sourceLabel }}</a></p>
+      </div>
+    </dialog>
+  </div>
+  <noscript><p>启用 JavaScript 后可运行浏览器演示。</p></noscript>
 </div></section>
 
 <section id="games"><div class="wrap">
@@ -199,6 +285,7 @@
 </dialog>
 <script src="assets/vendor/vue.global.prod.js" defer></script>
 <script src="assets/projects.js" defer></script>
+<script src="assets/practice.js" defer></script>
 <script src="assets/app.js?v=2" defer></script>
 </body>
 </html>
