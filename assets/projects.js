@@ -108,9 +108,9 @@ const projects = [
     "description": "员工提交 IT 工单，大模型判断分类、优先级并推荐处理坐席，坐席在网页工作台实时看到新单并领取；超过 SLA 的工单自动升级。",
     "tags": ["Java 17", "Spring Boot 3.4", "Spring Security + JWT", "MyBatis-Plus", "MySQL", "Redis / Redisson", "RabbitMQ", "Spring AI", "Vue 3", "Testcontainers"],
     "metric": {
-      "context": "工程完整度",
-      "value": "18",
-      "unit": "个测试类 / 33 用例"
+      "context": "实测通过",
+      "value": "32",
+      "unit": "个用例全绿 / 18 个测试类"
     },
     "source": "https://github.com/yang-cloud-0/it-ticket-agent",
     "commits": "17 次提交",
@@ -134,7 +134,7 @@ const projects = [
       },
       {
         "label": "测试：",
-        "text": "Testcontainers 起真实 MySQL / Redis / RabbitMQ，18 个测试类、33 个用例覆盖并发与幂等。"
+        "text": "Testcontainers 起真实 MySQL / Redis / RabbitMQ，18 个测试类、32 个用例全部通过（JDK 17 + Docker 实测）。"
       }
     ]
   }

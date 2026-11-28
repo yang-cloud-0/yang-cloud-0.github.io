@@ -24,7 +24,7 @@
   setInterval(function(){var s=slot();if(root.dataset.time!==s)root.dataset.time=s;},60000);
 })();
 </script>
-<link rel="stylesheet" href="assets/style.css?v=30">
+<link rel="stylesheet" href="assets/style.css?v=31">
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
@@ -99,7 +99,7 @@
             <span class="scene-rail" data-scene-step="0.35"></span>
             <div class="request-result" data-scene-step="0.58"><strong>1 条</strong><span>写入数据库</span></div>
           </div>
-          <p class="stream-line"><span class="stream-copy">用请求 ID 去重，给并发抢单加锁，并用 RabbitMQ 做工单超时升级。33 个测试用例通过。</span></p>
+          <p class="stream-line"><span class="stream-copy">用请求 ID 去重，给并发抢单加锁，并用 RabbitMQ 做工单超时升级。32 个测试用例全部通过。</span></p>
           <button type="button" class="stream-action" data-demo="ticket">运行并发实验</button>
         </article>
         <article class="stream-card sql-card">
@@ -412,7 +412,7 @@
 <script src="assets/vendor/vue.global.prod.js" defer></script>
 <script src="assets/projects.js" defer></script>
 <script src="assets/practice.js?v=5" defer></script>
-<script src="assets/bg.js?v=30" defer></script>
-<script src="assets/app.js?v=30" defer></script>
+<script src="assets/bg.js?v=31" defer></script>
+<script src="assets/app.js?v=31" defer></script>
 </body>
 </html>
