@@ -457,3 +457,49 @@ function table(r){
     if(reduceM.matches){alive=false;settle();}
   });
 })();
+
+/* 邮件联系：内嵌浏览器/无邮件客户端时 mailto 点了没反应，改为复制邮箱并给提示 */
+(function(){
+  var links=document.querySelectorAll('a[href^="mailto:"]');
+  if(!links.length)return;
+  var tip=document.createElement('div');
+  tip.className='mail-tip';
+  tip.setAttribute('role','status');
+  document.body.appendChild(tip);
+  var timer=null;
+  function show(text){
+    tip.textContent=text;
+    tip.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){tip.classList.remove('show');},3000);
+  }
+  function legacyCopy(text){
+    var t=document.createElement('textarea');
+    t.value=text;
+    t.style.position='fixed';
+    t.style.left='-9999px';
+    t.style.top='0';
+    document.body.appendChild(t);
+    t.select();
+    var ok=false;
+    try{ok=document.execCommand('copy');}catch(e){ok=false;}
+    document.body.removeChild(t);
+    return ok;
+  }
+  function copy(text){
+    function done(ok){
+      show(ok?('邮箱已复制：'+text+'（可直接粘贴到邮件客户端）'):('我的邮箱：'+text));
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(legacyCopy(text));});
+    }else{
+      done(legacyCopy(text));
+    }
+  }
+  links.forEach(function(a){
+    a.addEventListener('click',function(){
+      var addr=(a.getAttribute('href')||'').replace(/^mailto:/i,'').split('?')[0];
+      copy(addr);
+    });
+  });
+})();

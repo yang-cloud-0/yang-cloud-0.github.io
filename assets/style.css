@@ -558,4 +558,11 @@ table.t th{background:var(--paper-2)}
 .ev div{font-family:var(--mono);font-size:13px;border-radius:9px;padding:7px 10px;background:var(--jade-soft);color:var(--jade);animation:popin .3s ease}
 .ev div.done{background:var(--accent-soft);color:var(--accent)}
 .ev div.drop{background:var(--paper-2);color:var(--ink-3);text-decoration:line-through}
+.mail-tip{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);max-width:calc(100% - 32px);padding:10px 16px;border-radius:10px;background:#16261f;color:#fff;font-size:13.5px;line-height:1.5;text-align:center;box-shadow:0 12px 34px #00000033;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:999}
+.mail-tip.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){.mail-tip{transition:none}}
 @keyframes popin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* mailto 兜底提示：内嵌浏览器/无邮件客户端时点击没反应 */
+.mail-tip{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);max-width:calc(100% - 32px);padding:10px 16px;border-radius:10px;background:#16261f;color:#fff;font-size:13.5px;line-height:1.5;text-align:center;box-shadow:0 12px 34px #00000033;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:999}
+.mail-tip.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){.mail-tip{transition:none}}
