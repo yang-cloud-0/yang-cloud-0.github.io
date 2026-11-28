@@ -32,6 +32,62 @@ themeBtn.addEventListener('click',function(){
 systemTheme.addEventListener('change',updateThemeButton);
 updateThemeButton();
 
+/* ---------- hero project highlights ---------- */
+(function(){
+  var host=$('#hero-stream'), label=$('#stream-label'), toggle=$('#stream-toggle');
+  var text=$('#stream-text'), readable=$('#stream-readable');
+  var motion=matchMedia('(prefers-reduced-motion: reduce)');
+  var highlights=[
+    ['Java 后端','10 个线程提交同一请求，最终只入库 1 条。'],
+    ['问数 Agent','40 道实测题，可以在浏览器里重跑模型生成的 SQL。'],
+    ['Vue 3 商城','换规格、加减数量，购物车金额随操作实时更新。'],
+    ['游戏作品','《光绳守夜人》已在 TapTap 上线测试。'],
+  ];
+  var index=0, shown=0, paused=false, timer;
+
+  function render(){
+    var line=highlights[index];
+    label.textContent=line[0];
+    text.textContent=line[1].slice(0,shown);
+    readable.textContent=line[1];
+  }
+  function advance(){
+    if(shown===highlights[index][1].length){
+      index=(index+1)%highlights.length;
+      shown=0;
+    }
+    shown++;
+    render();
+    schedule();
+  }
+  function schedule(){
+    clearTimeout(timer);
+    var playing=!paused&&!motion.matches&&!document.hidden;
+    host.dataset.playing=String(playing);
+    if(playing)timer=setTimeout(advance,shown===highlights[index][1].length?2400:37);
+  }
+  function updateMotion(){
+    toggle.hidden=motion.matches;
+    if(motion.matches)shown=highlights[index][1].length;
+    render();
+    schedule();
+  }
+  toggle.addEventListener('click',function(){
+    paused=!paused;
+    toggle.textContent=paused?'播放':'暂停';
+    toggle.setAttribute('aria-label',paused?'播放项目亮点':'暂停项目亮点');
+    if(paused){
+      shown=highlights[index][1].length;
+      render();
+    }
+    schedule();
+  });
+  toggle.setAttribute('aria-label','暂停项目亮点');
+  document.addEventListener('visibilitychange',schedule);
+  motion.addEventListener('change',updateMotion);
+  updateMotion();
+})();
+
 /* ---------- lightbox ---------- */
 var lb=$('#lb'),lbi=$('img',lb);
 $$('.shots button').forEach(function(button){

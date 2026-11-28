@@ -6,7 +6,7 @@
 <title>郭朝阳 · 个人主页</title>
 <meta name="description" content="郭朝阳的个人主页：Java 后端 / AI Agent 应用开发实习求职。项目附交互演示（基于仓库真实测试与评测输出），均可通过 GitHub 提交记录核实。">
 <link rel="icon" href="assets/img/lr-icon.png">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#projects">跳到项目</a>
@@ -24,6 +24,16 @@
       <h1>郭朝阳</h1>
       <p class="h1sub">Java 后端 <span>/</span> AI Agent 应用开发</p>
       <p class="availability"><strong>寻找实习</strong><span>一周内到岗 · 每周 5 天 · 可实习 6 个月以上</span></p>
+      <div class="hero-stream" id="hero-stream" role="group" aria-label="项目亮点">
+        <div class="hero-stream-head">
+          <span id="stream-label">Java 后端</span>
+          <button id="stream-toggle" type="button" hidden>暂停</button>
+        </div>
+        <p class="stream-line">
+          <span aria-hidden="true">&gt; <span id="stream-text">10 个线程提交同一请求，最终只入库 1 条。</span><span class="stream-cursor"></span></span>
+          <span id="stream-readable" class="sr-only">10 个线程提交同一请求，最终只入库 1 条。</span>
+        </p>
+      </div>
       <div class="btns">
         <a class="btn primary" href="#projects">查看项目演示</a>
         <a class="btn" href="https://github.com/yang-cloud-0" target="_blank" rel="noopener">GitHub</a>
@@ -286,6 +296,6 @@
 <script src="assets/vendor/vue.global.prod.js" defer></script>
 <script src="assets/projects.js" defer></script>
 <script src="assets/practice.js" defer></script>
-<script src="assets/app.js?v=2" defer></script>
+<script src="assets/app.js?v=4" defer></script>
 </body>
 </html>
