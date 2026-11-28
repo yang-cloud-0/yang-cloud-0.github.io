@@ -1,0 +1,195 @@
+{
+ "demo": {
+  "task": "Create hello.py that prints a greeting, then run it.",
+  "steps": 3,
+  "stopped_reason": "done",
+  "final": "Done: created hello.py and ran it successfully.",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Create hello.py that prints a greeting, then run it."
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "id": "call_write_file",
+      "type": "function",
+      "function": {
+       "name": "write_file",
+       "arguments": "{\"path\": \"hello.py\", \"content\": \"print('hello from MewCode demo')\\n\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "call_write_file",
+    "content": "{\"ok\": true, \"result\": \"wrote 33 chars to hello.py\"}"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "id": "call_run_shell",
+      "type": "function",
+      "function": {
+       "name": "run_shell",
+       "arguments": "{\"command\": \"python hello.py\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "call_run_shell",
+    "content": "{\"ok\": true, \"result\": \"exit_code=0\\nhello from MewCode demo\"}"
+   },
+   {
+    "role": "assistant",
+    "content": "Done: created hello.py and ran it successfully.",
+    "tool_calls": null
+   }
+  ]
+ },
+ "recover": {
+  "task": "read missing.txt, create it if absent",
+  "steps": 3,
+  "stopped_reason": "done",
+  "final": "recovered",
+  "messages": [
+   {
+    "role": "user",
+    "content": "read missing.txt, create it if absent"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "id": "call_read_file",
+      "type": "function",
+      "function": {
+       "name": "read_file",
+       "arguments": "{\"path\": \"missing.txt\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "call_read_file",
+    "content": "{\"ok\": false, \"error\": \"file not found: 'missing.txt'\"}"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "id": "call_write_file",
+      "type": "function",
+      "function": {
+       "name": "write_file",
+       "arguments": "{\"path\": \"missing.txt\", \"content\": \"created\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "call_write_file",
+    "content": "{\"ok\": true, \"result\": \"wrote 7 chars to missing.txt\"}"
+   },
+   {
+    "role": "assistant",
+    "content": "recovered",
+    "tool_calls": null
+   }
+  ]
+ },
+ "loop": {
+  "task": "loop please",
+  "steps": 4,
+  "stopped_reason": "repeated_calls",
+  "final": "Stopped: tool grep_search was called with identical arguments 4 times in a row — the model appears to be stuck in a loop.",
+  "messages": [
+   {
+    "role": "user",
+    "content": "loop please"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "id": "call_grep_search",
+      "type": "function",
+      "function": {
+       "name": "grep_search",
+       "arguments": "{\"pattern\": \"same\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "call_grep_search",
+    "content": "{\"ok\": true, \"result\": \"no matches\"}"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "id": "call_grep_search",
+      "type": "function",
+      "function": {
+       "name": "grep_search",
+       "arguments": "{\"pattern\": \"same\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "call_grep_search",
+    "content": "{\"ok\": true, \"result\": \"no matches\"}"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "id": "call_grep_search",
+      "type": "function",
+      "function": {
+       "name": "grep_search",
+       "arguments": "{\"pattern\": \"same\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "call_grep_search",
+    "content": "{\"ok\": true, \"result\": \"no matches\"}"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "id": "call_grep_search",
+      "type": "function",
+      "function": {
+       "name": "grep_search",
+       "arguments": "{\"pattern\": \"same\"}"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

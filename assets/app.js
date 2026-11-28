@@ -1,0 +1,292 @@
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function el(tag,attrs,html){var e=document.createElement(tag);if(attrs)for(var k in attrs){if(k==='class')e.className=attrs[k];else e.setAttribute(k,attrs[k]);}if(html!=null)e.innerHTML=html;return e;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function wait(ms){return new Promise(function(r){setTimeout(r,reduce?0:ms);});}
+var GH='https://github.com/yang-cloud-0/';
+
+/* ---------- theme ---------- */
+var root=document.documentElement;
+try{var saved=localStorage.getItem('theme');if(saved)root.dataset.theme=saved;}catch(e){}
+$('#themeBtn').addEventListener('click',function(){
+  var dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme=dark?'light':'dark';
+  try{localStorage.setItem('theme',root.dataset.theme);}catch(e){}
+});
+
+/* ---------- lightbox ---------- */
+var lb=$('#lb'),lbi=$('img',lb);
+$$('.shots img').forEach(function(im){im.addEventListener('click',function(){lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('on');});});
+lb.addEventListener('click',function(){lb.classList.remove('on');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on');});
+
+/* ---------- scroll progress + nav highlight ---------- */
+var bar=$('#progress'),navLinks=$$('nav .links a');
+function onScroll(){
+  var h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%';
+  var cur=null;navLinks.forEach(function(a){var s=$(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<120)cur=a;});
+  navLinks.forEach(function(a){a.classList.toggle('on',a===cur);});
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ---------- reveal + count-up ---------- */
+if('IntersectionObserver' in window&&!reduce){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
+  $$('.reveal').forEach(function(x){io.observe(x);});
+}else $$('.reveal').forEach(function(x){x.classList.add('in');});
+$$('[data-count]').forEach(function(b){
+  var n=+b.dataset.count,t0=null;if(reduce){b.textContent=n;return;}
+  function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+});
+
+/* ---------- hero typing (each line is a real result shown below) ---------- */
+var lines=['> 10 个线程并发提交同一请求 → 数据库入库 1 条','> 40 道问数评测题 → SQL 可执行率 100%，正确率 77.5%','> OpenAI / Anthropic 两种流式协议 → 3 种统一事件','> 《光绳守夜人》TapTap 已上线测试 · 25 次提交'];
+var ty=$('#typing');
+(async function(){
+  if(reduce){ty.textContent=lines[0];return;}
+  for(var i=0;;i=(i+1)%lines.length){
+    var s=lines[i];
+    for(var j=1;j<=s.length;j++){ty.textContent=s.slice(0,j);await wait(42);}
+    await wait(1900);
+    for(var k=s.length;k>=0;k-=3){ty.textContent=s.slice(0,k);await wait(14);}
+    await wait(250);
+  }
+})();
+
+/* ---------- hero canvas: a light rope following the pointer ---------- */
+(function(){
+  var cv=$('#ink');if(!cv||reduce)return;var cx=cv.getContext('2d'),hero=cv.parentElement,pts=[],W=0,H=0,dpr=Math.min(2,devicePixelRatio||1),last=0,auto=true,t=0;
+  function size(){W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);}
+  size();addEventListener('resize',size);
+  hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();auto=false;last=performance.now();pts.push({x:e.clientX-r.left,y:e.clientY-r.top,a:1});});
+  function color(){return getComputedStyle(root).getPropertyValue('--accent').trim()||'#b23a2e';}
+  var col=color();new MutationObserver(function(){col=color();}).observe(root,{attributes:true});
+  function frame(now){
+    if(!auto&&now-last>2500)auto=true;
+    if(auto){t+=0.012;pts.push({x:W*(.72+.18*Math.sin(t*1.3)),y:H*(.45+.28*Math.sin(t*2.1+1)),a:1});}
+    cx.clearRect(0,0,W,H);
+    for(var i=0;i<pts.length;i++)pts[i].a-=0.018;
+    while(pts.length&&pts[0].a<=0)pts.shift();
+    if(pts.length>1){
+      cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle=col;
+      for(var j=1;j<pts.length;j++){var p=pts[j],q=pts[j-1];cx.globalAlpha=p.a*.8;cx.lineWidth=1+p.a*5;cx.beginPath();cx.moveTo(q.x,q.y);cx.lineTo(p.x,p.y);cx.stroke();}
+      cx.globalAlpha=1;
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- filters ---------- */
+$$('.filters button').forEach(function(b){b.addEventListener('click',function(){
+  $$('.filters button').forEach(function(x){x.classList.toggle('on',x===b);});
+  var f=b.dataset.f;$$('#cards .card').forEach(function(c){c.classList.toggle('hide',f!=='all'&&c.dataset.cat.split(' ').indexOf(f)<0);});
+});});
+
+/* ---------- demo dialog ---------- */
+var dlg=$('#demo'),dTitle=$('#demoTitle'),dBody=$('#demoBody'),runId=0;
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+dlg.addEventListener('close',function(){runId++;});
+$$('[data-demo]').forEach(function(b){b.addEventListener('click',function(){openDemo(b.dataset.demo);});});
+function openDemo(name){
+  runId++;dBody.innerHTML='';
+  var d=DEMOS[name];dTitle.textContent=d.title;d.render(dBody);
+  if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
+  dBody.scrollTop=0;
+}
+function tabs(host,list){
+  var bar=el('div',{class:'tabs'}),pane=el('div',{class:'panel'});host.appendChild(bar);host.appendChild(pane);
+  list.forEach(function(t,i){var b=el('button',null,esc(t[0]));b.onclick=function(){runId++;$$('button',bar).forEach(function(x){x.classList.toggle('on',x===b);});pane.innerHTML='';t[1](pane);};bar.appendChild(b);if(i===0)setTimeout(function(){b.click();});});
+}
+function src(files,repo){return '<div class="src">来源：'+files.map(function(f){return '<a target="_blank" rel="noopener" href="'+GH+repo+'/blob/main/'+f+'">'+esc(f.split('/').pop())+'</a>';}).join(' · ')+'</div>';}
+function honest(html){return '<div class="honest">'+html+'</div>';}
+
+var TK='backend/src/test/java/com/example/ticket/';
+var DEMOS={
+/* ======== IT ticket ======== */
+ticket:{title:'工单平台 · 并发与一致性实验回放',render:function(h){
+  h.innerHTML=honest('<b>按 README 实测数字回放。</b>这些数字来自仓库里用 Testcontainers 起真实 MySQL / Redis / RabbitMQ 跑出的测试；网页只做动画，不连后端。状态机部分直接照搬 <code>TicketStatus.java</code> 里的转换表。');
+  tabs(h,[
+  ['提交幂等',function(p){
+    p.innerHTML='<h4>10 个线程同时用同一个 requestId 提交</h4><p>第一道 Redis <code>SET NX EX 60</code> 只放行第一个请求，其余返回 409；第二道是数据库唯一索引 <code>(creator_id, request_id)</code>；第三道是 MQ 消费端按消息 ID 去重。</p>'+
+      '<div class="row" id="th"></div><div class="row" style="margin:14px 0"><span class="dbbox" id="db">数据库：0 条</span><button class="mini-btn" id="go">▶ 并发提交</button></div>'+
+      '<p style="font-size:13.5px">README 原话：多次运行中 200 和 409 的比例会变化（例如 200=1、409=9），但入库条数始终是 1。下面回放的是这组例子。</p>'+src([TK+'IdempotencyConcurrencyTest.java'],'it-ticket-agent');
+    var th=$('#th',p);for(var i=1;i<=10;i++)th.appendChild(el('span',{class:'pill'},'T'+i));
+    $('#go',p).onclick=async function(){
+      var my=++runId,ps=$$('.pill',th),win=Math.floor(Math.random()*10);ps.forEach(function(x,i){x.className='pill';x.textContent='T'+(i+1);});$('#db',p).textContent='数据库：0 条';
+      var order=ps.map(function(_,i){return i;}).sort(function(){return Math.random()-.5;});
+      order.splice(order.indexOf(win),1);order.unshift(win);
+      for(var k=0;k<order.length;k++){if(my!==runId)return;var x=ps[order[k]];await wait(110);
+        if(k===0){x.className='pill ok pop';x.textContent='T'+(order[k]+1)+' 200';$('#db',p).textContent='数据库：1 条 ✓';}
+        else{x.className='pill bad pop';x.textContent='T'+(order[k]+1)+' 409';}
+        (function(x){setTimeout(function(){x.classList.remove('pop');},200);})(x);}
+    };
+  }],
+  ['抢单',function(p){
+    p.innerHTML='<h4>4 个坐席同时领取同一张新单</h4><p>外层 Redisson 锁 <code>ticket:claim:{id}</code>，等待 0 秒，拿不到直接返回；内层 MyBatis-Plus <code>@Version</code> 乐观锁，锁提前释放也只会有一个 UPDATE 成功。</p>'+
+      '<div class="row" id="ag"></div><div class="row" style="margin:14px 0"><button class="mini-btn" id="go">▶ 同时点“领取”</button><span class="log" id="lg"></span></div>'+
+      '<p style="font-size:13.5px">README 实测返回码 <code>[409, 409, 409, 200]</code>。</p>'+src([TK+'ClaimConcurrencyTest.java'],'it-ticket-agent');
+    var names=['坐席 A','坐席 B','坐席 C','坐席 D'],codes=[409,409,409,200],ag=$('#ag',p);
+    names.forEach(function(n){ag.appendChild(el('span',{class:'pill'},n));});
+    $('#go',p).onclick=async function(){var my=++runId,ps=$$('.pill',ag);ps.forEach(function(x,i){x.className='pill';x.textContent=names[i];});
+      $('#lg',p).textContent='tryLock(ticket:claim:1024, wait=0s) …';await wait(500);
+      for(var i=0;i<4;i++){if(my!==runId)return;await wait(160);ps[i].className='pill '+(codes[i]===200?'ok':'bad')+' pop';ps[i].textContent=names[i]+' → '+codes[i]+(codes[i]===200?' 领到':' 已被他人领取');}
+      $('#lg',p).textContent='UPDATE ticket SET assignee=?, version=version+1 WHERE id=? AND version=? → 1 行';
+    };
+  }],
+  ['缓存一致性',function(p){
+    p.innerHTML='<h4>三种“写库 / 删缓存”顺序，各跑 500 轮</h4><p>一个线程更新工单，另一个线程恰好在缓存被删后读到旧值并回填。实验用注入延迟稳定复现这个窗口，统计最后缓存与数据库不一致的次数。</p>'+
+      '<div id="bars"></div><div class="row" style="margin:10px 0"><button class="mini-btn" id="go">▶ 重新播放</button></div>'+
+      '<p style="font-size:13.5px">这是<b>刻意放大竞争窗口</b>的实验，意义在于比较三种顺序的相对差异；真实环境概率远低于此。延迟双删也做不到 100%，剩下的靠缓存过期兜底。</p>'+src([TK+'CacheConsistencyExperimentTest.java'],'it-ticket-agent');
+    var data=[['先删缓存，再写库',459],['先写库，再删缓存',267],['先写库再删，500ms 后再删一次',1]],bars=$('#bars',p);
+    data.forEach(function(d,i){var l=el('div',{class:'lane'});l.innerHTML='<div class="lbl">'+d[0]+'</div><div class="bar'+(i===2?' good':'')+'"><i></i><span>0 / 500</span></div>';bars.appendChild(l);});
+    async function play(){var my=++runId,ls=$$('.bar',bars);ls.forEach(function(b){$('i',b).style.width='0';$('span',b).textContent='0 / 500';});await wait(80);
+      ls.forEach(function(b,i){var v=data[i][1];$('i',b).style.width=Math.max(.6,v/5)+'%';var t0=performance.now();(function tick(t){if(my!==runId)return;var q=Math.min(1,(t-t0)/1100);$('span',b).textContent=Math.round(v*q)+' / 500（'+(v*q/5).toFixed(1)+'%）';if(q<1)requestAnimationFrame(tick);})(t0);});}
+    $('#go',p).onclick=play;play();
+  }],
+  ['限流',function(p){
+    p.innerHTML='<h4>1 秒内连发 20 次提交</h4><p>Redis ZSET 存请求时间戳，一个 Lua 脚本里完成“清理过期、计数、写入”，保证原子性；每个员工每分钟最多 5 张。</p>'+
+      '<div class="row" id="rq"></div><div class="row" style="margin:14px 0"><button class="mini-btn" id="go">▶ 连发 20 次</button><span class="log" id="lg"></span></div>'+
+      '<p style="font-size:13.5px">README 实测：前 5 次 200，后 15 次 429。</p>'+src([TK+'RateLimitTest.java'],'it-ticket-agent');
+    $('#go',p).onclick=async function(){var my=++runId,rq=$('#rq',p);rq.innerHTML='';
+      for(var i=1;i<=20;i++){if(my!==runId)return;await wait(50);var ok=i<=5;rq.appendChild(el('span',{class:'pill '+(ok?'ok':'bad')},'#'+i+' '+(ok?200:429)));$('#lg',p).textContent='窗口内计数 '+Math.min(i,5)+' / 5'+(ok?'':' · 拒绝');}
+    };
+  }],
+  ['SLA 超时升级',function(p){
+    p.innerHTML='<h4>TTL + 死信队列做超时升级</h4><p>每个优先级一个延迟队列（P1 30 分钟、P2 2 小时、P3 8 小时、P4 24 小时），同一队列里 TTL 不同会队头阻塞，所以按优先级拆开。下面把 P3 工单的 8 小时压缩成几秒播放。</p>'+
+      '<div class="row" id="fl"></div><div class="row" style="margin:14px 0"><button class="mini-btn" id="go">▶ 播放一张 P3 工单超时</button></div>'+
+      '<p style="font-size:13.5px">升级用带条件的 <code>UPDATE … WHERE sla_deadline = 消息里的截止时间</code>，重复消息或并发消费只会升级一次；已经是 P1 的不再续。</p>'+src([TK+'SlaEscalationTest.java'],'it-ticket-agent');
+    var st=['创建工单 P3','投递 ticket.sla.delay.P3','TTL 8h 到期','死信 → ticket.sla.expired','检查：仍未解决','升级为 P2，次数+1，通知管理员','投递 ticket.sla.delay.P2 重新计时'],fl=$('#fl',p);
+    st.forEach(function(s,i){fl.appendChild(el('span',{class:'pill'},s));if(i<st.length-1)fl.appendChild(el('span',{style:'color:var(--ink-3)'},'→'));});
+    $('#go',p).onclick=async function(){var my=++runId,ps=$$('.pill',fl);ps.forEach(function(x){x.className='pill';});for(var i=0;i<ps.length;i++){if(my!==runId)return;await wait(i===2?900:420);ps[i].className='pill '+(i>=5?'bad':'ok')+' pop';}};
+  }],
+  ['状态机（可点）',function(p){
+    var T={NEW:['ASSIGNED','CANCELLED'],ASSIGNED:['IN_PROGRESS','CANCELLED'],IN_PROGRESS:['RESOLVED'],RESOLVED:['CLOSED','REOPENED'],REOPENED:['IN_PROGRESS'],CLOSED:[],CANCELLED:[]};
+    var ALL=Object.keys(T),ILLEGAL=['CLOSED','IN_PROGRESS','NEW'],cur='NEW',hist=['NEW'];
+    p.innerHTML='<h4>工单状态流转</h4><p>转换表和 <code>TicketStatus.java</code> 一致。点下一步合法状态推进；也可以试一次非法跳转，后端会拒绝。</p><div class="sm" id="sm"></div><div class="next" id="nx"></div><div class="log" id="lg"></div>'+src(['backend/src/main/java/com/example/ticket/ticket/TicketStatus.java',TK+'TicketStateMachineTest.java'],'it-ticket-agent');
+    function draw(msg){
+      var sm=$('#sm',p);sm.innerHTML='';ALL.forEach(function(s){sm.appendChild(el('span',{class:'state'+(s===cur?' cur':'')+(T[s].length?'':' term')},s));});
+      var nx=$('#nx',p);nx.innerHTML='';
+      T[cur].forEach(function(s){var b=el('button',{class:'mini-btn'},'→ '+s);b.onclick=function(){cur=s;hist.push(s);draw('');};nx.appendChild(b);});
+      var bad=ALL.filter(function(s){return s!==cur&&T[cur].indexOf(s)<0;})[0];
+      if(bad&&T[cur].length){var bb=el('button',{class:'mini-btn bad'},'试试非法跳转 → '+bad);bb.onclick=function(){draw('✗ '+cur+' → '+bad+' 不在允许列表里，拒绝（状态保持 '+cur+'）');};nx.appendChild(bb);}
+      if(!T[cur].length){var r=el('button',{class:'mini-btn'},'↺ 终态，重置');r.onclick=function(){cur='NEW';hist=['NEW'];draw('');};nx.appendChild(r);}
+      $('#lg',p).textContent=msg||('路径：'+hist.join(' → '));
+    }
+    draw('');
+  }]
+  ]);
+}},
+
+/* ======== NL2SQL ======== */
+nl2sql:{title:'问数 Agent · 40 道评测题在浏览器里重跑',render:function(h){
+  h.innerHTML=honest('<b>SQL 是 2026-11-28 评测运行（提交 <a class="sha" target="_blank" rel="noopener" href="'+GH+'nl2sql-shop-agent/commit/a0128ce">a0128ce</a>，qwen-plus）里模型真实生成的。</b>浏览器不调用模型：选一道题，会用 sql.js 在同一份确定性示例库（60 用户 / 11 商品 / 800 订单，由仓库 <code>app/sample_db</code> 生成）上分别执行模型 SQL 与标准答案 SQL 并比对结果。')+
+    '<div class="kpis"><div class="kpi"><b>100%</b>SQL 可执行率</div><div class="kpi"><b>77.5%</b>结果正确率（v2）</div><div class="kpi"><b>75.0%</b>结果正确率（v1）</div><div class="kpi"><b>2</b>题触发口径反问</div><div class="kpi"><b>5.7 s</b>平均耗时</div></div>'+
+    '<div class="nl"><div class="qlist" id="ql"><div style="padding:10px;color:var(--ink-3);font-size:13px">加载评测记录…</div></div><div id="qd"><p style="color:var(--ink-3)">← 选一道题</p></div></div>'+
+    '<h4 style="margin:18px 0 6px">自己写一条 SELECT（只在你的浏览器里执行）</h4><textarea class="code" id="free" spellcheck="false">SELECT u.region AS 大区, ROUND(SUM(o.amount),2) AS GMV, COUNT(*) AS 订单数\nFROM fact_order o JOIN dim_user u ON o.user_id = u.user_id\nWHERE o.status = \'已支付\'\nGROUP BY u.region ORDER BY GMV DESC</textarea><div class="row" style="margin:8px 0"><button class="mini-btn" id="runFree">▶ 执行</button><span class="log" id="fl">表：dim_user / dim_product / fact_order</span></div><div class="tw" id="fr"></div>';
+  var my=runId;
+  Promise.all([loadSql(),fetch('demo/nl2sql/eval-v2.json').then(function(r){return r.json();})]).then(function(rs){
+    if(my!==runId)return;var db=rs[0],ev=rs[1],ql=$('#ql',h);ql.innerHTML='';
+    ev.cases.forEach(function(c){var b=el('button',null,'<span class="mk '+(c.correct?'ok':'bad')+'">'+(c.correct?'✓':'✗')+'</span><span>'+c.id+'. '+esc(c.q)+'</span>');b.onclick=function(){$$('button',ql).forEach(function(x){x.classList.toggle('on',x===b);});showCase(db,c);};ql.appendChild(b);});
+    var b0=$('button',ql);b0.classList.add('on');showCase(db,ev.cases[0]);
+    $('#runFree',h).onclick=function(){var q=$('#free',h).value.trim();if(!/^(select|with)\b/i.test(q)){$('#fl',h).textContent='只支持 SELECT / WITH 查询';return;}var r=runQ(db,q);$('#fl',h).textContent=r.err?('✗ '+r.err):('✓ '+r.rows.length+' 行');$('#fr',h).innerHTML=r.err?'':table(r);};
+    // check the free-query sample uses real column names; fall back silently if not
+    if(runQ(db,$('#free',h).value).err)$('#free',h).value='SELECT * FROM fact_order LIMIT 20';
+  }).catch(function(e){$('#ql',h).innerHTML='<div style="padding:10px;color:var(--bad)">加载失败：'+esc(e.message)+'</div>';});
+  async function showCase(db,c){
+    var my=++runId,qd=$('#qd',h);
+    var names=['召回元数据（Qdrant / ES）','生成 SQL','sqlglot 校验 + EXPLAIN 预检','执行'];
+    qd.innerHTML='<h4>'+c.id+'. '+esc(c.q)+'</h4><div class="steps">'+names.map(function(n){return '<span>'+n+'</span>';}).join('')+'</div>'+(c.clarified?'<p style="font-size:13.5px;color:var(--warn)">评测记录：这道题的说法对应多个指标口径，Agent 触发了反问澄清。</p>':'')+'<div id="body"></div>';
+    var ss=$$('.steps span',qd);
+    for(var i=0;i<ss.length;i++){if(my!==runId)return;ss[i].className='act';await wait(260);ss[i].className='done';}
+    var a=runQ(db,c.sql),g=runQ(db,c.gold);
+    $('#body',qd).innerHTML='<h5 style="margin:0 0 4px;font-size:13.5px">模型生成的 SQL（评测记录，耗时 '+c.seconds+' s）</h5><pre class="code">'+esc(c.sql)+'</pre><h5 style="margin:0 0 4px;font-size:13.5px">标准答案 SQL</h5><pre class="code">'+esc(c.gold)+'</pre>'+
+      '<div class="res"><div><h5>模型 SQL 结果</h5><div class="tw">'+(a.err?'<span style="color:var(--bad)">'+esc(a.err)+'</span>':table(a))+'</div></div><div><h5>标准答案结果</h5><div class="tw">'+(g.err?esc(g.err):table(g))+'</div></div></div>'+
+      '<p style="margin-top:10px"><span class="verdict '+(c.correct?'ok':'bad')+'">'+(c.correct?'✓ 判对':'✗ 判错')+'</span> <span style="font-size:13px;color:var(--ink-3)">评测脚本比对结果集得出；做错的题也如实列出。</span></p>';
+  }
+}},
+
+/* ======== MewCode ======== */
+mewcode:{title:'MewCode · Agent 主循环回放',render:function(h){
+  h.innerHTML=honest('<b>工具执行是真实运行的：</b>用仓库里的 <code>Agent</code> 和 <code>ToolBox</code> 在临时工作区跑出下面三段记录；模型回复用脚本固定（与仓库 <code>tests/test_agent.py</code> 的做法相同），所以不需要 API Key，也保证每次一样。Windows 上把 <code>python3</code> 换成了 <code>python</code>。');
+  var my=runId,box=el('div');h.appendChild(box);
+  fetch('demo/mewcode/transcripts.json').then(function(r){return r.json();}).then(function(T){
+    if(my!==runId)return;
+    var label={demo:'正常完成：写文件并运行',recover:'工具出错后自行恢复',loop:'重复调用检测，防死循环'};
+    tabs(box,Object.keys(label).map(function(k){return [label[k],function(p){
+      p.innerHTML='<div class="term" id="tm"></div><div class="row" style="margin-top:8px"><button class="mini-btn" id="rp">↺ 重放</button></div>'+src(['mewcode/agent.py','tests/test_agent.py'],'mewcode');
+      $('#rp',p).onclick=function(){play(T[k],$('#tm',p));};play(T[k],$('#tm',p));
+    }];}));
+  });
+  async function play(t,tm){
+    var my=++runId;tm.innerHTML='';
+    function add(cls,txt){var s=el('div',{class:cls});if(txt!=null)s.textContent=txt;tm.appendChild(s);return s;}
+    async function type(cls,txt,speed){var s=add(cls);for(var i=0;i<txt.length;i+=2){if(my!==runId)return;s.textContent=txt.slice(0,i+2);tm.scrollTop=tm.scrollHeight;await wait(speed||10);}}
+    await type('u','$ mewcode "'+t.task+'"',18);
+    var step=0;
+    for(var i=1;i<t.messages.length;i++){if(my!==runId)return;var m=t.messages[i];await wait(320);
+      if(m.role==='assistant'){
+        if(m.tool_calls){step++;m.tool_calls.forEach(function(c){add('dim','— step '+step+' —');add('a','🛠 '+c.function.name+' '+c.function.arguments);});}
+        else if(m.content){add('dim','— step '+(++step)+' —');await type('a','🤖 '+m.content,14);}
+      }else if(m.role==='tool'){
+        var ok=true;try{ok=JSON.parse(m.content).ok!==false;}catch(e){}
+        await type(ok?'t':'e','↳ '+m.content,4);
+      }
+      tm.scrollTop=tm.scrollHeight;
+    }
+    await wait(300);if(my!==runId)return;
+    add(t.stopped_reason==='done'?'s':'e','■ stopped_reason='+t.stopped_reason+' · steps='+t.steps+(t.stopped_reason==='repeated_calls'?'（同一调用连续 3 次，主动停下）':''));
+    tm.scrollTop=tm.scrollHeight;
+  }
+}},
+
+/* ======== termchat ======== */
+termchat:{title:'termchat · 两种流式协议 → 统一事件',render:function(h){
+  h.innerHTML=honest('<b>左边是原始 SSE 字节流，右边是仓库里真实 Provider 解析出来的事件。</b>用仓库自带的 <code>tests/fake_sse_server.py</code> 回放这两段流录下来的，不需要网络和密钥。界面只认右边这 3 种事件（TextDelta / Done / Error），所以换协议不用改界面。');
+  var my=runId,box=el('div');h.appendChild(box);
+  fetch('demo/termchat/streams.json').then(function(r){return r.json();}).then(function(S){
+    if(my!==runId)return;
+    tabs(box,[['OpenAI 兼容协议',function(p){view(p,S.openai,'openai');}],['Anthropic 协议',function(p){view(p,S.anthropic,'anthropic');}]]);
+  });
+  function view(p,s,kind){
+    p.innerHTML='<div class="tc"><div><h5>原始 SSE（'+(kind==='openai'?'chat/completions':'messages')+'）</h5><div class="term" id="raw"></div></div><div><h5>统一事件（界面只看这里）</h5><div class="ev" id="ev"></div><div class="term" id="out" style="min-height:0;margin-top:8px"></div></div></div><div class="row" style="margin-top:8px"><button class="mini-btn" id="rp">↺ 重放</button></div>'+src(['termchat/providers/'+kind+'.py','tests/fake_sse_server.py'],'llm-terminal-chat');
+    $('#rp',p).onclick=function(){go(p,s,kind);};go(p,s,kind);
+  }
+  async function go(p,s,kind){
+    var my=++runId,raw=$('#raw',p),ev=$('#ev',p),out=$('#out',p),blocks=s.raw.split('\n\n').filter(Boolean),evs=s.events.slice(),ei=0;
+    raw.innerHTML='';ev.innerHTML='';out.textContent='> ';
+    for(var b=0;b<blocks.length;b++){
+      var line=el('div');raw.appendChild(line);var txt=blocks[b];
+      for(var i=0;i<txt.length;i+=4){if(my!==runId)return;line.textContent=txt.slice(0,i+4);raw.scrollTop=raw.scrollHeight;await wait(6);}
+      raw.appendChild(el('div',{class:'dim'},' '));
+      var dropped=/reasoning_content|thinking_delta/.test(txt),isText=kind==='openai'?/"content": "[^"]/.test(txt):/text_delta/.test(txt),isEnd=b===blocks.length-1;
+      if(dropped)ev.appendChild(el('div',{class:'drop'},'丢弃：'+(kind==='openai'?'reasoning_content':'thinking_delta')+'（思考过程不进界面）'));
+      else if(isText&&evs[ei]&&evs[ei].type==='TextDelta'){var e=evs[ei++];ev.appendChild(el('div',null,'TextDelta("'+esc(e.text)+'")'));out.textContent+=e.text;}
+      else if(isEnd&&evs[ei]){var d=evs[ei++];ev.appendChild(el('div',{class:'done'},'Done(stop_reason="'+d.stop_reason+'", usage='+(d.usage?JSON.stringify(d.usage):'None')+')'));}
+      await wait(220);
+    }
+  }
+}}
+};
+
+/* ---------- sql.js helpers ---------- */
+var sqlP=null;
+function loadSql(){
+  if(sqlP)return sqlP;
+  sqlP=new Promise(function(res,rej){var s=document.createElement('script');s.src='demo/vendor/sql-wasm.js';s.onload=res;s.onerror=function(){rej(new Error('sql.js 加载失败'));};document.head.appendChild(s);})
+  .then(function(){return Promise.all([initSqlJs({locateFile:function(f){return 'demo/vendor/'+f;}}),fetch('demo/nl2sql/shop.sqlite').then(function(r){return r.arrayBuffer();})]);})
+  .then(function(r){return new r[0].Database(new Uint8Array(r[1]));});
+  sqlP.catch(function(){sqlP=null;});
+  return sqlP;
+}
+function runQ(db,q){try{var r=db.exec(q);if(!r.length)return {cols:[],rows:[]};return {cols:r[0].columns,rows:r[0].values};}catch(e){return {err:e.message};}}
+function table(r){
+  if(!r.cols.length)return '<span style="color:var(--ink-3)">（空结果）</span>';
+  var rows=r.rows.slice(0,50),more=r.rows.length>50?'<div class="src">共 '+r.rows.length+' 行，只显示前 50 行</div>':'';
+  return '<table class="t"><tr>'+r.cols.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr>'+rows.map(function(row){return '<tr>'+row.map(function(v){return '<td>'+esc(typeof v==='number'&&!Number.isInteger(v)?Math.round(v*100)/100:v)+'</td>';}).join('')+'</tr>';}).join('')+'</table>'+more;
+}
+})();
