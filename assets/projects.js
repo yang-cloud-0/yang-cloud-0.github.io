@@ -110,7 +110,7 @@ const projects = [
     "metric": {
       "context": "实测通过",
       "value": "32",
-      "unit": "个用例全绿 / 18 个测试类"
+      "unit": "个用例全绿 / 14 个测试类"
     },
     "source": "https://github.com/yang-cloud-0/it-ticket-agent",
     "commits": "17 次提交",
@@ -134,7 +134,7 @@ const projects = [
       },
       {
         "label": "测试：",
-        "text": "Testcontainers 起真实 MySQL / Redis / RabbitMQ，18 个测试类、32 个用例全部通过（JDK 17 + Docker 实测）。"
+        "text": "Testcontainers 起真实 MySQL / Redis / RabbitMQ，14 个测试类、32 个用例全部通过（另 1 个对比实验类默认排除）（JDK 17 + Docker 实测）。"
       }
     ]
   }
