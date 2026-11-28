@@ -6,123 +6,92 @@
 <title>郭朝阳 · 个人主页</title>
 <meta name="description" content="郭朝阳的个人主页：Java 后端 / AI Agent 应用开发实习求职。项目附交互演示（基于仓库真实测试与评测输出），均可通过 GitHub 提交记录核实。">
 <link rel="icon" href="assets/img/lr-icon.png">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=2">
 </head>
 <body>
-<div id="progress"></div>
-<nav><div class="wrap">
-  <a class="brand" href="#top"><span class="seal">郭</span>郭朝阳个人主页</a>
+<a class="skip" href="#projects">跳到项目</a>
+<div id="progress" aria-hidden="true"></div>
+<nav aria-label="站内导航"><div class="wrap">
+  <a class="brand" href="#top"><span class="seal" aria-hidden="true">郭</span>郭朝阳</a>
   <div class="links"><a href="#projects">项目演示</a><a href="#games">游戏作品</a><a href="#about">教育与技能</a><a href="#contact">联系</a></div>
-  <button id="themeBtn" aria-label="切换深浅色" title="切换深浅色">◐</button>
+  <button id="themeBtn" type="button" aria-label="深色模式" aria-pressed="false" title="切换深浅色">◐</button>
 </div></nav>
 
 <header class="hero" id="top">
-  <canvas id="ink" aria-hidden="true"></canvas>
-  <div class="wrap">
-  <div class="kicker">2028 届硕士 · 寻找实习</div>
-  <h1>郭朝阳</h1>
-  <p class="h1sub">求职方向 <b>Java 后端 / AI Agent 应用开发实习</b> · 一周内到岗 · 每周 5 天 · 可实习 6 个月以上</p>
-  <div class="typing" id="typing"></div>
-  <div class="facts">
-    <div class="fact"><div class="ic">硕</div><div><b>宁夏大学 · 计算机技术 · 硕士</b><span>2025.09 – 2028.06</span></div></div>
-    <div class="fact"><div class="ic">本</div><div><b>江苏大学京江学院 · 软件工程 · 本科</b><span>2019.09 – 2023.06</span></div></div>
+  <div class="wrap hero-grid">
+    <div class="intro">
+      <p class="kicker">宁夏大学 · 计算机技术硕士 · 2028 届</p>
+      <h1>郭朝阳</h1>
+      <p class="h1sub">Java 后端 <span>/</span> AI Agent 应用开发</p>
+      <p class="availability"><strong>寻找实习</strong><span>一周内到岗 · 每周 5 天 · 可实习 6 个月以上</span></p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">查看项目演示</a>
+        <a class="btn" href="https://github.com/yang-cloud-0" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn plain" href="mailto:13013806823@163.com">邮件联系</a>
+      </div>
+    </div>
+    <a class="hero-art" href="#games">
+      <div class="hero-images" aria-hidden="true">
+        <img src="assets/img/lr-1.jpg" alt="" width="480" height="853" fetchpriority="high">
+        <img src="assets/img/lr-2.jpg" alt="" width="480" height="853">
+      </div>
+      <div class="hero-caption">
+        <div><strong>光绳守夜人</strong><span>水墨 Roguelike · 实机画面</span></div>
+        <span class="hero-jump">查看作品</span>
+      </div>
+    </a>
+    <dl class="stats" aria-label="作品统计">
+      <div class="stat"><dd>4</dd><dt>交互演示</dt></div>
+      <div class="stat"><dd>2</dd><dt>可玩游戏</dt></div>
+      <div class="stat"><dd>7</dd><dt>收录仓库</dt></div>
+      <div class="stat"><dd>99</dd><dt>次提交 <small>截至 2026.11.28</small></dt></div>
+    </dl>
   </div>
-  <div class="stats">
-    <div class="stat"><b data-count="7">0</b><span>个公开仓库</span></div>
-    <div class="stat"><b data-count="99">0</b><span>次提交（2026-11-28 统计）</span></div>
-    <div class="stat"><b data-count="4">0</b><span>个可交互项目演示</span></div>
-    <div class="stat"><b data-count="2">0</b><span>款可玩游戏</span></div>
-  </div>
-  <div class="btns">
-    <a class="btn primary" href="#projects">看项目演示 ↓</a>
-    <a class="btn" href="https://github.com/yang-cloud-0" target="_blank" rel="noopener">GitHub · yang-cloud-0</a>
-    <a class="btn" href="mailto:13013806823@163.com">13013806823@163.com</a>
-  </div>
-</div></header>
+</header>
 
+<main>
 <section id="projects"><div class="wrap">
-  <h2>AI 与后端项目</h2>
-  <p class="sub">点「交互演示」可直接上手。演示里的数字、SQL、事件流都取自仓库里的真实测试或评测输出，每个演示都标了来源；网页本身不连后端、不调用大模型。</p>
-  <div class="filters" role="tablist">
-    <button class="on" data-f="all">全部</button><button data-f="java">Java 后端</button><button data-f="ai">AI Agent</button><button data-f="py">Python</button>
+  <div id="project-showcase" v-cloak>
+    <div class="section-head">
+      <div><h2>AI 与后端项目</h2><p class="sub">在浏览器里查看源自仓库的测试、评测与流式运行记录。</p></div>
+      <div class="filters" role="group" aria-label="按技术方向筛选项目">
+        <button v-for="filter in filters" :key="filter.id" type="button" :aria-pressed="active === filter.id" @click="active = filter.id">{{ filter.label }}</button>
+      </div>
+    </div>
+    <div class="grid g2" id="cards">
+      <article v-for="project in projects" :key="project.id" v-show="matches(project)" class="card project-card">
+        <div class="project-metric" :class="project.id">
+          <span>{{ project.metric.context }}</span>
+          <div><strong>{{ project.metric.value }}</strong> {{ project.metric.unit }}</div>
+        </div>
+        <div class="project-content">
+          <div class="card-top"><span class="cat" :class="project.category">{{ project.label }}</span><a class="project-commits" :href="project.source + '/commits'" target="_blank" rel="noopener">{{ project.commits }}</a></div>
+          <h3>{{ project.title }}</h3>
+          <p class="one">{{ project.description }}</p>
+          <div class="tags">
+            <span v-for="tag in project.tags.slice(0, 4)" :key="tag" class="tag">{{ tag }}</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn demo" :data-demo="project.id">交互演示</button>
+            <a class="btn" :href="project.source" target="_blank" rel="noopener">源码</a>
+          </div>
+          <details class="project-details">
+            <summary>技术细节</summary>
+            <div v-if="project.tags.length > 4" class="tags">
+              <span v-for="tag in project.tags.slice(4)" :key="tag" class="tag">{{ tag }}</span>
+            </div>
+            <ul><li v-for="detail in project.details" :key="detail.text"><b v-if="detail.label">{{ detail.label }}</b>{{ detail.text }}</li></ul>
+            <a class="sha" :href="project.source + '/commit/' + project.revision" target="_blank" rel="noopener">查看提交 {{ project.revision }}</a>
+          </details>
+        </div>
+      </article>
+    </div>
   </div>
-  <div class="grid g2" id="cards">
+  <noscript><p>启用 JavaScript 可筛选项目和运行演示。<a href="https://github.com/yang-cloud-0?tab=repositories">浏览 GitHub 源码</a></p></noscript>
 
-    <article class="card reveal" data-cat="java ai">
-      <div class="card-top"><h3>企业 IT 服务工单平台（含 AI 分派）</h3><span class="cat java">Java 后端</span></div>
-      <p class="one">员工提交 IT 工单，大模型判断分类、优先级并推荐处理坐席，坐席在网页工作台实时看到新单并领取；超过 SLA 的工单自动升级。</p>
-      <div class="tags"><span class="tag">Java 17</span><span class="tag">Spring Boot 3.4</span><span class="tag">Spring Security + JWT</span><span class="tag">MyBatis-Plus</span><span class="tag">MySQL</span><span class="tag">Redis / Redisson</span><span class="tag">RabbitMQ</span><span class="tag">Spring AI</span><span class="tag">Vue 3</span><span class="tag">Testcontainers</span></div>
-      <ul>
-        <li><b>幂等：</b>requestId 去重，10 个线程同时提交同一请求，数据库只入库 1 条。</li>
-        <li><b>抢单：</b>Redisson 分布式锁加 version 乐观锁，4 个坐席同时领同一张单只有 1 人成功。</li>
-        <li><b>缓存一致性：</b>三种写库/删缓存顺序各跑 500 轮，延迟双删不一致 1 次（刻意放大竞争窗口的实验）。</li>
-        <li><b>异步与超时：</b>事务提交后再发 MQ；TTL 死信队列做 SLA 超时升级；SSE + Redis Pub/Sub 跨实例推送。</li>
-        <li><b>测试：</b>Testcontainers 起真实 MySQL / Redis / RabbitMQ，18 个测试类、33 个用例全部通过。</li>
-      </ul>
-      <div class="card-actions">
-        <button class="btn demo" data-demo="ticket">▶ 交互演示</button>
-        <a href="https://github.com/yang-cloud-0/it-ticket-agent" target="_blank" rel="noopener">仓库</a>
-        <a href="https://github.com/yang-cloud-0/it-ticket-agent/commits" target="_blank" rel="noopener">17 次提交</a>
-        <a class="sha" href="https://github.com/yang-cloud-0/it-ticket-agent/commit/e570151" target="_blank" rel="noopener">e570151</a>
-      </div>
-    </article>
-
-    <article class="card reveal" data-cat="ai py">
-      <div class="card-top"><h3>电商经营数据问数 Agent（NL2SQL）</h3><span class="cat ai">AI Agent</span></div>
-      <p class="one">用自然语言问电商经营数据（如“华南大区 10 月的 GMV 是多少”），Agent 先召回元数据再生成 SQL、执行，并通过 SSE 推送每一步进度。</p>
-      <div class="tags"><span class="tag">Python</span><span class="tag">LangGraph</span><span class="tag">FastAPI</span><span class="tag">SSE</span><span class="tag">MySQL</span><span class="tag">Qdrant</span><span class="tag">Elasticsearch</span><span class="tag">sqlglot</span><span class="tag">MCP</span></div>
-      <ul>
-        <li><b>先检索后生成：</b>字段和指标口径向量化存 Qdrant，维度取值放 ES，只把召回并裁剪后的表结构写进提示词。</li>
-        <li><b>安全：</b>sqlglot 校验 + EXPLAIN 预检，失败经纠错回边重试；只读账号执行 DELETE 被数据库拒绝（集成测试验证）。</li>
-        <li><b>交互：</b>支持多轮追问；同一说法对应多个指标口径时反问用户；另封装为 MCP Server。</li>
-        <li><b>评测：</b>自建 40 题评测集，qwen-plus 实测 SQL 可执行率 100%、结果正确率 75.0% / 77.5%（两版），本轮纠错未被触发。</li>
-      </ul>
-      <div class="card-actions">
-        <button class="btn demo" data-demo="nl2sql">▶ 交互演示：浏览器里跑 40 道评测题</button>
-        <a href="https://github.com/yang-cloud-0/nl2sql-shop-agent" target="_blank" rel="noopener">仓库</a>
-        <a href="https://github.com/yang-cloud-0/nl2sql-shop-agent/commits" target="_blank" rel="noopener">21 次提交</a>
-        <a class="sha" href="https://github.com/yang-cloud-0/nl2sql-shop-agent/commit/fd0704e" target="_blank" rel="noopener">fd0704e</a>
-      </div>
-    </article>
-
-    <article class="card reveal" data-cat="ai py">
-      <div class="card-top"><h3>MewCode Lite · 手写终端编码 Agent</h3><span class="cat ai">AI Agent</span></div>
-      <p class="one">不用 Agent 框架，手写实现最小可用的终端编码 Agent：给一句任务，它自己读文件、写文件、搜代码、跑命令，一步步完成。学习型项目 v0.1。</p>
-      <div class="tags"><span class="tag">Python 标准库</span><span class="tag">Function Calling</span><span class="tag">ReAct</span><span class="tag">pytest</span></div>
-      <ul>
-        <li>ReAct 式主循环；流式响应中把按 index 分组的 tool_calls 碎片拼回完整调用。</li>
-        <li>工具出错回传结构化错误让模型自行重试；最大步数和重复调用检测防止死循环。</li>
-        <li>文件工具限制在工作区内，危险命令黑名单，非只读命令需人工确认；仓库含 19 个 pytest 用例。</li>
-      </ul>
-      <div class="card-actions">
-        <button class="btn demo" data-demo="mewcode">▶ 交互演示：Agent 主循环回放</button>
-        <a href="https://github.com/yang-cloud-0/mewcode" target="_blank" rel="noopener">仓库</a>
-        <a href="https://github.com/yang-cloud-0/mewcode/commits" target="_blank" rel="noopener">9 次提交</a>
-        <a class="sha" href="https://github.com/yang-cloud-0/mewcode/commit/33e00e5" target="_blank" rel="noopener">33e00e5</a>
-      </div>
-    </article>
-
-    <article class="card reveal" data-cat="ai py">
-      <div class="card-top"><h3>termchat · 多协议 LLM 终端对话助手</h3><span class="cat py">Python</span></div>
-      <p class="one">在终端里和大模型对话。用 typing.Protocol 定义统一的 Provider 接口，把 OpenAI 与 Anthropic 两种完全不同的流式协议翻译成 3 种统一事件，界面只认这 3 种。</p>
-      <div class="tags"><span class="tag">Python</span><span class="tag">httpx 流式</span><span class="tag">SSE 解析</span><span class="tag">Textual</span><span class="tag">pytest</span></div>
-      <ul>
-        <li>接入 OpenAI 兼容协议（自定义 base_url）和 Anthropic 协议，分别丢弃 reasoning_content / thinking 增量。</li>
-        <li>鉴权、限流、模型不存在、网络四类错误分类提示，出错不中断会话；/use 切换模型时保留历史。</li>
-        <li>19 个测试用例，不需要网络和密钥。范围说明：这是对话助手，没有实现工具调用循环。</li>
-      </ul>
-      <div class="card-actions">
-        <button class="btn demo" data-demo="termchat">▶ 交互演示：两种协议 → 统一事件</button>
-        <a href="https://github.com/yang-cloud-0/llm-terminal-chat" target="_blank" rel="noopener">仓库</a>
-        <a href="https://github.com/yang-cloud-0/llm-terminal-chat/commits" target="_blank" rel="noopener">9 次提交</a>
-        <a class="sha" href="https://github.com/yang-cloud-0/llm-terminal-chat/commit/da26a44" target="_blank" rel="noopener">da26a44</a>
-      </div>
-    </article>
-  </div>
-
-  <h3 style="margin:30px 0 12px;font-size:18px">学习记录</h3>
+  <h3 class="secondary-title">学习记录</h3>
   <div class="grid mini">
-    <article class="card reveal">
+    <article class="card">
       <h3>Vue3 商城练习</h3>
       <p class="one">学习 Vue3 时跟做的商城项目：Vite 工程、布局与一级导航渲染、吸顶导航、Pinia 管理导航数据、首页结构拆分。</p>
       <div class="tags"><span class="tag">Vue 3</span><span class="tag">Vite</span><span class="tag">Pinia</span></div>
@@ -139,11 +108,10 @@
   <h2>游戏作品</h2>
   <p class="sub">用 Claude Code、Codex 辅助开发，自己定玩法、验收和上线。源码与提交记录都在 GitHub，点击截图可放大。</p>
 
-  <article class="card featured reveal" style="margin-bottom:20px">
+  <article class="card featured">
     <div class="game">
       <div>
-        <div class="kicker" style="margin-bottom:10px">代表作品</div>
-        <div class="gtitle"><img src="assets/img/lr-icon.png" alt="光绳守夜人图标"><div><h3 style="font-size:24px">光绳守夜人<span class="badge">TapTap 已上线测试</span></h3><span style="color:var(--ink-3);font-size:14px">竖屏 · 单指画圈封印 Roguelike · TapTap 制造（Lua + NanoVG）· v0.3.0</span></div></div>
+        <div class="gtitle"><img src="assets/img/lr-icon.png" alt="光绳守夜人图标"><div><h3>光绳守夜人<span class="badge">TapTap 已上线测试</span></h3><span class="game-meta">竖屏 · 单指画圈封印 Roguelike · TapTap 制造（Lua + NanoVG）· v0.3.0</span></div></div>
         <p class="one">按住屏幕拖出一条光绳，首尾交叉成圈，圈内的暗影被封印，守住屏幕中央的灯笼。圈越小伤害越高，圈越大一次封得越多，画得够圆还有加成。</p>
         <ul>
           <li><b>五种模式：</b>守夜（12 波，终局首领夜魇）、长夜（无尽）、行灯、破阵、每日一夜（每天固定种子和词条）。</li>
@@ -160,20 +128,20 @@
         </div>
       </div>
       <div class="shots portrait">
-        <img src="assets/img/lr-1.jpg" alt="水墨画圈封印" loading="lazy">
-        <img src="assets/img/lr-2.jpg" alt="冰蓝主题夜魇首领" loading="lazy">
-        <img src="assets/img/lr-5.jpg" alt="墨斗格斗红招" loading="lazy">
-        <img src="assets/img/lr-6.jpg" alt="雨夜弹反" loading="lazy">
-        <img src="assets/img/lr-3.jpg" alt="心情主题选择" loading="lazy">
-        <img src="assets/img/lr-4.jpg" alt="主菜单" loading="lazy">
+        <button type="button" aria-label="放大截图：水墨画圈封印"><img src="assets/img/lr-1.jpg" alt="水墨画圈封印" loading="lazy"></button>
+        <button type="button" aria-label="放大截图：冰蓝主题夜魇首领"><img src="assets/img/lr-2.jpg" alt="冰蓝主题夜魇首领" loading="lazy"></button>
+        <button type="button" aria-label="放大截图：墨斗格斗红招"><img src="assets/img/lr-5.jpg" alt="墨斗格斗红招" loading="lazy"></button>
+        <button type="button" aria-label="放大截图：雨夜弹反"><img src="assets/img/lr-6.jpg" alt="雨夜弹反" loading="lazy"></button>
+        <button type="button" aria-label="放大截图：心情主题选择"><img src="assets/img/lr-3.jpg" alt="心情主题选择" loading="lazy"></button>
+        <button type="button" aria-label="放大截图：主菜单"><img src="assets/img/lr-4.jpg" alt="主菜单" loading="lazy"></button>
       </div>
     </div>
   </article>
 
-  <article class="card reveal">
+  <article class="card">
     <div class="game">
       <div>
-        <div class="gtitle"><div><h3>听雨破墨<span class="badge">可在线试玩</span></h3><span style="color:var(--ink-3);font-size:14px">横屏 · 水墨风动作 Roguelite · Cocos Creator 3.8.8 · v0.3.0</span></div></div>
+        <div class="gtitle"><div><h3>听雨破墨<span class="badge">可在线试玩</span></h3><span class="game-meta">横屏 · 水墨风动作 Roguelite · Cocos Creator 3.8.8 · v0.3.0</span></div></div>
         <p class="one">俯视角自由走位战斗：墨痕远征关卡、心境主题与天气、永久修炼成长，以及本机 AI 对手的同种子影子竞速排位。</p>
         <ul>
           <li>墨痕远征：点亮听雨碑选遗物、击败半血加速的金环巡卫、在回澜阵内完成封印，支持暂停存档恢复。</li>
@@ -188,9 +156,9 @@
         </div>
       </div>
       <div class="shots land">
-        <img src="assets/img/ty-1.jpg" alt="战斗画面" loading="lazy">
-        <img src="assets/img/ty-2.jpg" alt="主菜单" loading="lazy">
-        <img src="assets/img/ty-3.jpg" alt="配招" loading="lazy">
+        <button type="button" aria-label="放大截图：战斗画面"><img src="assets/img/ty-1.jpg" alt="战斗画面" loading="lazy"></button>
+        <button type="button" aria-label="放大截图：主菜单"><img src="assets/img/ty-2.jpg" alt="主菜单" loading="lazy"></button>
+        <button type="button" aria-label="放大截图：配招"><img src="assets/img/ty-3.jpg" alt="配招" loading="lazy"></button>
       </div>
     </div>
   </article>
@@ -198,29 +166,39 @@
 
 <section id="about"><div class="wrap">
   <h2>教育与技能</h2>
-  <p class="sub">以简历为准。</p>
-  <div class="edu reveal"><div><b>宁夏大学</b> · 计算机技术 · 硕士</div><span>2025.09 – 2028.06 · 研究生入学最高奖学金</span></div>
-  <div class="edu reveal"><div><b>江苏大学京江学院</b> · 软件工程 · 本科</div><span>2019.09 – 2023.06</span></div>
+  <div class="edu"><div><b>宁夏大学</b> · 计算机技术 · 硕士</div><span>2025.09 – 2028.06</span></div>
+  <div class="edu"><div><b>江苏大学京江学院</b> · 软件工程 · 本科</div><span>2019.09 – 2023.06</span></div>
   <div class="chips"><span class="chip">软件设计师（中级）</span><span class="chip">CET-6</span><span class="chip">蓝桥杯研究生组省赛二等奖</span><span class="chip">研究生入学最高奖学金</span></div>
   <div class="skills">
-    <div class="skill reveal"><b>Java 后端</b>Java 基础、集合与多线程；Spring Boot、MyBatis、MySQL、Redis；RabbitMQ 消息与死信队列（见工单平台）。</div>
-    <div class="skill reveal"><b>Python 与 AI 应用</b>FastAPI、SSE 流式输出、Pydantic、asyncio；LangChain、LangGraph、Function Calling、RAG、NL2SQL；接入过 OpenAI / Anthropic 协议及国产兼容模型。</div>
-    <div class="skill reveal"><b>工程与部署</b>Docker Compose、Nginx、Git、Linux 常用操作与云服务器部署；了解 Vue3；日常使用 Claude Code、Codex 辅助开发。</div>
+    <div class="skill"><b>Java 后端</b>Java 基础、集合与多线程；Spring Boot、MyBatis、MySQL、Redis；RabbitMQ 消息与死信队列（见工单平台）。</div>
+    <div class="skill"><b>Python 与 AI 应用</b>FastAPI、SSE 流式输出、Pydantic、asyncio；LangChain、LangGraph、Function Calling、RAG、NL2SQL；接入过 OpenAI / Anthropic 协议及国产兼容模型。</div>
+    <div class="skill"><b>工程与部署</b>Docker Compose、Nginx、Git、Linux 常用操作与云服务器部署；了解 Vue3；日常使用 Claude Code、Codex 辅助开发。</div>
   </div>
 </div></section>
 
 <section id="contact"><div class="wrap">
-  <h2>联系</h2>
-  <div class="note">邮箱 <a href="mailto:13013806823@163.com">13013806823@163.com</a> · GitHub <a href="https://github.com/yang-cloud-0" target="_blank" rel="noopener">yang-cloud-0</a>。欢迎直接看代码和提交记录后联系我。</div>
+  <div class="contact-box">
+    <div><h2>联系</h2><p>Java 后端 / AI Agent 应用开发实习</p></div>
+    <div class="btns">
+      <a class="btn primary" href="mailto:13013806823@163.com">13013806823@163.com</a>
+      <a class="btn" href="https://github.com/yang-cloud-0" target="_blank" rel="noopener">GitHub · yang-cloud-0</a>
+    </div>
+  </div>
 </div></section>
+</main>
 
-<footer><div class="wrap">© 2026 郭朝阳 · 纯静态页面，内容均可通过上方链接核实。</div></footer>
+<footer><div class="wrap">© 2026 郭朝阳 <a href="#top">回到顶部</a></div></footer>
 
-<div id="lb"><img alt=""></div>
+<dialog id="lb" aria-label="游戏截图预览">
+  <button type="button" class="x" aria-label="关闭截图">×</button>
+  <img alt="">
+</dialog>
 <dialog id="demo" aria-labelledby="demoTitle">
   <div class="dhead"><h3 id="demoTitle"></h3><button class="x" aria-label="关闭" onclick="document.getElementById('demo').close()">×</button></div>
   <div class="dbody" id="demoBody"></div>
 </dialog>
-<script src="assets/app.js"></script>
+<script src="assets/vendor/vue.global.prod.js" defer></script>
+<script src="assets/projects.js" defer></script>
+<script src="assets/app.js?v=2" defer></script>
 </body>
 </html>

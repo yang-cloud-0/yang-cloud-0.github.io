@@ -9,89 +9,67 @@ function wait(ms){return new Promise(function(r){setTimeout(r,reduce?0:ms);});}
 var GH='https://github.com/yang-cloud-0/';
 
 /* ---------- theme ---------- */
-var root=document.documentElement;
-try{var saved=localStorage.getItem('theme');if(saved)root.dataset.theme=saved;}catch(e){}
-$('#themeBtn').addEventListener('click',function(){
-  var dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
-  root.dataset.theme=dark?'light':'dark';
-  try{localStorage.setItem('theme',root.dataset.theme);}catch(e){}
+var root=document.documentElement, themeBtn=$('#themeBtn');
+var systemTheme=matchMedia('(prefers-color-scheme: dark)');
+var themeOverride;
+try{
+  var saved=localStorage.getItem('theme');
+  if(saved==='light'||saved==='dark')themeOverride=saved;
+}catch(e){}
+function isDark(){
+  return themeOverride ? themeOverride==='dark' : systemTheme.matches;
+}
+function updateThemeButton(){
+  root.dataset.theme=isDark()?'dark':'light';
+  themeBtn.setAttribute('aria-pressed', String(isDark()));
+  themeBtn.textContent=isDark()?'☾':'☀';
+}
+themeBtn.addEventListener('click',function(){
+  themeOverride=isDark()?'light':'dark';
+  try{localStorage.setItem('theme',themeOverride);}catch(e){}
+  updateThemeButton();
 });
+systemTheme.addEventListener('change',updateThemeButton);
+updateThemeButton();
 
 /* ---------- lightbox ---------- */
 var lb=$('#lb'),lbi=$('img',lb);
-$$('.shots img').forEach(function(im){im.addEventListener('click',function(){lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('on');});});
-lb.addEventListener('click',function(){lb.classList.remove('on');});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on');});
+$$('.shots button').forEach(function(button){
+  button.addEventListener('click',function(){
+    var image=$('img',button);
+    lbi.src=image.currentSrc||image.src;
+    lbi.alt=image.alt;
+    lb.showModal();
+  });
+});
+$('.x',lb).addEventListener('click',function(){lb.close();});
+lb.addEventListener('click',function(e){if(e.target===lb)lb.close();});
 
 /* ---------- scroll progress + nav highlight ---------- */
-var bar=$('#progress'),navLinks=$$('nav .links a');
+var bar=$('#progress'),navLinks=$$('nav .links a'),nav=$('nav');
 function onScroll(){
-  var h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%';
-  var cur=null;navLinks.forEach(function(a){var s=$(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<120)cur=a;});
-  navLinks.forEach(function(a){a.classList.toggle('on',a===cur);});
+  var range=document.documentElement.scrollHeight-innerHeight;
+  bar.style.width=(range>0?Math.max(0,Math.min(100,scrollY/range*100)):0)+'%';
+  var cur=null, navEdge=nav.getBoundingClientRect().bottom+36;
+  navLinks.forEach(function(a){if($(a.hash).getBoundingClientRect().top<=navEdge)cur=a;});
+  if(range>0&&scrollY>=range-2)cur=navLinks[navLinks.length-1];
+  navLinks.forEach(function(a){
+    if(a===cur)a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  });
 }
-addEventListener('scroll',onScroll,{passive:true});onScroll();
-
-/* ---------- reveal + count-up ---------- */
-if('IntersectionObserver' in window&&!reduce){
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
-  $$('.reveal').forEach(function(x){io.observe(x);});
-}else $$('.reveal').forEach(function(x){x.classList.add('in');});
-$$('[data-count]').forEach(function(b){
-  var n=+b.dataset.count,t0=null;if(reduce){b.textContent=n;return;}
-  function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}
-  requestAnimationFrame(step);
-});
-
-/* ---------- hero typing (each line is a real result shown below) ---------- */
-var lines=['> 10 个线程并发提交同一请求 → 数据库入库 1 条','> 40 道问数评测题 → SQL 可执行率 100%，正确率 77.5%','> OpenAI / Anthropic 两种流式协议 → 3 种统一事件','> 《光绳守夜人》TapTap 已上线测试 · 25 次提交'];
-var ty=$('#typing');
-(async function(){
-  if(reduce){ty.textContent=lines[0];return;}
-  for(var i=0;;i=(i+1)%lines.length){
-    var s=lines[i];
-    for(var j=1;j<=s.length;j++){ty.textContent=s.slice(0,j);await wait(42);}
-    await wait(1900);
-    for(var k=s.length;k>=0;k-=3){ty.textContent=s.slice(0,k);await wait(14);}
-    await wait(250);
-  }
-})();
-
-/* ---------- hero canvas: a light rope following the pointer ---------- */
-(function(){
-  var cv=$('#ink');if(!cv||reduce)return;var cx=cv.getContext('2d'),hero=cv.parentElement,pts=[],W=0,H=0,dpr=Math.min(2,devicePixelRatio||1),last=0,auto=true,t=0;
-  function size(){W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);}
-  size();addEventListener('resize',size);
-  hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();auto=false;last=performance.now();pts.push({x:e.clientX-r.left,y:e.clientY-r.top,a:1});});
-  function color(){return getComputedStyle(root).getPropertyValue('--accent').trim()||'#b23a2e';}
-  var col=color();new MutationObserver(function(){col=color();}).observe(root,{attributes:true});
-  function frame(now){
-    if(!auto&&now-last>2500)auto=true;
-    if(auto){t+=0.012;pts.push({x:W*(.72+.18*Math.sin(t*1.3)),y:H*(.45+.28*Math.sin(t*2.1+1)),a:1});}
-    cx.clearRect(0,0,W,H);
-    for(var i=0;i<pts.length;i++)pts[i].a-=0.018;
-    while(pts.length&&pts[0].a<=0)pts.shift();
-    if(pts.length>1){
-      cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle=col;
-      for(var j=1;j<pts.length;j++){var p=pts[j],q=pts[j-1];cx.globalAlpha=p.a*.8;cx.lineWidth=1+p.a*5;cx.beginPath();cx.moveTo(q.x,q.y);cx.lineTo(p.x,p.y);cx.stroke();}
-      cx.globalAlpha=1;
-    }
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-})();
-
-/* ---------- filters ---------- */
-$$('.filters button').forEach(function(b){b.addEventListener('click',function(){
-  $$('.filters button').forEach(function(x){x.classList.toggle('on',x===b);});
-  var f=b.dataset.f;$$('#cards .card').forEach(function(c){c.classList.toggle('hide',f!=='all'&&c.dataset.cat.split(' ').indexOf(f)<0);});
-});});
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',onScroll);
+onScroll();
 
 /* ---------- demo dialog ---------- */
 var dlg=$('#demo'),dTitle=$('#demoTitle'),dBody=$('#demoBody'),runId=0;
 dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
 dlg.addEventListener('close',function(){runId++;});
-$$('[data-demo]').forEach(function(b){b.addEventListener('click',function(){openDemo(b.dataset.demo);});});
+$('#projects').addEventListener('click',function(e){
+  var button=e.target.closest('[data-demo]');
+  if(button)openDemo(button.dataset.demo);
+});
 function openDemo(name){
   runId++;dBody.innerHTML='';
   var d=DEMOS[name];dTitle.textContent=d.title;d.render(dBody);
