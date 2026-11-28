@@ -40,7 +40,12 @@ updateThemeButton();
     var copy=$('.stream-copy',card);
     var output=el('span',{class:'stream-output','aria-hidden':'true'});
     copy.after(output);
-    return {card:card,output:output,text:copy.textContent};
+    return {
+      card:card,output:output,text:copy.textContent,
+      milestones:$$('[data-scene-step]',card).map(function(node){
+        return {node:node,at:Number(node.dataset.sceneStep)};
+      }),
+    };
   });
   var length=Math.max.apply(null,cards.map(function(item){return item.text.length;}));
   var shown=0, paused=false, timer;
@@ -52,7 +57,12 @@ updateThemeButton();
     toggle.hidden=motion.matches;
     toggle.textContent=finished?'重播':paused?'继续':'暂停';
     toggle.setAttribute('aria-label',toggle.textContent+'项目亮点');
+    var progress=motion.matches?1:Math.min(1,shown/length);
     cards.forEach(function(item){
+      item.card.style.setProperty('--scene-progress',progress);
+      item.milestones.forEach(function(milestone){
+        milestone.node.classList.toggle('is-pending',progress<milestone.at);
+      });
       if(motion.matches||shown>=item.text.length){
         delete item.card.dataset.typing;
         item.output.textContent='';
@@ -165,7 +175,7 @@ onScroll();
 var dlg=$('#demo'),dTitle=$('#demoTitle'),dBody=$('#demoBody'),runId=0;
 dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
 dlg.addEventListener('close',function(){runId++;});
-$('#projects').addEventListener('click',function(e){
+document.addEventListener('click',function(e){
   var button=e.target.closest('[data-demo]');
   if(button)openDemo(button.dataset.demo);
 });

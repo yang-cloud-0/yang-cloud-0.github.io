@@ -6,7 +6,7 @@
 <title>郭朝阳 · 个人主页</title>
 <meta name="description" content="郭朝阳的软件开发实习作品集，展示 Java 后端、前后端分离和 AI Agent 项目。提供交互演示、项目源码和评测记录。">
 <link rel="icon" href="assets/img/lr-icon.png">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#practice">跳到项目</a>
@@ -47,26 +47,53 @@
         <button id="stream-toggle" type="button" hidden>暂停</button>
       </div>
       <div class="stream-grid">
-        <a class="stream-card" href="#practice">
+        <article class="stream-card stack-card">
           <span class="stream-label">早期 Java 项目</span>
           <h3>两套 Spring Boot 业务接口</h3>
+          <div class="stream-visual stack-scene" aria-hidden="true">
+            <div class="scene-row" data-scene-step="0.06"><code>Spring Boot</code><span>业务接口</span></div>
+            <div class="scene-row" data-scene-step="0.32"><code>MyBatis</code><span>查询与持久化</span></div>
+            <div class="scene-row" data-scene-step="0.56"><code>MySQL</code><span>业务数据</span></div>
+          </div>
           <p class="stream-line"><span class="stream-copy">用 MyBatis 实现文章分类和分页查询，在外卖后端写了菜品管理，并校验在售状态和套餐关联。</span></p>
-        </a>
-        <a class="stream-card" href="#projects">
+          <a class="stream-action" href="#practice">查看工程实践</a>
+        </article>
+        <article class="stream-card ticket-card">
           <span class="stream-label">Java 后端</span>
           <h3>10 路并发，1 条入库</h3>
+          <div class="stream-visual ticket-scene" aria-hidden="true">
+            <div class="request-input">
+              <span>同一请求 ID</span>
+              <div class="request-points" data-scene-step="0.12"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <span class="scene-rail" data-scene-step="0.35"></span>
+            <div class="request-result" data-scene-step="0.58"><strong>1 条</strong><span>写入数据库</span></div>
+          </div>
           <p class="stream-line"><span class="stream-copy">用请求 ID 去重，给并发抢单加锁，并用 RabbitMQ 做工单超时升级。33 个测试用例通过。</span></p>
-        </a>
-        <a class="stream-card" href="#projects">
+          <button type="button" class="stream-action" data-demo="ticket">运行并发实验</button>
+        </article>
+        <article class="stream-card sql-card">
           <span class="stream-label">AI Agent</span>
           <h3>问数实测 40 题，正确率 77.5%</h3>
+          <div class="stream-visual sql-scene" aria-hidden="true">
+            <div class="scene-row" data-scene-step="0.14"><span>检索字段</span><span>生成 SQL</span><span>核对结果</span></div>
+            <div class="hero-score" data-scene-step="0.31"><span>结果正确</span><strong>31 / 40</strong></div>
+            <div class="hero-score-track"><span></span></div>
+          </div>
           <p class="stream-line"><span class="stream-copy">先检索字段和指标口径，再生成 SQL。自建评测集，逐题比对查询结果。</span></p>
-        </a>
-        <a class="stream-card" href="#projects">
+          <button type="button" class="stream-action" data-demo="nl2sql">打开问数评测</button>
+        </article>
+        <article class="stream-card agent-card">
           <span class="stream-label">Agent 工具链</span>
           <h3>手写工具循环，统一两种事件流</h3>
+          <div class="stream-visual agent-scene" aria-hidden="true">
+            <div class="scene-row" data-scene-step="0.08"><code>01</code><span>模型请求调用工具</span></div>
+            <div class="scene-row" data-scene-step="0.33"><code>02</code><span>拼接参数并执行</span></div>
+            <div class="scene-row" data-scene-step="0.57"><code>03</code><span>结果回到上下文</span></div>
+          </div>
           <p class="stream-line"><span class="stream-copy">MewCode 手写 ReAct 工具循环。termchat 将 OpenAI 和 Anthropic 的流式响应统一成 3 类事件。</span></p>
-        </a>
+          <button type="button" class="stream-action" data-demo="mewcode">回放工具调用</button>
+        </article>
       </div>
     </div>
   </div>
@@ -278,7 +305,7 @@
           <li>网页版支持触屏摇杆与多点触控、键盘操作；用浏览器自动化脚本做冒烟和手机横屏测试。</li>
         </ul>
         <div class="card-actions">
-          <a class="btn demo" href="play/tingyu/" target="_blank" rel="noopener">▶ 在线试玩（约 55 MB）</a>
+          <a class="btn demo" href="play/tingyu/?v=menu-fix" target="_blank" rel="noopener">▶ 在线试玩（约 55 MB）</a>
           <a href="https://github.com/yang-cloud-0/tingyu-pomo" target="_blank" rel="noopener">源码仓库</a>
           <a href="https://github.com/yang-cloud-0/tingyu-pomo/commits" target="_blank" rel="noopener">5 次提交</a>
           <span>99 项单测通过 · WASD 移动 · J 轻击 · 按住 K 蓄力 · L 闪避</span>
@@ -317,6 +344,7 @@
     <div class="btns">
       <a class="btn primary" href="mailto:13013806823@163.com">13013806823@163.com</a>
       <a class="btn" href="https://github.com/yang-cloud-0" target="_blank" rel="noopener">GitHub · yang-cloud-0</a>
+      <a class="btn" href="https://gitee.com/sky_gcy" target="_blank" rel="noopener">Gitee · sky_gcy</a>
     </div>
   </div>
 </div></section>
@@ -349,6 +377,6 @@
 <script src="assets/vendor/vue.global.prod.js" defer></script>
 <script src="assets/projects.js" defer></script>
 <script src="assets/practice.js?v=5" defer></script>
-<script src="assets/app.js?v=5" defer></script>
+<script src="assets/app.js?v=7" defer></script>
 </body>
 </html>
