@@ -152,18 +152,18 @@ updateThemeButton();
   preview.addEventListener('click',close);
   if(!reduce&&matchMedia('(min-width:1180px)').matches){
     var games=$('#games'), fired=false;
-    if(games&&'IntersectionObserver' in window){
-      var gio=new IntersectionObserver(function(es){
-        es.forEach(function(e){
-          if(e.isIntersecting&&!fired){
-            fired=true;gio.disconnect();
-            intro=true;update();
-            hideTimer=setTimeout(function(){intro=false;update();},2600);
-          }
-        });
-      },{threshold:.4});
-      gio.observe(games);
+    function previewOnce(){
+      if(fired)return;
+      if(!games)return;
+      var r=games.getBoundingClientRect();
+      if(r.top<innerHeight*.8&&r.bottom>0){
+        fired=true;
+        intro=true;update();
+        hideTimer=setTimeout(function(){intro=false;update();},2600);
+      }
     }
+    window.addEventListener('scroll',previewOnce,{passive:true});
+    setTimeout(previewOnce,600);
   }
   update();
 })();
@@ -429,19 +429,18 @@ function table(r){
   async function loop(){
     if(running)return;running=true;
     while(alive){
-      items.forEach(function(o){o.out.textContent='';o.li.classList.remove('on');});
-      await sleep(420);
-      for(var k=0;k<items.length&&alive;k++){
-        var o=items[k];o.li.classList.add('on');
-        for(var i=1;i<=o.text.length&&alive;i++){
-          while(document.hidden&&alive)await sleep(320);
-          o.out.textContent=o.text.slice(0,i);
-          await sleep(19);
-        }
-        o.li.classList.remove('on');
-        await sleep(360);
+      var maxLen=0;
+      items.forEach(function(o){maxLen=Math.max(maxLen,o.text.length);});
+      items.forEach(function(o){o.out.textContent='';o.li.classList.add('on');});
+      for(var s=1;s<=maxLen&&alive;s++){
+        while(document.hidden&&alive)await sleep(320);
+        items.forEach(function(o){
+          if(s<=o.text.length)o.out.textContent=o.text.slice(0,s);
+        });
+        await sleep(20);
       }
-      await sleep(3400);
+      items.forEach(function(o){o.li.classList.remove('on');});
+      await sleep(3200);
     }
     running=false;
   }
