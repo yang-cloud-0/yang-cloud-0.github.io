@@ -118,7 +118,7 @@
         if (yy < -24 || yy > H + 24) return;
         var d = mouse.active ? Math.hypot(col.x - mouse.x, yy - mouse.y) : 1e9;
         var hot = d < 250 ? (1 - d / 250) : 0;
-        var a = 0.06 + hot * 0.2;
+        var a = 0.105 + hot * 0.2;
         ctx.fillStyle = 'rgba(' + col.color + ',' + a.toFixed(3) + ')';
         ctx.fillText(item.t, col.x, yy);
       });
