@@ -3,45 +3,6 @@
 
 const projects = [
   {
-    "id": "ticket",
-    "title": "企业 IT 服务工单平台（含 AI 分派）",
-    "category": "java",
-    "categories": ["java", "ai"],
-    "label": "Java 后端",
-    "description": "员工提交 IT 工单，大模型判断分类、优先级并推荐处理坐席，坐席在网页工作台实时看到新单并领取；超过 SLA 的工单自动升级。",
-    "tags": ["Java 17", "Spring Boot 3.4", "Spring Security + JWT", "MyBatis-Plus", "MySQL", "Redis / Redisson", "RabbitMQ", "Spring AI", "Vue 3", "Testcontainers"],
-    "metric": {
-      "context": "测试结果",
-      "value": "33",
-      "unit": "个测试用例通过"
-    },
-    "source": "https://github.com/yang-cloud-0/it-ticket-agent",
-    "commits": "17 次提交",
-    "revision": "e570151",
-    "details": [
-      {
-        "label": "幂等：",
-        "text": "requestId 去重，10 个线程同时提交同一请求，数据库只入库 1 条。"
-      },
-      {
-        "label": "抢单：",
-        "text": "Redisson 分布式锁加 version 乐观锁，4 个坐席同时领同一张单只有 1 人成功。"
-      },
-      {
-        "label": "缓存一致性：",
-        "text": "三种写库/删缓存顺序各跑 500 轮，延迟双删不一致 1 次（刻意放大竞争窗口的实验）。"
-      },
-      {
-        "label": "异步与超时：",
-        "text": "事务提交后再发 MQ；TTL 死信队列做 SLA 超时升级；SSE + Redis Pub/Sub 跨实例推送。"
-      },
-      {
-        "label": "测试：",
-        "text": "Testcontainers 起真实 MySQL / Redis / RabbitMQ，18 个测试类、33 个用例全部通过。"
-      }
-    ]
-  },
-  {
     "id": "nl2sql",
     "title": "电商经营数据问数 Agent（NL2SQL）",
     "category": "ai",
@@ -135,6 +96,45 @@ const projects = [
       {
         "label": "",
         "text": "19 个测试用例，不需要网络和密钥。范围说明：这是对话助手，没有实现工具调用循环。"
+      }
+    ]
+  },
+  {
+    "id": "ticket",
+    "title": "企业 IT 服务工单平台（含 AI 分派）",
+    "category": "java",
+    "categories": ["java", "ai"],
+    "label": "Java 后端",
+    "description": "员工提交 IT 工单，大模型判断分类、优先级并推荐处理坐席，坐席在网页工作台实时看到新单并领取；超过 SLA 的工单自动升级。",
+    "tags": ["Java 17", "Spring Boot 3.4", "Spring Security + JWT", "MyBatis-Plus", "MySQL", "Redis / Redisson", "RabbitMQ", "Spring AI", "Vue 3", "Testcontainers"],
+    "metric": {
+      "context": "工程完整度",
+      "value": "18",
+      "unit": "个测试类 / 33 用例"
+    },
+    "source": "https://github.com/yang-cloud-0/it-ticket-agent",
+    "commits": "17 次提交",
+    "revision": "e570151",
+    "details": [
+      {
+        "label": "幂等：",
+        "text": "requestId 去重，10 个线程同时提交同一请求，数据库只入库 1 条。"
+      },
+      {
+        "label": "抢单：",
+        "text": "Redisson 分布式锁加 version 乐观锁，4 个坐席同时领同一张单只有 1 人成功。"
+      },
+      {
+        "label": "缓存一致性：",
+        "text": "三种写库/删缓存顺序各跑 500 轮，延迟双删不一致 1 次（刻意放大竞争窗口的实验）。"
+      },
+      {
+        "label": "异步与超时：",
+        "text": "事务提交后再发 MQ；TTL 死信队列做 SLA 超时升级；SSE + Redis Pub/Sub 跨实例推送。"
+      },
+      {
+        "label": "测试：",
+        "text": "Testcontainers 起真实 MySQL / Redis / RabbitMQ，18 个测试类、33 个用例覆盖并发与幂等。"
       }
     ]
   }

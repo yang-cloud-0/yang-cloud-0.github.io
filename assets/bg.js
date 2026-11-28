@@ -41,8 +41,44 @@
   ];
   var COLORS = ['18,96,69', '37,73,108', '75,57,107', '101,73,31'];
 
+  /* 随本地时段（html[data-time]）切换的色板：清晨暖、白天墨绿、黄昏橙、夜晚蓝 */
+  function timeKey() {
+    return document.documentElement.dataset.time || 'day';
+  }
+  var PALETTES = {
+    light: { dawn: '146,100,84', day: '18,96,69', dusk: '150,86,54', night: '46,76,118' },
+    dark: { dawn: '232,186,148', day: '152,221,175', dusk: '244,184,140', night: '150,196,235' }
+  };
+  var RAIN = {
+    light: {
+      dawn: ['146,100,84', '122,96,122', '96,110,140', '132,96,72'],
+      day: ['18,96,69', '37,73,108', '75,57,107', '101,73,31'],
+      dusk: ['150,86,54', '122,72,96', '96,82,120', '140,96,60'],
+      night: ['46,76,118', '40,60,96', '62,52,108', '36,72,88']
+    },
+    dark: {
+      dawn: ['212,168,132', '186,166,212', '150,188,212', '212,184,132'],
+      day: ['152,221,175', '150,186,212', '194,168,212', '212,194,150'],
+      dusk: ['244,184,140', '212,150,184', '168,158,212', '244,204,150'],
+      night: ['150,196,235', '132,168,212', '176,158,212', '148,212,204']
+    }
+  };
+
+  function isDark() { return document.documentElement.dataset.theme === 'dark'; }
+
   function palette() {
-    return document.documentElement.dataset.theme === 'dark' ? '152,221,175' : '18,96,69';
+    var p = (isDark() ? PALETTES.dark : PALETTES.light)[timeKey()];
+    return p || (isDark() ? '152,221,175' : '18,96,69');
+  }
+
+  function rainColors() {
+    var set = (isDark() ? RAIN.dark : RAIN.light)[timeKey()];
+    return set || COLORS;
+  }
+
+  function speedMul() {
+    var k = timeKey();
+    return k === 'night' ? 0.82 : k === 'dawn' ? 0.9 : k === 'dusk' ? 0.94 : 1.06;
   }
 
   function buildDots() {
@@ -64,6 +100,8 @@
   function buildRain() {
     rain = [];
     if (W < 780) return;                 // 小屏不铺文字雨，保证性能与干净
+    var RCOL = rainColors();
+    var sm = speedMul();
     var colW = W < 1100 ? 140 : 168;
     var cols = Math.floor(W / colW);
     for (var i = 0; i < cols; i++) {
@@ -75,8 +113,8 @@
       rain.push({
         x: i * colW + 14 + Math.random() * 18,
         items: items,
-        speed: 0.35 + Math.random() * 0.55,
-        color: COLORS[i % COLORS.length]
+        speed: (0.35 + Math.random() * 0.55) * sm,
+        color: RCOL[i % RCOL.length]
       });
     }
   }
@@ -95,10 +133,27 @@
 
   var R = 168, NEAR = 74;
 
+  /* 缓慢漂移的天光：清晨暖橙、白天淡绿、黄昏橙红、夜晚蓝紫 */
+  var GLOW = {
+    light: { dawn: '255,190,150', day: '140,200,160', dusk: '255,170,120', night: '150,170,230' },
+    dark: { dawn: '255,170,120', day: '120,200,150', dusk: '255,150,100', night: '120,140,235' }
+  };
+
   function draw(now) {
     var rgb = palette();
     var t = now / 1000;
     ctx.clearRect(0, 0, W, H);
+
+    var gk = timeKey();
+    var gcol = (isDark() ? GLOW.dark : GLOW.light)[gk] || '140,200,160';
+    var gx = W * (0.25 + 0.5 * (0.5 + 0.5 * Math.sin(t * 0.03)));
+    var gy = H * (0.12 + 0.1 * Math.cos(t * 0.021));
+    var gr = Math.max(W, H) * 0.52;
+    var gg = ctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
+    gg.addColorStop(0, 'rgba(' + gcol + ',' + (isDark() ? 0.1 : 0.065) + ')');
+    gg.addColorStop(1, 'rgba(' + gcol + ',0)');
+    ctx.fillStyle = gg;
+    ctx.fillRect(0, 0, W, H);
 
     if (mouse.active) {
       mouse.x += (mouse.tx - mouse.x) * 0.14;
@@ -118,7 +173,7 @@
         if (yy < -24 || yy > H + 24) return;
         var d = mouse.active ? Math.hypot(col.x - mouse.x, yy - mouse.y) : 1e9;
         var hot = d < 250 ? (1 - d / 250) : 0;
-        var a = 0.135 + hot * 0.22;
+        var a = (timeKey() === 'night' ? 0.165 : timeKey() === 'dusk' ? 0.15 : 0.13) + hot * 0.2;
         ctx.fillStyle = 'rgba(' + col.color + ',' + a.toFixed(3) + ')';
         ctx.fillText(item.t, col.x, yy);
       });
@@ -141,8 +196,9 @@
       var d = mouse.active ? Math.hypot(p.x - mouse.x, dy - mouse.y) : 1e9;
       var near = d < R;
       var k = near ? 1 - d / R : 0;
-      var alpha = near ? 0.14 + k * 0.5 : 0.13;
-      var rad = near ? p.r + k * 1.7 : p.r;
+      var tw = timeKey() === 'night' ? Math.sin(t * 1.7 + p.ph) * 0.07 : 0;
+      var alpha = near ? 0.14 + k * 0.5 : 0.13 + tw;
+      var rad = near ? p.r + k * 1.7 : p.r + (timeKey() === 'night' ? Math.max(0, tw) * 1.4 : 0);
       ctx.beginPath();
       ctx.fillStyle = 'rgba(' + rgb + ',' + alpha.toFixed(3) + ')';
       ctx.arc(p.x, dy, rad, 0, Math.PI * 2);
@@ -193,9 +249,16 @@
     }
   }
 
+  var lastTime = timeKey();
+  var lastTheme = document.documentElement.dataset.theme || '';
   function loop(now) {
     raf = requestAnimationFrame(loop);
     if (document.hidden) return;
+    if (timeKey() !== lastTime || (document.documentElement.dataset.theme || '') !== lastTheme) {
+      lastTime = timeKey();
+      lastTheme = document.documentElement.dataset.theme || '';
+      buildRain();
+    }
     if (now - lastDraw < 33) return;
     lastDraw = now;
     draw(now);

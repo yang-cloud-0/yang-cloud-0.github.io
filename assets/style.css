@@ -566,3 +566,18 @@ table.t th{background:var(--paper-2)}
 .mail-tip{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);max-width:calc(100% - 32px);padding:10px 16px;border-radius:10px;background:#16261f;color:#fff;font-size:13.5px;line-height:1.5;text-align:center;box-shadow:0 12px 34px #00000033;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:999}
 .mail-tip.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion: reduce){.mail-tip{transition:none}}
+
+/* ==== 时间氛围层：清晨 / 白天 / 黄昏 / 夜晚（由 html[data-time] 驱动） ==== */
+html[data-time="dawn"]{--sky-a:#fbe3d0;--sky-b:#e9ecfa}
+html[data-time="day"]{--sky-a:#edf4e9;--sky-b:#e9f1f6}
+html[data-time="dusk"]{--sky-a:#f8dcc4;--sky-b:#eadff0}
+html[data-time="night"]{--sky-a:#d6dfee;--sky-b:#ded9ee}
+:root[data-theme="dark"][data-time="dawn"]{--sky-a:#1a2117;--sky-b:#151f29}
+:root[data-theme="dark"][data-time="day"]{--sky-a:#121b16;--sky-b:#101a22}
+:root[data-theme="dark"][data-time="dusk"]{--sky-a:#1d1d16;--sky-b:#1a1522}
+:root[data-theme="dark"][data-time="night"]{--sky-a:#0b1210;--sky-b:#0b1020}
+html{background:radial-gradient(ellipse 92% 70% at 12% 0%,var(--sky-a,transparent),transparent 68%),
+  radial-gradient(ellipse 80% 65% at 88% 100%,var(--sky-b,transparent),transparent 70%),var(--bg);
+  transition:background 9s linear}
+#sky{display:none}
+@media (prefers-reduced-motion: reduce){html{transition:none}}
