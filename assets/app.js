@@ -49,12 +49,12 @@ updateThemeButton();
   });
   var length=Math.max.apply(null,cards.map(function(item){return item.text.length;}));
   var START=8;
-  var shown=START, paused=false, timer;
+  var shown=START, paused=false, timer, started=false;
 
   function render(){
     clearTimeout(timer);
     var finished=shown>=length;
-    var playing=!finished&&!paused&&!motion.matches&&!document.hidden;
+    var playing=started&&!finished&&!paused&&!motion.matches&&!document.hidden;
     toggle.hidden=motion.matches;
     toggle.textContent=finished?'重播':paused?'继续':'暂停';
     toggle.setAttribute('aria-label',toggle.textContent+'项目亮点');
@@ -84,6 +84,17 @@ updateThemeButton();
   });
   document.addEventListener('visibilitychange',render);
   motion.addEventListener('change',render);
+  // 滚动到「项目亮点」进入视口后才开始流式输出，避免用户在下方时才打完
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting&&!started){started=true;render();}
+      });
+    },{threshold:.35});
+    io.observe(host);
+  }else{
+    started=true;
+  }
   render();
 })();
 

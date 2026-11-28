@@ -89,7 +89,8 @@ nav .links a:hover, nav .links a[aria-current] { background: var(--accent-soft);
 #themeBtn { width: 44px; height: 44px; flex: none; padding: 0; font-size: 19px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); cursor: pointer }
 
 .hero { padding: 46px 0 0; scroll-margin-top: 76px }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: 44px; row-gap: 26px }
+.honors-strip { grid-column: 1 / -1 }
 .honors-strip {
   display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: baseline; gap: 8px 16px;
   padding: 0 0 15px; border: 0; border-bottom: 1px solid var(--line); background: transparent;
@@ -98,7 +99,7 @@ nav .links a:hover, nav .links a[aria-current] { background: var(--accent-soft);
 .honors-strip ul { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none }
 .honors-strip li { padding: 0; background: transparent; color: var(--ink-3); font-size: 12.5px }
 .honors-strip li:first-child { background: transparent; color: var(--warn); font-weight: 720 }
-.intro { min-width: 0 }
+.intro { min-width: 0; grid-column: 1 }
 .intro .btns { margin-top: 22px }
 .intro-stack { margin: 14px 0 0; color: var(--ink-3); font-size: 13.5px; letter-spacing: .02em }
 .intro-summary { max-width: 46rem; margin: 10px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.75; text-wrap: pretty }
@@ -110,6 +111,17 @@ h1 { font-size: clamp(56px, 7.6vw, 92px); line-height: 1; margin: 0 0 2px; lette
 .availability strong { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; background: var(--accent-soft); color: var(--accent); border-radius: 999px; white-space: nowrap; font-weight: 700 }
 .availability strong::before { content: ""; width: 6px; height: 6px; background: currentColor; border-radius: 50% }
 .hero-stream { grid-column: 1 / -1 }
+.hero-aside {
+  grid-column: 2; align-self: end; margin-top: 0;
+  padding: 18px 20px 20px; border: 1px solid var(--line); border-radius: 18px;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  box-shadow: var(--shadow);
+}
+.hero-aside .aside-kicker { margin: 0 0 8px; color: var(--accent); font-size: 11px; font-weight: 760; letter-spacing: .16em }
+.hero-aside h3 { margin: 0 0 10px; font-size: 18px; line-height: 1.4; font-weight: 800; letter-spacing: -.004em }
+.hero-aside ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none }
+.hero-aside li { color: var(--ink-2); font-size: 12.5px; line-height: 1.6; text-wrap: pretty }
+.hero-aside li b { color: var(--ink); font-weight: 750 }
 .hero-stream-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 32px; margin-bottom: 8px }
 .hero-stream-head h2 { margin: 0; font-size: 17px; letter-spacing: 0 }
 #stream-toggle { padding: 3px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); font-size: 13px; cursor: pointer }
@@ -191,12 +203,12 @@ h1 { font-size: clamp(56px, 7.6vw, 92px); line-height: 1; margin: 0 0 2px; lette
 }
 .hero-art {
   position: fixed;
-  right: 18px; top: 88px; bottom: auto; left: auto; transform: none;
+  right: 18px; top: 82px; bottom: auto; left: auto; transform: none;
   width: min(318px, calc(100vw - 48px));
   isolation: isolate;
   display: grid;
   align-items: end;
-  min-height: 216px;
+  min-height: 188px;
   overflow: hidden;
   border: 1px solid #3d5949;
   border-radius: 16px;
@@ -208,12 +220,12 @@ h1 { font-size: clamp(56px, 7.6vw, 92px); line-height: 1; margin: 0 0 2px; lette
 }
 #game-preview[hidden] { display: none }
 @keyframes game-preview-in { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
-.hero-images { position: absolute; inset: 0; display: flex; justify-content: center; align-items: start; gap: 8px; padding-top: 16px; overflow: hidden; z-index: -2; }
-.hero-images img { width: 44%; height: auto; min-width: 0; border: 1px solid #ffffff42; border-radius: 13px; box-shadow: 0 16px 42px #101e1aa0; }
+.hero-images { position: absolute; inset: 0; display: flex; justify-content: center; align-items: start; gap: 8px; padding-top: 12px; overflow: hidden; z-index: -2; }
+.hero-images img { width: 44%; height: 130px; object-fit: cover; min-width: 0; border: 1px solid #ffffff42; border-radius: 13px; box-shadow: 0 16px 42px #101e1aa0; }
 .hero-images img:first-child { transform: rotate(-9deg) translateY(10px); }
 .hero-images img:last-child { transform: rotate(8deg); }
 .hero-art::after { content: ""; position: absolute; inset: 26% 0 0; z-index: -1; background: linear-gradient(transparent, #101e17e8 82%); }
-.hero-caption { display: flex; justify-content: space-between; align-items: end; gap: 9px; padding: 14px; }
+.hero-caption { display: flex; justify-content: space-between; align-items: end; gap: 9px; padding: 10px 14px 12px; }
 .hero-caption strong, .hero-caption div span { display: block; }
 .hero-caption strong { font-size: 20px; letter-spacing: -.04em; }
 .hero-caption span { font-size: 13px; color: #d2e4d7; }
@@ -387,6 +399,9 @@ footer a { text-underline-offset: 3px }
 }
 @media (max-width: 1080px) {
   .stream-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); row-gap: 20px }
+  .hero-aside { grid-column: 1; align-self: start; margin-top: 0; max-width: none }
+  .hero-aside ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 24px }
 }
 @media (max-width: 880px) {
   .game { grid-template-columns: 1fr }
@@ -406,6 +421,12 @@ footer a { text-underline-offset: 3px }
   section, .hero { scroll-margin-top: 96px; }
   .hero { padding-top: 23px }
   .hero-grid { grid-template-columns: 1fr; gap: 16px }
+  .intro { order: 1 }
+  .hero-aside { order: 2; padding: 16px 18px 18px }
+  .hero-aside ul { grid-template-columns: 1fr; gap: 8px }
+  .hero-stream { order: 3 }
+  .hero-aside h3 { font-size: 17px; margin-bottom: 10px }
+  .hero-aside li { font-size: 12.5px; line-height: 1.6 }
   .honors-strip { grid-template-columns: minmax(0, 1fr); padding: 0 0 12px }
   .honors-strip ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 10px }
   .honors-strip li { padding: 3px 5px; font-size: 12px; overflow-wrap: anywhere }
