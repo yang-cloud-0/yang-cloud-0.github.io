@@ -1,0 +1,3470 @@
+{
+    "importBase": "import",
+    "nativeBase": "native",
+    "name": "resources",
+    "deps": [],
+    "uuids": [
+        "023ac9ed-0e5a-4ad3-b2fd-12702b5a5310",
+        "023ac9ed-0e5a-4ad3-b2fd-12702b5a5310@6c48a",
+        "023ac9ed-0e5a-4ad3-b2fd-12702b5a5310@f9941",
+        "02fa854a-9e43-4084-a85e-a71a3091e593",
+        "02fa854a-9e43-4084-a85e-a71a3091e593@6c48a",
+        "02fa854a-9e43-4084-a85e-a71a3091e593@f9941",
+        "032efc1a-a618-44be-b7db-e20564e7da80",
+        "032efc1a-a618-44be-b7db-e20564e7da80@6c48a",
+        "032efc1a-a618-44be-b7db-e20564e7da80@f9941",
+        "033a809f0",
+        "04718a21-acce-43c0-bc5c-b4297784a0dd",
+        "04718a21-acce-43c0-bc5c-b4297784a0dd@6c48a",
+        "04718a21-acce-43c0-bc5c-b4297784a0dd@f9941",
+        "04f855dc-1c6d-4607-ac61-3a0d99e6c70a",
+        "05afd687-3dc3-495c-8042-7d5fd15f1785",
+        "05afd687-3dc3-495c-8042-7d5fd15f1785@6c48a",
+        "05afd687-3dc3-495c-8042-7d5fd15f1785@f9941",
+        "06819892-ff14-40d2-990c-1570d7f578a6",
+        "06819892-ff14-40d2-990c-1570d7f578a6@6c48a",
+        "06819892-ff14-40d2-990c-1570d7f578a6@f9941",
+        "0926a3a4-f1db-48fe-a239-39ff898ae279",
+        "0926a3a4-f1db-48fe-a239-39ff898ae279@6c48a",
+        "0926a3a4-f1db-48fe-a239-39ff898ae279@f9941",
+        "09947d30-4249-4115-941f-8233ccf49f8b",
+        "09947d30-4249-4115-941f-8233ccf49f8b@6c48a",
+        "09947d30-4249-4115-941f-8233ccf49f8b@f9941",
+        "0a4dbcfb-0e97-4e26-9879-e05f4cb44844",
+        "0a4dbcfb-0e97-4e26-9879-e05f4cb44844@6c48a",
+        "0a4dbcfb-0e97-4e26-9879-e05f4cb44844@f9941",
+        "0df0b9b3-4f9f-4adf-b32d-4e2636bb0e6e",
+        "0df0b9b3-4f9f-4adf-b32d-4e2636bb0e6e@6c48a",
+        "0df0b9b3-4f9f-4adf-b32d-4e2636bb0e6e@f9941",
+        "0e1d993a-97a6-4d31-8604-6a07bd5506f9",
+        "0e1d993a-97a6-4d31-8604-6a07bd5506f9@6c48a",
+        "0e1d993a-97a6-4d31-8604-6a07bd5506f9@f9941",
+        "0f1b9bc7-6b26-40ad-89e6-eb6a0a2bfda5",
+        "0f1b9bc7-6b26-40ad-89e6-eb6a0a2bfda5@6c48a",
+        "0f1b9bc7-6b26-40ad-89e6-eb6a0a2bfda5@f9941",
+        "1428f0ce-db9f-45dd-9834-77a2c330a5d0",
+        "1428f0ce-db9f-45dd-9834-77a2c330a5d0@6c48a",
+        "1428f0ce-db9f-45dd-9834-77a2c330a5d0@f9941",
+        "152c68f4-2e03-4e08-a817-b550459d89a0",
+        "152c68f4-2e03-4e08-a817-b550459d89a0@6c48a",
+        "152c68f4-2e03-4e08-a817-b550459d89a0@f9941",
+        "185af8dc-1f82-4466-9c46-70d1edbb695a",
+        "185af8dc-1f82-4466-9c46-70d1edbb695a@6c48a",
+        "185af8dc-1f82-4466-9c46-70d1edbb695a@f9941",
+        "1967b3f5-1ed7-4f48-868b-ef7c8d97d5cc",
+        "1967b3f5-1ed7-4f48-868b-ef7c8d97d5cc@6c48a",
+        "1967b3f5-1ed7-4f48-868b-ef7c8d97d5cc@f9941",
+        "19db39aa-caa5-4768-bbbd-4b0000b59d66",
+        "19db39aa-caa5-4768-bbbd-4b0000b59d66@6c48a",
+        "19db39aa-caa5-4768-bbbd-4b0000b59d66@f9941",
+        "1c69fba2-5d73-49c1-adc0-89576403e370",
+        "1c69fba2-5d73-49c1-adc0-89576403e370@6c48a",
+        "1c69fba2-5d73-49c1-adc0-89576403e370@f9941",
+        "1e153412-cddc-443d-9eff-13298cbc7c35",
+        "1e153412-cddc-443d-9eff-13298cbc7c35@6c48a",
+        "1e153412-cddc-443d-9eff-13298cbc7c35@f9941",
+        "1e262859-7fd7-4628-bb1b-1f9270d2e04e",
+        "1e262859-7fd7-4628-bb1b-1f9270d2e04e@6c48a",
+        "1e262859-7fd7-4628-bb1b-1f9270d2e04e@f9941",
+        "1e6211d0-7994-4ca1-b618-6fae4e7944f5",
+        "1e6211d0-7994-4ca1-b618-6fae4e7944f5@6c48a",
+        "1e6211d0-7994-4ca1-b618-6fae4e7944f5@f9941",
+        "1fc24d45-2d4d-45c0-abfb-8df75f2eb84f",
+        "1fc24d45-2d4d-45c0-abfb-8df75f2eb84f@6c48a",
+        "1fc24d45-2d4d-45c0-abfb-8df75f2eb84f@f9941",
+        "22183b6b-57fc-47eb-91b3-5887b08eeaf8",
+        "22183b6b-57fc-47eb-91b3-5887b08eeaf8@6c48a",
+        "22183b6b-57fc-47eb-91b3-5887b08eeaf8@f9941",
+        "23f5787a-0bbc-4678-8fcd-328b22afc83b",
+        "23f5787a-0bbc-4678-8fcd-328b22afc83b@6c48a",
+        "23f5787a-0bbc-4678-8fcd-328b22afc83b@f9941",
+        "26b6fc02-b896-4910-b214-61e05db7f691",
+        "27378be9-ff6a-41e1-91ce-580665000bbb",
+        "27b2e60c-8560-4f71-872e-c1a5233a3066",
+        "27b2e60c-8560-4f71-872e-c1a5233a3066@6c48a",
+        "27b2e60c-8560-4f71-872e-c1a5233a3066@f9941",
+        "29275ca3-f47e-4775-b8ee-0c71a194491a",
+        "2da78fa3-6733-4b70-8e40-3114974a60bb",
+        "2da78fa3-6733-4b70-8e40-3114974a60bb@6c48a",
+        "2da78fa3-6733-4b70-8e40-3114974a60bb@f9941",
+        "2f936673-4d20-48f6-aa04-3db1edd7d5f0",
+        "2f936673-4d20-48f6-aa04-3db1edd7d5f0@6c48a",
+        "2f936673-4d20-48f6-aa04-3db1edd7d5f0@f9941",
+        "2fe63460-5077-4e16-bde6-ad93feb57170",
+        "2fe63460-5077-4e16-bde6-ad93feb57170@6c48a",
+        "2fe63460-5077-4e16-bde6-ad93feb57170@f9941",
+        "32ced3c8-ab54-4e02-b513-69dfee498ae8",
+        "32ced3c8-ab54-4e02-b513-69dfee498ae8@6c48a",
+        "32ced3c8-ab54-4e02-b513-69dfee498ae8@f9941",
+        "33095deb-4b96-4c95-9a6e-f0ecb769116b",
+        "35c36d7c-4b43-40c1-84ac-55f0d9c83fc0",
+        "37af6ceb-fef4-466b-b258-3341de3d3f73",
+        "37af6ceb-fef4-466b-b258-3341de3d3f73@6c48a",
+        "37af6ceb-fef4-466b-b258-3341de3d3f73@f9941",
+        "386f2bea-d9e5-42e8-8c28-efd1c4496966",
+        "386f2bea-d9e5-42e8-8c28-efd1c4496966@6c48a",
+        "386f2bea-d9e5-42e8-8c28-efd1c4496966@f9941",
+        "38f5f153-2bd6-436a-a000-f85c1952f02b",
+        "38fd62e1-80af-44e2-bc90-798410c92ac7",
+        "38fd62e1-80af-44e2-bc90-798410c92ac7@6c48a",
+        "38fd62e1-80af-44e2-bc90-798410c92ac7@f9941",
+        "3d0ca44c-c059-46de-bd40-23a9135c681c",
+        "3d0ca44c-c059-46de-bd40-23a9135c681c@6c48a",
+        "3d0ca44c-c059-46de-bd40-23a9135c681c@f9941",
+        "3e2abc26-c783-42bf-83ca-8067744d65b4",
+        "3e2abc26-c783-42bf-83ca-8067744d65b4@6c48a",
+        "3e2abc26-c783-42bf-83ca-8067744d65b4@f9941",
+        "3e3ba6be-8512-493f-ba15-514bfabb53c5",
+        "3e3ba6be-8512-493f-ba15-514bfabb53c5@6c48a",
+        "3e3ba6be-8512-493f-ba15-514bfabb53c5@f9941",
+        "3fc0f083-5bc6-43a1-a142-96fd4bf82dd1",
+        "3fc0f083-5bc6-43a1-a142-96fd4bf82dd1@6c48a",
+        "3fc0f083-5bc6-43a1-a142-96fd4bf82dd1@f9941",
+        "4241218e-6749-4841-99da-7ad341fcaf0c",
+        "4241218e-6749-4841-99da-7ad341fcaf0c@6c48a",
+        "4241218e-6749-4841-99da-7ad341fcaf0c@f9941",
+        "42586256-96ce-465a-9c64-58f21b7b3d67",
+        "42586256-96ce-465a-9c64-58f21b7b3d67@6c48a",
+        "42586256-96ce-465a-9c64-58f21b7b3d67@f9941",
+        "433dc178-4cb6-4a7a-a0a5-633f35e8c2db",
+        "433dc178-4cb6-4a7a-a0a5-633f35e8c2db@6c48a",
+        "433dc178-4cb6-4a7a-a0a5-633f35e8c2db@f9941",
+        "44b40250-4382-4031-bb8c-ca5e7cd636d3",
+        "46ef35ee-a8c0-4e06-91fd-bb1f3b2212a0",
+        "485007c4-7885-4ecb-8972-354f04c7f4a2",
+        "485007c4-7885-4ecb-8972-354f04c7f4a2@6c48a",
+        "485007c4-7885-4ecb-8972-354f04c7f4a2@f9941",
+        "492067c7-ef3a-4114-8a46-22ae511a704e",
+        "492067c7-ef3a-4114-8a46-22ae511a704e@6c48a",
+        "492067c7-ef3a-4114-8a46-22ae511a704e@f9941",
+        "49f764b2-ce54-4bae-826b-933aa5f2d872",
+        "49f764b2-ce54-4bae-826b-933aa5f2d872@6c48a",
+        "49f764b2-ce54-4bae-826b-933aa5f2d872@f9941",
+        "4aab1724-8be1-458c-af6c-aba6125df0fe",
+        "4aab1724-8be1-458c-af6c-aba6125df0fe@6c48a",
+        "4aab1724-8be1-458c-af6c-aba6125df0fe@f9941",
+        "4cde3859-bc90-4770-96d4-c06be8a9934d",
+        "4cde3859-bc90-4770-96d4-c06be8a9934d@6c48a",
+        "4cde3859-bc90-4770-96d4-c06be8a9934d@f9941",
+        "4e7bf062-aed7-4eeb-a648-609a939786d4",
+        "4e7bf062-aed7-4eeb-a648-609a939786d4@6c48a",
+        "4e7bf062-aed7-4eeb-a648-609a939786d4@f9941",
+        "5053e032-615c-467b-9857-f391dc387a5d",
+        "5053e032-615c-467b-9857-f391dc387a5d@6c48a",
+        "5053e032-615c-467b-9857-f391dc387a5d@f9941",
+        "52aab317-5992-4bd4-8d77-59f3300f6e6b",
+        "52aab317-5992-4bd4-8d77-59f3300f6e6b@6c48a",
+        "52aab317-5992-4bd4-8d77-59f3300f6e6b@f9941",
+        "5326b1ec-d6d3-40a9-a805-827a194e677c",
+        "5b61c8b3-f1a6-4185-924f-6b631cc52697",
+        "5b61c8b3-f1a6-4185-924f-6b631cc52697@6c48a",
+        "5b61c8b3-f1a6-4185-924f-6b631cc52697@f9941",
+        "5d3e0893-af58-4dd3-aaf1-03a60f17777e",
+        "5d3e0893-af58-4dd3-aaf1-03a60f17777e@6c48a",
+        "5d3e0893-af58-4dd3-aaf1-03a60f17777e@f9941",
+        "5e151a13-9a80-4ea4-bbbb-ef62d3441c79",
+        "5e151a13-9a80-4ea4-bbbb-ef62d3441c79@6c48a",
+        "5e151a13-9a80-4ea4-bbbb-ef62d3441c79@f9941",
+        "5f27650e-469c-4b05-aa2e-32d87ad37386",
+        "5f27650e-469c-4b05-aa2e-32d87ad37386@6c48a",
+        "5f27650e-469c-4b05-aa2e-32d87ad37386@f9941",
+        "5f5748f8-ebca-4f26-95a1-5ca342a20d17",
+        "5f5748f8-ebca-4f26-95a1-5ca342a20d17@6c48a",
+        "5f5748f8-ebca-4f26-95a1-5ca342a20d17@f9941",
+        "5f6128f8-8356-493f-a887-24ea5a6b453a",
+        "5f6128f8-8356-493f-a887-24ea5a6b453a@6c48a",
+        "5f6128f8-8356-493f-a887-24ea5a6b453a@f9941",
+        "5f61bf3c-40d3-4a09-8622-723d2ef734ae",
+        "5f61bf3c-40d3-4a09-8622-723d2ef734ae@6c48a",
+        "5f61bf3c-40d3-4a09-8622-723d2ef734ae@f9941",
+        "6047ea09-df9a-4cff-a874-8a280565364e",
+        "6047ea09-df9a-4cff-a874-8a280565364e@6c48a",
+        "6047ea09-df9a-4cff-a874-8a280565364e@f9941",
+        "61211941-a0c4-4809-99a5-4b6b73bdbc43",
+        "61211941-a0c4-4809-99a5-4b6b73bdbc43@6c48a",
+        "61211941-a0c4-4809-99a5-4b6b73bdbc43@f9941",
+        "6668bb4c-9502-42b9-98de-f228e2a165c9",
+        "686f39d5-9d1d-42e4-b22c-fb8899207f72",
+        "686f39d5-9d1d-42e4-b22c-fb8899207f72@6c48a",
+        "686f39d5-9d1d-42e4-b22c-fb8899207f72@f9941",
+        "68ae271c-c341-48f7-a188-91f9048d5153",
+        "68ae271c-c341-48f7-a188-91f9048d5153@6c48a",
+        "68ae271c-c341-48f7-a188-91f9048d5153@f9941",
+        "69b2e80f-cb23-47b4-9857-ab816f029b0a",
+        "69b2e80f-cb23-47b4-9857-ab816f029b0a@6c48a",
+        "69b2e80f-cb23-47b4-9857-ab816f029b0a@f9941",
+        "6b33a882-fe8e-426e-8b4e-90c21e260542",
+        "6b33a882-fe8e-426e-8b4e-90c21e260542@6c48a",
+        "6b33a882-fe8e-426e-8b4e-90c21e260542@f9941",
+        "6fdebcb0-9b8d-4caa-b35e-f1d34a2d4517",
+        "6fdebcb0-9b8d-4caa-b35e-f1d34a2d4517@6c48a",
+        "6fdebcb0-9b8d-4caa-b35e-f1d34a2d4517@f9941",
+        "7107a578-f4e3-4191-8431-3f160129ed6d",
+        "7107a578-f4e3-4191-8431-3f160129ed6d@6c48a",
+        "7107a578-f4e3-4191-8431-3f160129ed6d@f9941",
+        "721b4baf-77bf-40bb-9a15-d8138b17dfd7",
+        "721b4baf-77bf-40bb-9a15-d8138b17dfd7@6c48a",
+        "721b4baf-77bf-40bb-9a15-d8138b17dfd7@f9941",
+        "72469ceb-33e5-4ac8-9277-cf0b9e9b147e",
+        "72469ceb-33e5-4ac8-9277-cf0b9e9b147e@6c48a",
+        "72469ceb-33e5-4ac8-9277-cf0b9e9b147e@f9941",
+        "72665f6f-a124-4b1b-922d-79d0427eea8a",
+        "72665f6f-a124-4b1b-922d-79d0427eea8a@6c48a",
+        "72665f6f-a124-4b1b-922d-79d0427eea8a@f9941",
+        "72bd8093-a4af-4cbe-b6b7-2b6b016a7b72",
+        "72bd8093-a4af-4cbe-b6b7-2b6b016a7b72@6c48a",
+        "72bd8093-a4af-4cbe-b6b7-2b6b016a7b72@f9941",
+        "738084ea-12bb-4bbe-9f6f-825e231f6833",
+        "738084ea-12bb-4bbe-9f6f-825e231f6833@6c48a",
+        "738084ea-12bb-4bbe-9f6f-825e231f6833@f9941",
+        "738113f3-3bdb-4d6c-ab87-79ef20b07c17",
+        "738113f3-3bdb-4d6c-ab87-79ef20b07c17@6c48a",
+        "738113f3-3bdb-4d6c-ab87-79ef20b07c17@f9941",
+        "77445195-55b7-418e-b5eb-96d67d032d8e",
+        "77445195-55b7-418e-b5eb-96d67d032d8e@6c48a",
+        "77445195-55b7-418e-b5eb-96d67d032d8e@f9941",
+        "787a011c-f747-4f7d-8f00-c3037a3c7f63",
+        "787a011c-f747-4f7d-8f00-c3037a3c7f63@6c48a",
+        "787a011c-f747-4f7d-8f00-c3037a3c7f63@f9941",
+        "792e6d76-bf11-4f39-8ccc-88a9a0004e91",
+        "792e6d76-bf11-4f39-8ccc-88a9a0004e91@6c48a",
+        "792e6d76-bf11-4f39-8ccc-88a9a0004e91@f9941",
+        "798b9db8-daa6-4b34-b82f-c0dcef6edae0",
+        "798b9db8-daa6-4b34-b82f-c0dcef6edae0@6c48a",
+        "798b9db8-daa6-4b34-b82f-c0dcef6edae0@f9941",
+        "7c482afc-9f86-42f3-90e4-ee115c358116",
+        "7c482afc-9f86-42f3-90e4-ee115c358116@6c48a",
+        "7c482afc-9f86-42f3-90e4-ee115c358116@f9941",
+        "7c91b8a3-2be5-41a5-ad46-e1166b522b68",
+        "7c91b8a3-2be5-41a5-ad46-e1166b522b68@6c48a",
+        "7c91b8a3-2be5-41a5-ad46-e1166b522b68@f9941",
+        "7cfd1dbd-298d-48fe-bb23-16028e4cafab",
+        "7cfd1dbd-298d-48fe-bb23-16028e4cafab@6c48a",
+        "7cfd1dbd-298d-48fe-bb23-16028e4cafab@f9941",
+        "7d8ece9e-2020-4393-9f41-d46a53d34e74",
+        "7d8ece9e-2020-4393-9f41-d46a53d34e74@6c48a",
+        "7d8ece9e-2020-4393-9f41-d46a53d34e74@f9941",
+        "7e2d6c35-4d7d-4815-b578-f2c7dd6ec9fc",
+        "7e2d6c35-4d7d-4815-b578-f2c7dd6ec9fc@6c48a",
+        "7e2d6c35-4d7d-4815-b578-f2c7dd6ec9fc@f9941",
+        "7ee1801b-495f-4326-87f7-8333e67c907c",
+        "7ee1801b-495f-4326-87f7-8333e67c907c@6c48a",
+        "7ee1801b-495f-4326-87f7-8333e67c907c@f9941",
+        "7f893719-6022-4e6f-8cd0-11670934d8d5",
+        "7f893719-6022-4e6f-8cd0-11670934d8d5@6c48a",
+        "7f893719-6022-4e6f-8cd0-11670934d8d5@f9941",
+        "81480455-c27b-415a-aab5-d6bfa1672a11",
+        "81480455-c27b-415a-aab5-d6bfa1672a11@6c48a",
+        "81480455-c27b-415a-aab5-d6bfa1672a11@f9941",
+        "814b910a-b371-412b-84e2-c9b8cbfff36d",
+        "814b910a-b371-412b-84e2-c9b8cbfff36d@6c48a",
+        "814b910a-b371-412b-84e2-c9b8cbfff36d@f9941",
+        "828bd9fd-4eb7-49c3-a9b5-b55270a2047e",
+        "828bd9fd-4eb7-49c3-a9b5-b55270a2047e@6c48a",
+        "828bd9fd-4eb7-49c3-a9b5-b55270a2047e@f9941",
+        "8297324d-2d6a-415d-b69f-884e2b46ec99",
+        "8297324d-2d6a-415d-b69f-884e2b46ec99@6c48a",
+        "8297324d-2d6a-415d-b69f-884e2b46ec99@f9941",
+        "83746b91-a463-4e26-9f78-c194d8105b0f",
+        "83746b91-a463-4e26-9f78-c194d8105b0f@6c48a",
+        "83746b91-a463-4e26-9f78-c194d8105b0f@f9941",
+        "848c5721-648e-4bfb-b52d-3d1d2ccb0392",
+        "848c5721-648e-4bfb-b52d-3d1d2ccb0392@6c48a",
+        "848c5721-648e-4bfb-b52d-3d1d2ccb0392@f9941",
+        "8630c5eb-59b2-4206-b33d-fcb0cf75ac1c",
+        "8630c5eb-59b2-4206-b33d-fcb0cf75ac1c@6c48a",
+        "8630c5eb-59b2-4206-b33d-fcb0cf75ac1c@f9941",
+        "86e1c6f5-8f89-44f6-ab33-2063c70ebe71",
+        "86e1c6f5-8f89-44f6-ab33-2063c70ebe71@6c48a",
+        "86e1c6f5-8f89-44f6-ab33-2063c70ebe71@f9941",
+        "873b02de-2d5b-49e7-a235-cd2ea593e345",
+        "873b02de-2d5b-49e7-a235-cd2ea593e345@6c48a",
+        "873b02de-2d5b-49e7-a235-cd2ea593e345@f9941",
+        "874334e1-c8cc-40dc-8e5b-57b706a4caa3",
+        "874334e1-c8cc-40dc-8e5b-57b706a4caa3@6c48a",
+        "874334e1-c8cc-40dc-8e5b-57b706a4caa3@f9941",
+        "8978fa96-411c-4df3-a80b-41e5bbc558ca",
+        "8978fa96-411c-4df3-a80b-41e5bbc558ca@6c48a",
+        "8978fa96-411c-4df3-a80b-41e5bbc558ca@f9941",
+        "89ee4126-4c3c-4e8f-8a15-008ecd132fc8",
+        "89ee4126-4c3c-4e8f-8a15-008ecd132fc8@6c48a",
+        "89ee4126-4c3c-4e8f-8a15-008ecd132fc8@f9941",
+        "8a25b6c0-4886-48f3-a8b6-8985346f2f7b",
+        "8a25b6c0-4886-48f3-a8b6-8985346f2f7b@6c48a",
+        "8a25b6c0-4886-48f3-a8b6-8985346f2f7b@f9941",
+        "8f3667c3-6a1b-4853-94f6-5fd93cf9bb66",
+        "8f3667c3-6a1b-4853-94f6-5fd93cf9bb66@6c48a",
+        "8f3667c3-6a1b-4853-94f6-5fd93cf9bb66@f9941",
+        "8fe99712-f36b-4f47-ad52-c93b079a3638",
+        "8fe99712-f36b-4f47-ad52-c93b079a3638@6c48a",
+        "8fe99712-f36b-4f47-ad52-c93b079a3638@f9941",
+        "911bf1d5-9b0a-4aba-8e6d-3a6ca0cda2c0",
+        "911bf1d5-9b0a-4aba-8e6d-3a6ca0cda2c0@6c48a",
+        "911bf1d5-9b0a-4aba-8e6d-3a6ca0cda2c0@f9941",
+        "934791d5-513d-433b-bb7a-db4f665631d0",
+        "934791d5-513d-433b-bb7a-db4f665631d0@6c48a",
+        "934791d5-513d-433b-bb7a-db4f665631d0@f9941",
+        "9505443e-8b8c-4a57-b4ce-f409f8308059",
+        "9505443e-8b8c-4a57-b4ce-f409f8308059@6c48a",
+        "9505443e-8b8c-4a57-b4ce-f409f8308059@f9941",
+        "962cee34-f610-4976-9e3b-9d99800e9110",
+        "962cee34-f610-4976-9e3b-9d99800e9110@6c48a",
+        "962cee34-f610-4976-9e3b-9d99800e9110@f9941",
+        "965461ba-d289-473f-a79c-b78de2d03029",
+        "965461ba-d289-473f-a79c-b78de2d03029@6c48a",
+        "965461ba-d289-473f-a79c-b78de2d03029@f9941",
+        "988b7bb8-03c0-4001-8650-34188c6605b5",
+        "988b7bb8-03c0-4001-8650-34188c6605b5@6c48a",
+        "988b7bb8-03c0-4001-8650-34188c6605b5@f9941",
+        "98cc3775-d76c-4e7a-927e-3d1f916424aa",
+        "99952007-8736-4462-9fe2-890e9185e406",
+        "99952007-8736-4462-9fe2-890e9185e406@6c48a",
+        "99952007-8736-4462-9fe2-890e9185e406@f9941",
+        "99ae5b07-48cf-4a09-85d2-e1c0a6fc3d6f",
+        "99ae5b07-48cf-4a09-85d2-e1c0a6fc3d6f@6c48a",
+        "99ae5b07-48cf-4a09-85d2-e1c0a6fc3d6f@f9941",
+        "9bae0c7f-08bb-44cb-8e73-9eebb188e18f",
+        "9bae0c7f-08bb-44cb-8e73-9eebb188e18f@6c48a",
+        "9bae0c7f-08bb-44cb-8e73-9eebb188e18f@f9941",
+        "9cc89e7b-ce63-4b44-9298-a9b48bc00afb",
+        "9cc89e7b-ce63-4b44-9298-a9b48bc00afb@6c48a",
+        "9cc89e7b-ce63-4b44-9298-a9b48bc00afb@f9941",
+        "9ed4001f-f067-4732-962a-f82694fff430",
+        "9ed4001f-f067-4732-962a-f82694fff430@6c48a",
+        "9ed4001f-f067-4732-962a-f82694fff430@f9941",
+        "9f25e048-b0e4-4786-bc06-c2fadd26911c",
+        "9f25e048-b0e4-4786-bc06-c2fadd26911c@6c48a",
+        "9f25e048-b0e4-4786-bc06-c2fadd26911c@f9941",
+        "9f6230a4-bc6f-409b-9462-bc98b148ab14",
+        "9f6230a4-bc6f-409b-9462-bc98b148ab14@6c48a",
+        "9f6230a4-bc6f-409b-9462-bc98b148ab14@f9941",
+        "a06423a9-8738-4c4a-ac1f-481ba00dd429",
+        "a06423a9-8738-4c4a-ac1f-481ba00dd429@6c48a",
+        "a06423a9-8738-4c4a-ac1f-481ba00dd429@f9941",
+        "a2422075-3184-4702-86de-81fddd442b40",
+        "a2422075-3184-4702-86de-81fddd442b40@6c48a",
+        "a2422075-3184-4702-86de-81fddd442b40@f9941",
+        "a36c9ffd-e34f-474f-b6fb-8078156edcfa",
+        "a36c9ffd-e34f-474f-b6fb-8078156edcfa@6c48a",
+        "a36c9ffd-e34f-474f-b6fb-8078156edcfa@f9941",
+        "a38339ed-ae37-4d57-aac9-0d3b4a3bbcbb",
+        "a38339ed-ae37-4d57-aac9-0d3b4a3bbcbb@6c48a",
+        "a38339ed-ae37-4d57-aac9-0d3b4a3bbcbb@f9941",
+        "a44478ad-f882-48b1-98e4-2701302c747d",
+        "a44478ad-f882-48b1-98e4-2701302c747d@6c48a",
+        "a44478ad-f882-48b1-98e4-2701302c747d@f9941",
+        "a4566ea2-f965-4847-984b-67cccb07b02d",
+        "a5bb6368-6c69-48f8-bf61-4f5721064f16",
+        "a5bb6368-6c69-48f8-bf61-4f5721064f16@6c48a",
+        "a5bb6368-6c69-48f8-bf61-4f5721064f16@f9941",
+        "aabdd62d-8404-4ab2-bd85-3e750f631615",
+        "aabdd62d-8404-4ab2-bd85-3e750f631615@6c48a",
+        "aabdd62d-8404-4ab2-bd85-3e750f631615@f9941",
+        "aacdaddc-d4a7-4533-b9ed-cd5844063de7",
+        "abd8d736-e870-40b6-b732-5edad0aff21a",
+        "abd8d736-e870-40b6-b732-5edad0aff21a@6c48a",
+        "abd8d736-e870-40b6-b732-5edad0aff21a@f9941",
+        "acef9ab5-b4bc-41be-90ec-d10fcc67382d",
+        "acef9ab5-b4bc-41be-90ec-d10fcc67382d@6c48a",
+        "acef9ab5-b4bc-41be-90ec-d10fcc67382d@f9941",
+        "adac0892-cec3-41db-91d0-287ad47caa51",
+        "adac0892-cec3-41db-91d0-287ad47caa51@6c48a",
+        "adac0892-cec3-41db-91d0-287ad47caa51@f9941",
+        "b03184a7-08d1-46da-a97a-05fd0b33cf05",
+        "b03184a7-08d1-46da-a97a-05fd0b33cf05@6c48a",
+        "b03184a7-08d1-46da-a97a-05fd0b33cf05@f9941",
+        "b248c9d2-724e-4c1c-8500-34035e4cd956",
+        "b248c9d2-724e-4c1c-8500-34035e4cd956@6c48a",
+        "b248c9d2-724e-4c1c-8500-34035e4cd956@f9941",
+        "b2bd4586-6433-47c5-8287-bd6e7b163bc0",
+        "b2bd4586-6433-47c5-8287-bd6e7b163bc0@6c48a",
+        "b2bd4586-6433-47c5-8287-bd6e7b163bc0@f9941",
+        "b35a064c-c865-4374-b26a-6c1730931390",
+        "b35a064c-c865-4374-b26a-6c1730931390@6c48a",
+        "b35a064c-c865-4374-b26a-6c1730931390@f9941",
+        "b5ea43bf-d10e-4243-8d51-d544869cafd3",
+        "b5ea43bf-d10e-4243-8d51-d544869cafd3@6c48a",
+        "b5ea43bf-d10e-4243-8d51-d544869cafd3@f9941",
+        "b630d026-61b4-4db3-8b6a-6453a4c04238",
+        "b630d026-61b4-4db3-8b6a-6453a4c04238@6c48a",
+        "b630d026-61b4-4db3-8b6a-6453a4c04238@f9941",
+        "b9464b3b-af28-4804-9866-623c8393bc60",
+        "b9464b3b-af28-4804-9866-623c8393bc60@6c48a",
+        "b9464b3b-af28-4804-9866-623c8393bc60@f9941",
+        "bb379bbe-a5b0-4863-bc8a-7aa4cb4d5f05",
+        "bb379bbe-a5b0-4863-bc8a-7aa4cb4d5f05@6c48a",
+        "bb379bbe-a5b0-4863-bc8a-7aa4cb4d5f05@f9941",
+        "bbda344d-ff23-4866-b10a-fa4efa6c9d9b",
+        "bbda344d-ff23-4866-b10a-fa4efa6c9d9b@6c48a",
+        "bbda344d-ff23-4866-b10a-fa4efa6c9d9b@f9941",
+        "bc1ec37b-f77f-410d-939f-d6f75fd3e1eb",
+        "bc1ec37b-f77f-410d-939f-d6f75fd3e1eb@6c48a",
+        "bc1ec37b-f77f-410d-939f-d6f75fd3e1eb@f9941",
+        "bcf9c82a-e2c6-45bb-b9b6-e8a4d377c4dc",
+        "bcf9c82a-e2c6-45bb-b9b6-e8a4d377c4dc@6c48a",
+        "bcf9c82a-e2c6-45bb-b9b6-e8a4d377c4dc@f9941",
+        "c11b07b7-ff78-4e2d-b65c-b57ec6b8c7c4",
+        "c11b07b7-ff78-4e2d-b65c-b57ec6b8c7c4@6c48a",
+        "c11b07b7-ff78-4e2d-b65c-b57ec6b8c7c4@f9941",
+        "c1ae9a16-21bd-4c93-b220-1e4813a3c0f8",
+        "c1ae9a16-21bd-4c93-b220-1e4813a3c0f8@6c48a",
+        "c1ae9a16-21bd-4c93-b220-1e4813a3c0f8@f9941",
+        "c28d9d2e-0969-4b76-bceb-08e0f11011b8",
+        "c28d9d2e-0969-4b76-bceb-08e0f11011b8@6c48a",
+        "c28d9d2e-0969-4b76-bceb-08e0f11011b8@f9941",
+        "c48af71b-cede-4f16-aba1-4cb0b26b163f",
+        "c48af71b-cede-4f16-aba1-4cb0b26b163f@6c48a",
+        "c48af71b-cede-4f16-aba1-4cb0b26b163f@f9941",
+        "c678d67d-006b-40b4-a217-daeeb6a5a19b",
+        "c678d67d-006b-40b4-a217-daeeb6a5a19b@6c48a",
+        "c678d67d-006b-40b4-a217-daeeb6a5a19b@f9941",
+        "c776640a-40fc-4e62-8701-11e2e19f16d5",
+        "c7c6ea4a-826d-4ef9-93c5-2e3e21da031f",
+        "c7c6ea4a-826d-4ef9-93c5-2e3e21da031f@6c48a",
+        "c7c6ea4a-826d-4ef9-93c5-2e3e21da031f@f9941",
+        "c800b2dc-ef7e-45fc-b892-14b546458b98",
+        "c800b2dc-ef7e-45fc-b892-14b546458b98@6c48a",
+        "c800b2dc-ef7e-45fc-b892-14b546458b98@f9941",
+        "c8ed880c-46bf-4914-9135-b2d9667556f5",
+        "c8ed880c-46bf-4914-9135-b2d9667556f5@6c48a",
+        "c8ed880c-46bf-4914-9135-b2d9667556f5@f9941",
+        "ca59baae-9c7a-4b89-aeae-c72b5fb669ba",
+        "ca59baae-9c7a-4b89-aeae-c72b5fb669ba@6c48a",
+        "ca59baae-9c7a-4b89-aeae-c72b5fb669ba@f9941",
+        "cc54a283-3cea-43aa-a482-99508c7114a7",
+        "cc54a283-3cea-43aa-a482-99508c7114a7@6c48a",
+        "cc54a283-3cea-43aa-a482-99508c7114a7@f9941",
+        "ce50b859-31bb-4549-8711-0d897f3dd32e",
+        "ce50b859-31bb-4549-8711-0d897f3dd32e@6c48a",
+        "ce50b859-31bb-4549-8711-0d897f3dd32e@f9941",
+        "cf9803aa-7335-445c-a97b-ba4d1f10a7fb",
+        "cf9803aa-7335-445c-a97b-ba4d1f10a7fb@6c48a",
+        "cf9803aa-7335-445c-a97b-ba4d1f10a7fb@f9941",
+        "cfa3c662-627f-487c-ada1-e7b734b8ae14",
+        "cfa3c662-627f-487c-ada1-e7b734b8ae14@6c48a",
+        "cfa3c662-627f-487c-ada1-e7b734b8ae14@f9941",
+        "d0692d7f-9a3a-4d3f-8ba0-d1c03519b671",
+        "d0b6f784-6198-4534-a24c-41c67116254a",
+        "d24b6919-dc3b-4b60-88e4-869ad7aa0f3a",
+        "d24b6919-dc3b-4b60-88e4-869ad7aa0f3a@6c48a",
+        "d24b6919-dc3b-4b60-88e4-869ad7aa0f3a@f9941",
+        "d398f139-c182-4677-8761-11818b0ca7a9",
+        "d398f139-c182-4677-8761-11818b0ca7a9@6c48a",
+        "d398f139-c182-4677-8761-11818b0ca7a9@f9941",
+        "d436121c-a76c-4c80-90e4-56f3f928c1ef",
+        "d436121c-a76c-4c80-90e4-56f3f928c1ef@6c48a",
+        "d436121c-a76c-4c80-90e4-56f3f928c1ef@f9941",
+        "d4515561-6083-4e3e-8ddc-5afba2357e8c",
+        "d4515561-6083-4e3e-8ddc-5afba2357e8c@6c48a",
+        "d4515561-6083-4e3e-8ddc-5afba2357e8c@f9941",
+        "d4b4d965-490a-4bc1-8a07-23c99625c2d1",
+        "d4b4d965-490a-4bc1-8a07-23c99625c2d1@6c48a",
+        "d4b4d965-490a-4bc1-8a07-23c99625c2d1@f9941",
+        "d575b862-6d6d-4d74-a685-4a3914d6bae7",
+        "d575b862-6d6d-4d74-a685-4a3914d6bae7@6c48a",
+        "d575b862-6d6d-4d74-a685-4a3914d6bae7@f9941",
+        "d709d9fc-50ed-43c7-98b6-db6083817148",
+        "d72cb4fd-ab0a-437a-a0a8-696f2b2ab43a",
+        "d72cb4fd-ab0a-437a-a0a8-696f2b2ab43a@6c48a",
+        "d72cb4fd-ab0a-437a-a0a8-696f2b2ab43a@f9941",
+        "d8ac51ff-cb39-4517-a753-d8980be681a6",
+        "d8ac51ff-cb39-4517-a753-d8980be681a6@6c48a",
+        "d8ac51ff-cb39-4517-a753-d8980be681a6@f9941",
+        "da567b67-4d9e-4e98-8382-9ba317842739",
+        "da567b67-4d9e-4e98-8382-9ba317842739@6c48a",
+        "da567b67-4d9e-4e98-8382-9ba317842739@f9941",
+        "dbc0cc5b-4773-4ece-a68a-8b559efc7150",
+        "dbc0cc5b-4773-4ece-a68a-8b559efc7150@6c48a",
+        "dbc0cc5b-4773-4ece-a68a-8b559efc7150@f9941",
+        "dcaef2ed-ad9f-4fec-96b5-766dce8e8c3c",
+        "dcaef2ed-ad9f-4fec-96b5-766dce8e8c3c@6c48a",
+        "dcaef2ed-ad9f-4fec-96b5-766dce8e8c3c@f9941",
+        "dcc4cda6-1954-42ca-870d-a043c333dcb7",
+        "dcc4cda6-1954-42ca-870d-a043c333dcb7@6c48a",
+        "dcc4cda6-1954-42ca-870d-a043c333dcb7@f9941",
+        "de4ef6f4-52bb-40a2-997d-b0eec07c54e8",
+        "de4ef6f4-52bb-40a2-997d-b0eec07c54e8@6c48a",
+        "de4ef6f4-52bb-40a2-997d-b0eec07c54e8@f9941",
+        "de5ee184-0cc0-4867-84b4-8e27b2f1c8cb",
+        "de5ee184-0cc0-4867-84b4-8e27b2f1c8cb@6c48a",
+        "de5ee184-0cc0-4867-84b4-8e27b2f1c8cb@f9941",
+        "de68ca41-360f-4cd8-ad17-2649c1039798",
+        "de68ca41-360f-4cd8-ad17-2649c1039798@6c48a",
+        "de68ca41-360f-4cd8-ad17-2649c1039798@f9941",
+        "e6edc560-acb5-4dfb-a340-ae3aebc6f9af",
+        "e744c4b5-c650-449e-827d-ba1de242fb51",
+        "e744c4b5-c650-449e-827d-ba1de242fb51@6c48a",
+        "e744c4b5-c650-449e-827d-ba1de242fb51@f9941",
+        "e8a9cbb4-856b-4283-921d-f787c6e91813",
+        "e8a9cbb4-856b-4283-921d-f787c6e91813@6c48a",
+        "e8a9cbb4-856b-4283-921d-f787c6e91813@f9941",
+        "e8b49c51-3142-4aaf-bb6c-3344faf18d60",
+        "e8b49c51-3142-4aaf-bb6c-3344faf18d60@6c48a",
+        "e8b49c51-3142-4aaf-bb6c-3344faf18d60@f9941",
+        "e92badc2-c970-46eb-8287-3f8ff67abd8c",
+        "e92badc2-c970-46eb-8287-3f8ff67abd8c@6c48a",
+        "e92badc2-c970-46eb-8287-3f8ff67abd8c@f9941",
+        "ea5df909-ef9a-4a65-89fb-a635c863bbed",
+        "ea5df909-ef9a-4a65-89fb-a635c863bbed@6c48a",
+        "ea5df909-ef9a-4a65-89fb-a635c863bbed@f9941",
+        "ea64eb80-bbf9-42ca-a469-c28e5a678e0f",
+        "ea64eb80-bbf9-42ca-a469-c28e5a678e0f@6c48a",
+        "ea64eb80-bbf9-42ca-a469-c28e5a678e0f@f9941",
+        "eb0b5239-3928-4bd8-9c6d-c33a7e63fcd1",
+        "eb0b5239-3928-4bd8-9c6d-c33a7e63fcd1@6c48a",
+        "eb0b5239-3928-4bd8-9c6d-c33a7e63fcd1@f9941",
+        "eed463b0-343e-47c6-b257-bc15c6e73e27",
+        "eed463b0-343e-47c6-b257-bc15c6e73e27@6c48a",
+        "eed463b0-343e-47c6-b257-bc15c6e73e27@f9941",
+        "f1024bb8-4385-4386-9e10-a5cc99b72a7d",
+        "f1024bb8-4385-4386-9e10-a5cc99b72a7d@6c48a",
+        "f1024bb8-4385-4386-9e10-a5cc99b72a7d@f9941",
+        "f16710f0-cb5c-43de-92dd-359e1fa98824",
+        "f4b56924-5558-422a-8f6b-6437adc87a89",
+        "f4b56924-5558-422a-8f6b-6437adc87a89@6c48a",
+        "f4b56924-5558-422a-8f6b-6437adc87a89@f9941",
+        "f79109c0-7011-4d84-8c2c-78a41b7c93ad",
+        "f79109c0-7011-4d84-8c2c-78a41b7c93ad@6c48a",
+        "f79109c0-7011-4d84-8c2c-78a41b7c93ad@f9941",
+        "f99202d1-bbf5-4a5c-a797-d9002b9b53bd",
+        "f99202d1-bbf5-4a5c-a797-d9002b9b53bd@6c48a",
+        "f99202d1-bbf5-4a5c-a797-d9002b9b53bd@f9941",
+        "f9d894be-51fc-4468-949f-c129ff881d43",
+        "f9d894be-51fc-4468-949f-c129ff881d43@6c48a",
+        "f9d894be-51fc-4468-949f-c129ff881d43@f9941",
+        "fc4a8643-309c-4672-8761-430db3e3db33",
+        "fc4a8643-309c-4672-8761-430db3e3db33@6c48a",
+        "fc4a8643-309c-4672-8761-430db3e3db33@f9941",
+        "fca99d27-91be-4c9e-9f29-1e75ff5b96a2",
+        "fca99d27-91be-4c9e-9f29-1e75ff5b96a2@6c48a",
+        "fca99d27-91be-4c9e-9f29-1e75ff5b96a2@f9941",
+        "fde5b1e6-d4b8-4bb6-908e-b28968853595",
+        "fde5b1e6-d4b8-4bb6-908e-b28968853595@6c48a",
+        "fde5b1e6-d4b8-4bb6-908e-b28968853595@f9941",
+        "fdec29db-8a31-4198-bbff-bd22476bc476",
+        "fdec29db-8a31-4198-bbff-bd22476bc476@6c48a",
+        "fdec29db-8a31-4198-bbff-bd22476bc476@f9941",
+        "ff60d061-9575-44ee-a556-880eeb732d7b",
+        "ff60d061-9575-44ee-a556-880eeb732d7b@6c48a",
+        "ff60d061-9575-44ee-a556-880eeb732d7b@f9941",
+        "ffddd296-810b-4b0c-94bf-3b1673d6db0e",
+        "ffddd296-810b-4b0c-94bf-3b1673d6db0e@6c48a",
+        "ffddd296-810b-4b0c-94bf-3b1673d6db0e@f9941"
+    ],
+    "paths": {
+        "a38339ed-ae37-4d57-aac9-0d3b4a3bbcbb": [
+            "art/backgrounds/chimo_far",
+            "cc.ImageAsset",
+            1
+        ],
+        "a38339ed-ae37-4d57-aac9-0d3b4a3bbcbb@6c48a": [
+            "art/backgrounds/chimo_far/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "a38339ed-ae37-4d57-aac9-0d3b4a3bbcbb@f9941": [
+            "art/backgrounds/chimo_far/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "965461ba-d289-473f-a79c-b78de2d03029": [
+            "art/backgrounds/chimo_foreground",
+            "cc.ImageAsset",
+            1
+        ],
+        "965461ba-d289-473f-a79c-b78de2d03029@6c48a": [
+            "art/backgrounds/chimo_foreground/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "965461ba-d289-473f-a79c-b78de2d03029@f9941": [
+            "art/backgrounds/chimo_foreground/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "52aab317-5992-4bd4-8d77-59f3300f6e6b": [
+            "art/backgrounds/chimo_mid",
+            "cc.ImageAsset",
+            1
+        ],
+        "52aab317-5992-4bd4-8d77-59f3300f6e6b@6c48a": [
+            "art/backgrounds/chimo_mid/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "52aab317-5992-4bd4-8d77-59f3300f6e6b@f9941": [
+            "art/backgrounds/chimo_mid/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "81480455-c27b-415a-aab5-d6bfa1672a11": [
+            "art/backgrounds/chimo_stage",
+            "cc.ImageAsset",
+            1
+        ],
+        "81480455-c27b-415a-aab5-d6bfa1672a11@6c48a": [
+            "art/backgrounds/chimo_stage/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "81480455-c27b-415a-aab5-d6bfa1672a11@f9941": [
+            "art/backgrounds/chimo_stage/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "a36c9ffd-e34f-474f-b6fb-8078156edcfa": [
+            "art/backgrounds/far_mountains_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "a36c9ffd-e34f-474f-b6fb-8078156edcfa@6c48a": [
+            "art/backgrounds/far_mountains_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "a36c9ffd-e34f-474f-b6fb-8078156edcfa@f9941": [
+            "art/backgrounds/far_mountains_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "a44478ad-f882-48b1-98e4-2701302c747d": [
+            "art/backgrounds/foreground_wetstone_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "a44478ad-f882-48b1-98e4-2701302c747d@6c48a": [
+            "art/backgrounds/foreground_wetstone_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "a44478ad-f882-48b1-98e4-2701302c747d@f9941": [
+            "art/backgrounds/foreground_wetstone_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "185af8dc-1f82-4466-9c46-70d1edbb695a": [
+            "art/backgrounds/mid_bridge_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "185af8dc-1f82-4466-9c46-70d1edbb695a@6c48a": [
+            "art/backgrounds/mid_bridge_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "185af8dc-1f82-4466-9c46-70d1edbb695a@f9941": [
+            "art/backgrounds/mid_bridge_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "9bae0c7f-08bb-44cb-8e73-9eebb188e18f": [
+            "art/backgrounds/nuanyan_far",
+            "cc.ImageAsset",
+            1
+        ],
+        "9bae0c7f-08bb-44cb-8e73-9eebb188e18f@6c48a": [
+            "art/backgrounds/nuanyan_far/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "9bae0c7f-08bb-44cb-8e73-9eebb188e18f@f9941": [
+            "art/backgrounds/nuanyan_far/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "dbc0cc5b-4773-4ece-a68a-8b559efc7150": [
+            "art/backgrounds/nuanyan_foreground",
+            "cc.ImageAsset",
+            1
+        ],
+        "dbc0cc5b-4773-4ece-a68a-8b559efc7150@6c48a": [
+            "art/backgrounds/nuanyan_foreground/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "dbc0cc5b-4773-4ece-a68a-8b559efc7150@f9941": [
+            "art/backgrounds/nuanyan_foreground/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "b630d026-61b4-4db3-8b6a-6453a4c04238": [
+            "art/backgrounds/nuanyan_mid",
+            "cc.ImageAsset",
+            1
+        ],
+        "b630d026-61b4-4db3-8b6a-6453a4c04238@6c48a": [
+            "art/backgrounds/nuanyan_mid/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "b630d026-61b4-4db3-8b6a-6453a4c04238@f9941": [
+            "art/backgrounds/nuanyan_mid/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "9f25e048-b0e4-4786-bc06-c2fadd26911c": [
+            "art/backgrounds/nuanyan_stage",
+            "cc.ImageAsset",
+            1
+        ],
+        "9f25e048-b0e4-4786-bc06-c2fadd26911c@6c48a": [
+            "art/backgrounds/nuanyan_stage/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "9f25e048-b0e4-4786-bc06-c2fadd26911c@f9941": [
+            "art/backgrounds/nuanyan_stage/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "c1ae9a16-21bd-4c93-b220-1e4813a3c0f8": [
+            "art/backgrounds/qingxuan_far",
+            "cc.ImageAsset",
+            1
+        ],
+        "c1ae9a16-21bd-4c93-b220-1e4813a3c0f8@6c48a": [
+            "art/backgrounds/qingxuan_far/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "c1ae9a16-21bd-4c93-b220-1e4813a3c0f8@f9941": [
+            "art/backgrounds/qingxuan_far/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "c8ed880c-46bf-4914-9135-b2d9667556f5": [
+            "art/backgrounds/qingxuan_foreground",
+            "cc.ImageAsset",
+            1
+        ],
+        "c8ed880c-46bf-4914-9135-b2d9667556f5@6c48a": [
+            "art/backgrounds/qingxuan_foreground/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "c8ed880c-46bf-4914-9135-b2d9667556f5@f9941": [
+            "art/backgrounds/qingxuan_foreground/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "9cc89e7b-ce63-4b44-9298-a9b48bc00afb": [
+            "art/backgrounds/qingxuan_mid",
+            "cc.ImageAsset",
+            1
+        ],
+        "9cc89e7b-ce63-4b44-9298-a9b48bc00afb@6c48a": [
+            "art/backgrounds/qingxuan_mid/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "9cc89e7b-ce63-4b44-9298-a9b48bc00afb@f9941": [
+            "art/backgrounds/qingxuan_mid/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "72bd8093-a4af-4cbe-b6b7-2b6b016a7b72": [
+            "art/backgrounds/qingxuan_stage",
+            "cc.ImageAsset",
+            1
+        ],
+        "72bd8093-a4af-4cbe-b6b7-2b6b016a7b72@6c48a": [
+            "art/backgrounds/qingxuan_stage/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "72bd8093-a4af-4cbe-b6b7-2b6b016a7b72@f9941": [
+            "art/backgrounds/qingxuan_stage/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "ea64eb80-bbf9-42ca-a469-c28e5a678e0f": [
+            "art/backgrounds/xuanye_far",
+            "cc.ImageAsset",
+            1
+        ],
+        "ea64eb80-bbf9-42ca-a469-c28e5a678e0f@6c48a": [
+            "art/backgrounds/xuanye_far/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "ea64eb80-bbf9-42ca-a469-c28e5a678e0f@f9941": [
+            "art/backgrounds/xuanye_far/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "c48af71b-cede-4f16-aba1-4cb0b26b163f": [
+            "art/backgrounds/xuanye_foreground",
+            "cc.ImageAsset",
+            1
+        ],
+        "c48af71b-cede-4f16-aba1-4cb0b26b163f@6c48a": [
+            "art/backgrounds/xuanye_foreground/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "c48af71b-cede-4f16-aba1-4cb0b26b163f@f9941": [
+            "art/backgrounds/xuanye_foreground/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "3fc0f083-5bc6-43a1-a142-96fd4bf82dd1": [
+            "art/backgrounds/xuanye_mid",
+            "cc.ImageAsset",
+            1
+        ],
+        "3fc0f083-5bc6-43a1-a142-96fd4bf82dd1@6c48a": [
+            "art/backgrounds/xuanye_mid/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "3fc0f083-5bc6-43a1-a142-96fd4bf82dd1@f9941": [
+            "art/backgrounds/xuanye_mid/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "2da78fa3-6733-4b70-8e40-3114974a60bb": [
+            "art/backgrounds/xuanye_stage",
+            "cc.ImageAsset",
+            1
+        ],
+        "2da78fa3-6733-4b70-8e40-3114974a60bb@6c48a": [
+            "art/backgrounds/xuanye_stage/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "2da78fa3-6733-4b70-8e40-3114974a60bb@f9941": [
+            "art/backgrounds/xuanye_stage/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "9505443e-8b8c-4a57-b4ce-f409f8308059": [
+            "art/hero_v2/contact_left",
+            "cc.ImageAsset",
+            1
+        ],
+        "9505443e-8b8c-4a57-b4ce-f409f8308059@6c48a": [
+            "art/hero_v2/contact_left/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "9505443e-8b8c-4a57-b4ce-f409f8308059@f9941": [
+            "art/hero_v2/contact_left/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "bcf9c82a-e2c6-45bb-b9b6-e8a4d377c4dc": [
+            "art/hero_v2/contact_right",
+            "cc.ImageAsset",
+            1
+        ],
+        "bcf9c82a-e2c6-45bb-b9b6-e8a4d377c4dc@6c48a": [
+            "art/hero_v2/contact_right/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "bcf9c82a-e2c6-45bb-b9b6-e8a4d377c4dc@f9941": [
+            "art/hero_v2/contact_right/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "988b7bb8-03c0-4001-8650-34188c6605b5": [
+            "art/hero_v2/dodge_left",
+            "cc.ImageAsset",
+            1
+        ],
+        "988b7bb8-03c0-4001-8650-34188c6605b5@6c48a": [
+            "art/hero_v2/dodge_left/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "988b7bb8-03c0-4001-8650-34188c6605b5@f9941": [
+            "art/hero_v2/dodge_left/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "f1024bb8-4385-4386-9e10-a5cc99b72a7d": [
+            "art/hero_v2/dodge_right",
+            "cc.ImageAsset",
+            1
+        ],
+        "f1024bb8-4385-4386-9e10-a5cc99b72a7d@6c48a": [
+            "art/hero_v2/dodge_right/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "f1024bb8-4385-4386-9e10-a5cc99b72a7d@f9941": [
+            "art/hero_v2/dodge_right/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "ea5df909-ef9a-4a65-89fb-a635c863bbed": [
+            "art/hero_v2/hurt_left",
+            "cc.ImageAsset",
+            1
+        ],
+        "ea5df909-ef9a-4a65-89fb-a635c863bbed@6c48a": [
+            "art/hero_v2/hurt_left/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "ea5df909-ef9a-4a65-89fb-a635c863bbed@f9941": [
+            "art/hero_v2/hurt_left/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "99ae5b07-48cf-4a09-85d2-e1c0a6fc3d6f": [
+            "art/hero_v2/hurt_right",
+            "cc.ImageAsset",
+            1
+        ],
+        "99ae5b07-48cf-4a09-85d2-e1c0a6fc3d6f@6c48a": [
+            "art/hero_v2/hurt_right/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "99ae5b07-48cf-4a09-85d2-e1c0a6fc3d6f@f9941": [
+            "art/hero_v2/hurt_right/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "0f1b9bc7-6b26-40ad-89e6-eb6a0a2bfda5": [
+            "art/hero_v2/idle_left",
+            "cc.ImageAsset",
+            1
+        ],
+        "0f1b9bc7-6b26-40ad-89e6-eb6a0a2bfda5@6c48a": [
+            "art/hero_v2/idle_left/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "0f1b9bc7-6b26-40ad-89e6-eb6a0a2bfda5@f9941": [
+            "art/hero_v2/idle_left/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "1fc24d45-2d4d-45c0-abfb-8df75f2eb84f": [
+            "art/hero_v2/idle_right",
+            "cc.ImageAsset",
+            1
+        ],
+        "1fc24d45-2d4d-45c0-abfb-8df75f2eb84f@6c48a": [
+            "art/hero_v2/idle_right/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "1fc24d45-2d4d-45c0-abfb-8df75f2eb84f@f9941": [
+            "art/hero_v2/idle_right/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "7107a578-f4e3-4191-8431-3f160129ed6d": [
+            "art/hero_v2/recover_left",
+            "cc.ImageAsset",
+            1
+        ],
+        "7107a578-f4e3-4191-8431-3f160129ed6d@6c48a": [
+            "art/hero_v2/recover_left/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "7107a578-f4e3-4191-8431-3f160129ed6d@f9941": [
+            "art/hero_v2/recover_left/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "ca59baae-9c7a-4b89-aeae-c72b5fb669ba": [
+            "art/hero_v2/recover_right",
+            "cc.ImageAsset",
+            1
+        ],
+        "ca59baae-9c7a-4b89-aeae-c72b5fb669ba@6c48a": [
+            "art/hero_v2/recover_right/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "ca59baae-9c7a-4b89-aeae-c72b5fb669ba@f9941": [
+            "art/hero_v2/recover_right/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "35c36d7c-4b43-40c1-84ac-55f0d9c83fc0": [
+            "art/hero_v2/source",
+            "cc.JsonAsset",
+            1
+        ],
+        "aabdd62d-8404-4ab2-bd85-3e750f631615": [
+            "art/hero_v2/windup_left",
+            "cc.ImageAsset",
+            1
+        ],
+        "aabdd62d-8404-4ab2-bd85-3e750f631615@6c48a": [
+            "art/hero_v2/windup_left/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "aabdd62d-8404-4ab2-bd85-3e750f631615@f9941": [
+            "art/hero_v2/windup_left/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "c678d67d-006b-40b4-a217-daeeb6a5a19b": [
+            "art/hero_v2/windup_right",
+            "cc.ImageAsset",
+            1
+        ],
+        "c678d67d-006b-40b4-a217-daeeb6a5a19b@6c48a": [
+            "art/hero_v2/windup_right/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "c678d67d-006b-40b4-a217-daeeb6a5a19b@f9941": [
+            "art/hero_v2/windup_right/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "d0b6f784-6198-4534-a24c-41c67116254a": [
+            "art/hero_v3/atlas",
+            "cc.JsonAsset",
+            1
+        ],
+        "f79109c0-7011-4d84-8c2c-78a41b7c93ad": [
+            "art/hero_v3/atlas",
+            "cc.ImageAsset",
+            1
+        ],
+        "f79109c0-7011-4d84-8c2c-78a41b7c93ad@6c48a": [
+            "art/hero_v3/atlas/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "f79109c0-7011-4d84-8c2c-78a41b7c93ad@f9941": [
+            "art/hero_v3/atlas/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "d709d9fc-50ed-43c7-98b6-db6083817148": [
+            "art/hero_v3/generation",
+            "cc.JsonAsset",
+            1
+        ],
+        "29275ca3-f47e-4775-b8ee-0c71a194491a": [
+            "art/hero_v3/README",
+            "cc.TextAsset",
+            1
+        ],
+        "02fa854a-9e43-4084-a85e-a71a3091e593": [
+            "art/icons/all_skills_atlas",
+            "cc.ImageAsset",
+            1
+        ],
+        "02fa854a-9e43-4084-a85e-a71a3091e593@6c48a": [
+            "art/icons/all_skills_atlas/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "02fa854a-9e43-4084-a85e-a71a3091e593@f9941": [
+            "art/icons/all_skills_atlas/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "828bd9fd-4eb7-49c3-a9b5-b55270a2047e": [
+            "art/icons/skill_book",
+            "cc.ImageAsset",
+            1
+        ],
+        "828bd9fd-4eb7-49c3-a9b5-b55270a2047e@6c48a": [
+            "art/icons/skill_book/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "828bd9fd-4eb7-49c3-a9b5-b55270a2047e@f9941": [
+            "art/icons/skill_book/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "3e3ba6be-8512-493f-ba15-514bfabb53c5": [
+            "art/icons/skill_break",
+            "cc.ImageAsset",
+            1
+        ],
+        "3e3ba6be-8512-493f-ba15-514bfabb53c5@6c48a": [
+            "art/icons/skill_break/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "3e3ba6be-8512-493f-ba15-514bfabb53c5@f9941": [
+            "art/icons/skill_break/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "798b9db8-daa6-4b34-b82f-c0dcef6edae0": [
+            "art/icons/skill_coin",
+            "cc.ImageAsset",
+            1
+        ],
+        "798b9db8-daa6-4b34-b82f-c0dcef6edae0@6c48a": [
+            "art/icons/skill_coin/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "798b9db8-daa6-4b34-b82f-c0dcef6edae0@f9941": [
+            "art/icons/skill_coin/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "0df0b9b3-4f9f-4adf-b32d-4e2636bb0e6e": [
+            "art/icons/skill_dodge",
+            "cc.ImageAsset",
+            1
+        ],
+        "0df0b9b3-4f9f-4adf-b32d-4e2636bb0e6e@6c48a": [
+            "art/icons/skill_dodge/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "0df0b9b3-4f9f-4adf-b32d-4e2636bb0e6e@f9941": [
+            "art/icons/skill_dodge/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "6b33a882-fe8e-426e-8b4e-90c21e260542": [
+            "art/icons/skill_flame",
+            "cc.ImageAsset",
+            1
+        ],
+        "6b33a882-fe8e-426e-8b4e-90c21e260542@6c48a": [
+            "art/icons/skill_flame/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "6b33a882-fe8e-426e-8b4e-90c21e260542@f9941": [
+            "art/icons/skill_flame/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "9f6230a4-bc6f-409b-9462-bc98b148ab14": [
+            "art/icons/skill_focus",
+            "cc.ImageAsset",
+            1
+        ],
+        "9f6230a4-bc6f-409b-9462-bc98b148ab14@6c48a": [
+            "art/icons/skill_focus/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "9f6230a4-bc6f-409b-9462-bc98b148ab14@f9941": [
+            "art/icons/skill_focus/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "8978fa96-411c-4df3-a80b-41e5bbc558ca": [
+            "art/icons/skill_heavy",
+            "cc.ImageAsset",
+            1
+        ],
+        "8978fa96-411c-4df3-a80b-41e5bbc558ca@6c48a": [
+            "art/icons/skill_heavy/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "8978fa96-411c-4df3-a80b-41e5bbc558ca@f9941": [
+            "art/icons/skill_heavy/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "2f936673-4d20-48f6-aa04-3db1edd7d5f0": [
+            "art/icons/skill_ink",
+            "cc.ImageAsset",
+            1
+        ],
+        "2f936673-4d20-48f6-aa04-3db1edd7d5f0@6c48a": [
+            "art/icons/skill_ink/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "2f936673-4d20-48f6-aa04-3db1edd7d5f0@f9941": [
+            "art/icons/skill_ink/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "bc1ec37b-f77f-410d-939f-d6f75fd3e1eb": [
+            "art/icons/skill_light",
+            "cc.ImageAsset",
+            1
+        ],
+        "bc1ec37b-f77f-410d-939f-d6f75fd3e1eb@6c48a": [
+            "art/icons/skill_light/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "bc1ec37b-f77f-410d-939f-d6f75fd3e1eb@f9941": [
+            "art/icons/skill_light/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "19db39aa-caa5-4768-bbbd-4b0000b59d66": [
+            "art/icons/skill_water",
+            "cc.ImageAsset",
+            1
+        ],
+        "19db39aa-caa5-4768-bbbd-4b0000b59d66@6c48a": [
+            "art/icons/skill_water/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "19db39aa-caa5-4768-bbbd-4b0000b59d66@f9941": [
+            "art/icons/skill_water/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "4aab1724-8be1-458c-af6c-aba6125df0fe": [
+            "art/ui/button_normal_chimo",
+            "cc.ImageAsset",
+            1
+        ],
+        "4aab1724-8be1-458c-af6c-aba6125df0fe@6c48a": [
+            "art/ui/button_normal_chimo/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "4aab1724-8be1-458c-af6c-aba6125df0fe@f9941": [
+            "art/ui/button_normal_chimo/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "787a011c-f747-4f7d-8f00-c3037a3c7f63": [
+            "art/ui/button_normal_nuanyan",
+            "cc.ImageAsset",
+            1
+        ],
+        "787a011c-f747-4f7d-8f00-c3037a3c7f63@6c48a": [
+            "art/ui/button_normal_nuanyan/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "787a011c-f747-4f7d-8f00-c3037a3c7f63@f9941": [
+            "art/ui/button_normal_nuanyan/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "1e153412-cddc-443d-9eff-13298cbc7c35": [
+            "art/ui/button_normal_qingxuan",
+            "cc.ImageAsset",
+            1
+        ],
+        "1e153412-cddc-443d-9eff-13298cbc7c35@6c48a": [
+            "art/ui/button_normal_qingxuan/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "1e153412-cddc-443d-9eff-13298cbc7c35@f9941": [
+            "art/ui/button_normal_qingxuan/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "f9d894be-51fc-4468-949f-c129ff881d43": [
+            "art/ui/button_normal_xuanye",
+            "cc.ImageAsset",
+            1
+        ],
+        "f9d894be-51fc-4468-949f-c129ff881d43@6c48a": [
+            "art/ui/button_normal_xuanye/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "f9d894be-51fc-4468-949f-c129ff881d43@f9941": [
+            "art/ui/button_normal_xuanye/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "68ae271c-c341-48f7-a188-91f9048d5153": [
+            "art/ui/button_selected_chimo",
+            "cc.ImageAsset",
+            1
+        ],
+        "68ae271c-c341-48f7-a188-91f9048d5153@6c48a": [
+            "art/ui/button_selected_chimo/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "68ae271c-c341-48f7-a188-91f9048d5153@f9941": [
+            "art/ui/button_selected_chimo/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "c800b2dc-ef7e-45fc-b892-14b546458b98": [
+            "art/ui/button_selected_nuanyan",
+            "cc.ImageAsset",
+            1
+        ],
+        "c800b2dc-ef7e-45fc-b892-14b546458b98@6c48a": [
+            "art/ui/button_selected_nuanyan/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "c800b2dc-ef7e-45fc-b892-14b546458b98@f9941": [
+            "art/ui/button_selected_nuanyan/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "bb379bbe-a5b0-4863-bc8a-7aa4cb4d5f05": [
+            "art/ui/button_selected_qingxuan",
+            "cc.ImageAsset",
+            1
+        ],
+        "bb379bbe-a5b0-4863-bc8a-7aa4cb4d5f05@6c48a": [
+            "art/ui/button_selected_qingxuan/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "bb379bbe-a5b0-4863-bc8a-7aa4cb4d5f05@f9941": [
+            "art/ui/button_selected_qingxuan/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "d575b862-6d6d-4d74-a685-4a3914d6bae7": [
+            "art/ui/button_selected_xuanye",
+            "cc.ImageAsset",
+            1
+        ],
+        "d575b862-6d6d-4d74-a685-4a3914d6bae7@6c48a": [
+            "art/ui/button_selected_xuanye/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "d575b862-6d6d-4d74-a685-4a3914d6bae7@f9941": [
+            "art/ui/button_selected_xuanye/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "814b910a-b371-412b-84e2-c9b8cbfff36d": [
+            "art/ui/hud_frame_chimo",
+            "cc.ImageAsset",
+            1
+        ],
+        "814b910a-b371-412b-84e2-c9b8cbfff36d@6c48a": [
+            "art/ui/hud_frame_chimo/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "814b910a-b371-412b-84e2-c9b8cbfff36d@f9941": [
+            "art/ui/hud_frame_chimo/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "874334e1-c8cc-40dc-8e5b-57b706a4caa3": [
+            "art/ui/hud_frame_nuanyan",
+            "cc.ImageAsset",
+            1
+        ],
+        "874334e1-c8cc-40dc-8e5b-57b706a4caa3@6c48a": [
+            "art/ui/hud_frame_nuanyan/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "874334e1-c8cc-40dc-8e5b-57b706a4caa3@f9941": [
+            "art/ui/hud_frame_nuanyan/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "8630c5eb-59b2-4206-b33d-fcb0cf75ac1c": [
+            "art/ui/hud_frame_qingxuan",
+            "cc.ImageAsset",
+            1
+        ],
+        "8630c5eb-59b2-4206-b33d-fcb0cf75ac1c@6c48a": [
+            "art/ui/hud_frame_qingxuan/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "8630c5eb-59b2-4206-b33d-fcb0cf75ac1c@f9941": [
+            "art/ui/hud_frame_qingxuan/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "5e151a13-9a80-4ea4-bbbb-ef62d3441c79": [
+            "art/ui/hud_frame_xuanye",
+            "cc.ImageAsset",
+            1
+        ],
+        "5e151a13-9a80-4ea4-bbbb-ef62d3441c79@6c48a": [
+            "art/ui/hud_frame_xuanye/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "5e151a13-9a80-4ea4-bbbb-ef62d3441c79@f9941": [
+            "art/ui/hud_frame_xuanye/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "e744c4b5-c650-449e-827d-ba1de242fb51": [
+            "art/ui/ink_ring",
+            "cc.ImageAsset",
+            1
+        ],
+        "e744c4b5-c650-449e-827d-ba1de242fb51@6c48a": [
+            "art/ui/ink_ring/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "e744c4b5-c650-449e-827d-ba1de242fb51@f9941": [
+            "art/ui/ink_ring/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "b9464b3b-af28-4804-9866-623c8393bc60": [
+            "art/ui/panel_paper_chimo",
+            "cc.ImageAsset",
+            1
+        ],
+        "b9464b3b-af28-4804-9866-623c8393bc60@6c48a": [
+            "art/ui/panel_paper_chimo/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "b9464b3b-af28-4804-9866-623c8393bc60@f9941": [
+            "art/ui/panel_paper_chimo/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "de4ef6f4-52bb-40a2-997d-b0eec07c54e8": [
+            "art/ui/panel_paper_nuanyan",
+            "cc.ImageAsset",
+            1
+        ],
+        "de4ef6f4-52bb-40a2-997d-b0eec07c54e8@6c48a": [
+            "art/ui/panel_paper_nuanyan/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "de4ef6f4-52bb-40a2-997d-b0eec07c54e8@f9941": [
+            "art/ui/panel_paper_nuanyan/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "d24b6919-dc3b-4b60-88e4-869ad7aa0f3a": [
+            "art/ui/panel_paper_qingxuan",
+            "cc.ImageAsset",
+            1
+        ],
+        "d24b6919-dc3b-4b60-88e4-869ad7aa0f3a@6c48a": [
+            "art/ui/panel_paper_qingxuan/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "d24b6919-dc3b-4b60-88e4-869ad7aa0f3a@f9941": [
+            "art/ui/panel_paper_qingxuan/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "a2422075-3184-4702-86de-81fddd442b40": [
+            "art/ui/panel_paper_xuanye",
+            "cc.ImageAsset",
+            1
+        ],
+        "a2422075-3184-4702-86de-81fddd442b40@6c48a": [
+            "art/ui/panel_paper_xuanye/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "a2422075-3184-4702-86de-81fddd442b40@f9941": [
+            "art/ui/panel_paper_xuanye/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "abd8d736-e870-40b6-b732-5edad0aff21a": [
+            "art/ui/theme_tile_chimo",
+            "cc.ImageAsset",
+            1
+        ],
+        "abd8d736-e870-40b6-b732-5edad0aff21a@6c48a": [
+            "art/ui/theme_tile_chimo/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "abd8d736-e870-40b6-b732-5edad0aff21a@f9941": [
+            "art/ui/theme_tile_chimo/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "32ced3c8-ab54-4e02-b513-69dfee498ae8": [
+            "art/ui/theme_tile_nuanyan",
+            "cc.ImageAsset",
+            1
+        ],
+        "32ced3c8-ab54-4e02-b513-69dfee498ae8@6c48a": [
+            "art/ui/theme_tile_nuanyan/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "32ced3c8-ab54-4e02-b513-69dfee498ae8@f9941": [
+            "art/ui/theme_tile_nuanyan/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "5053e032-615c-467b-9857-f391dc387a5d": [
+            "art/ui/theme_tile_qingxuan",
+            "cc.ImageAsset",
+            1
+        ],
+        "5053e032-615c-467b-9857-f391dc387a5d@6c48a": [
+            "art/ui/theme_tile_qingxuan/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "5053e032-615c-467b-9857-f391dc387a5d@f9941": [
+            "art/ui/theme_tile_qingxuan/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "5b61c8b3-f1a6-4185-924f-6b631cc52697": [
+            "art/ui/theme_tile_xuanye",
+            "cc.ImageAsset",
+            1
+        ],
+        "5b61c8b3-f1a6-4185-924f-6b631cc52697@6c48a": [
+            "art/ui/theme_tile_xuanye/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "5b61c8b3-f1a6-4185-924f-6b631cc52697@f9941": [
+            "art/ui/theme_tile_xuanye/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "fdec29db-8a31-4198-bbff-bd22476bc476": [
+            "art/ui/title_logo",
+            "cc.ImageAsset",
+            1
+        ],
+        "fdec29db-8a31-4198-bbff-bd22476bc476@6c48a": [
+            "art/ui/title_logo/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "fdec29db-8a31-4198-bbff-bd22476bc476@f9941": [
+            "art/ui/title_logo/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "09947d30-4249-4115-941f-8233ccf49f8b": [
+            "art/ui/upgrade_card_blank_chimo",
+            "cc.ImageAsset",
+            1
+        ],
+        "09947d30-4249-4115-941f-8233ccf49f8b@6c48a": [
+            "art/ui/upgrade_card_blank_chimo/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "09947d30-4249-4115-941f-8233ccf49f8b@f9941": [
+            "art/ui/upgrade_card_blank_chimo/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "5f27650e-469c-4b05-aa2e-32d87ad37386": [
+            "art/ui/upgrade_card_blank_nuanyan",
+            "cc.ImageAsset",
+            1
+        ],
+        "5f27650e-469c-4b05-aa2e-32d87ad37386@6c48a": [
+            "art/ui/upgrade_card_blank_nuanyan/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "5f27650e-469c-4b05-aa2e-32d87ad37386@f9941": [
+            "art/ui/upgrade_card_blank_nuanyan/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "1967b3f5-1ed7-4f48-868b-ef7c8d97d5cc": [
+            "art/ui/upgrade_card_blank_qingxuan",
+            "cc.ImageAsset",
+            1
+        ],
+        "1967b3f5-1ed7-4f48-868b-ef7c8d97d5cc@6c48a": [
+            "art/ui/upgrade_card_blank_qingxuan/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "1967b3f5-1ed7-4f48-868b-ef7c8d97d5cc@f9941": [
+            "art/ui/upgrade_card_blank_qingxuan/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "9ed4001f-f067-4732-962a-f82694fff430": [
+            "art/ui/upgrade_card_blank_xuanye",
+            "cc.ImageAsset",
+            1
+        ],
+        "9ed4001f-f067-4732-962a-f82694fff430@6c48a": [
+            "art/ui/upgrade_card_blank_xuanye/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "9ed4001f-f067-4732-962a-f82694fff430@f9941": [
+            "art/ui/upgrade_card_blank_xuanye/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "1c69fba2-5d73-49c1-adc0-89576403e370": [
+            "art/vfx/impact_heavy",
+            "cc.ImageAsset",
+            1
+        ],
+        "1c69fba2-5d73-49c1-adc0-89576403e370@6c48a": [
+            "art/vfx/impact_heavy/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "1c69fba2-5d73-49c1-adc0-89576403e370@f9941": [
+            "art/vfx/impact_heavy/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "ce50b859-31bb-4549-8711-0d897f3dd32e": [
+            "art/vfx/ink_burst",
+            "cc.ImageAsset",
+            1
+        ],
+        "ce50b859-31bb-4549-8711-0d897f3dd32e@6c48a": [
+            "art/vfx/ink_burst/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "ce50b859-31bb-4549-8711-0d897f3dd32e@f9941": [
+            "art/vfx/ink_burst/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "738084ea-12bb-4bbe-9f6f-825e231f6833": [
+            "art/vfx/ink_cloud",
+            "cc.ImageAsset",
+            1
+        ],
+        "738084ea-12bb-4bbe-9f6f-825e231f6833@6c48a": [
+            "art/vfx/ink_cloud/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "738084ea-12bb-4bbe-9f6f-825e231f6833@f9941": [
+            "art/vfx/ink_cloud/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "5f5748f8-ebca-4f26-95a1-5ca342a20d17": [
+            "art/vfx/ink_stroke",
+            "cc.ImageAsset",
+            1
+        ],
+        "5f5748f8-ebca-4f26-95a1-5ca342a20d17@6c48a": [
+            "art/vfx/ink_stroke/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "5f5748f8-ebca-4f26-95a1-5ca342a20d17@f9941": [
+            "art/vfx/ink_stroke/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "04718a21-acce-43c0-bc5c-b4297784a0dd": [
+            "art/vfx/petals",
+            "cc.ImageAsset",
+            1
+        ],
+        "04718a21-acce-43c0-bc5c-b4297784a0dd@6c48a": [
+            "art/vfx/petals/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "04718a21-acce-43c0-bc5c-b4297784a0dd@f9941": [
+            "art/vfx/petals/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "3d0ca44c-c059-46de-bd40-23a9135c681c": [
+            "art/vfx/rain_overlay_tile",
+            "cc.ImageAsset",
+            1
+        ],
+        "3d0ca44c-c059-46de-bd40-23a9135c681c@6c48a": [
+            "art/vfx/rain_overlay_tile/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "3d0ca44c-c059-46de-bd40-23a9135c681c@f9941": [
+            "art/vfx/rain_overlay_tile/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "7d8ece9e-2020-4393-9f41-d46a53d34e74": [
+            "art/vfx/rain_ring",
+            "cc.ImageAsset",
+            1
+        ],
+        "7d8ece9e-2020-4393-9f41-d46a53d34e74@6c48a": [
+            "art/vfx/rain_ring/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "7d8ece9e-2020-4393-9f41-d46a53d34e74@f9941": [
+            "art/vfx/rain_ring/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "1428f0ce-db9f-45dd-9834-77a2c330a5d0": [
+            "art/vfx/slash_long",
+            "cc.ImageAsset",
+            1
+        ],
+        "1428f0ce-db9f-45dd-9834-77a2c330a5d0@6c48a": [
+            "art/vfx/slash_long/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "1428f0ce-db9f-45dd-9834-77a2c330a5d0@f9941": [
+            "art/vfx/slash_long/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "eb0b5239-3928-4bd8-9c6d-c33a7e63fcd1": [
+            "art/vfx/slash_mid",
+            "cc.ImageAsset",
+            1
+        ],
+        "eb0b5239-3928-4bd8-9c6d-c33a7e63fcd1@6c48a": [
+            "art/vfx/slash_mid/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "eb0b5239-3928-4bd8-9c6d-c33a7e63fcd1@f9941": [
+            "art/vfx/slash_mid/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "c11b07b7-ff78-4e2d-b65c-b57ec6b8c7c4": [
+            "art/vfx/slash_short",
+            "cc.ImageAsset",
+            1
+        ],
+        "c11b07b7-ff78-4e2d-b65c-b57ec6b8c7c4@6c48a": [
+            "art/vfx/slash_short/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "c11b07b7-ff78-4e2d-b65c-b57ec6b8c7c4@f9941": [
+            "art/vfx/slash_short/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "4e7bf062-aed7-4eeb-a648-609a939786d4": [
+            "art/vfx/splash_rain",
+            "cc.ImageAsset",
+            1
+        ],
+        "4e7bf062-aed7-4eeb-a648-609a939786d4@6c48a": [
+            "art/vfx/splash_rain/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "4e7bf062-aed7-4eeb-a648-609a939786d4@f9941": [
+            "art/vfx/splash_rain/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "c776640a-40fc-4e62-8701-11e2e19f16d5": [
+            "audio/music/qingxuan_loop",
+            "cc.AudioClip",
+            1
+        ],
+        "27378be9-ff6a-41e1-91ce-580665000bbb": [
+            "audio/sfx/attack_heavy_slice",
+            "cc.AudioClip",
+            1
+        ],
+        "46ef35ee-a8c0-4e06-91fd-bb1f3b2212a0": [
+            "audio/sfx/attack_light_swish",
+            "cc.AudioClip",
+            1
+        ],
+        "38f5f153-2bd6-436a-a000-f85c1952f02b": [
+            "audio/sfx/hit_paper",
+            "cc.AudioClip",
+            1
+        ],
+        "26b6fc02-b896-4910-b214-61e05db7f691": [
+            "audio/sfx/hit_stone",
+            "cc.AudioClip",
+            1
+        ],
+        "aacdaddc-d4a7-4533-b9ed-cd5844063de7": [
+            "audio/sfx/local_ui_click",
+            "cc.AudioClip",
+            1
+        ],
+        "04f855dc-1c6d-4607-ac61-3a0d99e6c70a": [
+            "audio/sfx/rain_chain_ink",
+            "cc.AudioClip",
+            1
+        ],
+        "a4566ea2-f965-4847-984b-67cccb07b02d": [
+            "audio/sfx/run_defeat",
+            "cc.AudioClip",
+            1
+        ],
+        "33095deb-4b96-4c95-9a6e-f0ecb769116b": [
+            "audio/sfx/run_victory",
+            "cc.AudioClip",
+            1
+        ],
+        "f16710f0-cb5c-43de-92dd-359e1fa98824": [
+            "audio/sfx/theme_switch_water",
+            "cc.AudioClip",
+            1
+        ],
+        "d0692d7f-9a3a-4d3f-8ba0-d1c03519b671": [
+            "audio/sfx/ui_back_paper",
+            "cc.AudioClip",
+            1
+        ],
+        "44b40250-4382-4031-bb8c-ca5e7cd636d3": [
+            "audio/sfx/ui_confirm_chime",
+            "cc.AudioClip",
+            1
+        ],
+        "e6edc560-acb5-4dfb-a340-ae3aebc6f9af": [
+            "audio/sfx/ui_select_wood",
+            "cc.AudioClip",
+            1
+        ],
+        "6668bb4c-9502-42b9-98de-f228e2a165c9": [
+            "audio/sfx/upgrade_selected",
+            "cc.AudioClip",
+            1
+        ],
+        "911bf1d5-9b0a-4aba-8e6d-3a6ca0cda2c0": [
+            "ui/controls/button_round_border",
+            "cc.ImageAsset",
+            1
+        ],
+        "911bf1d5-9b0a-4aba-8e6d-3a6ca0cda2c0@6c48a": [
+            "ui/controls/button_round_border/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "911bf1d5-9b0a-4aba-8e6d-3a6ca0cda2c0@f9941": [
+            "ui/controls/button_round_border/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "dcc4cda6-1954-42ca-870d-a043c333dcb7": [
+            "ui/controls/button_round_flat",
+            "cc.ImageAsset",
+            1
+        ],
+        "dcc4cda6-1954-42ca-870d-a043c333dcb7@6c48a": [
+            "ui/controls/button_round_flat/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "dcc4cda6-1954-42ca-870d-a043c333dcb7@f9941": [
+            "ui/controls/button_round_flat/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "c28d9d2e-0969-4b76-bceb-08e0f11011b8": [
+            "ui/controls/icon_checkmark",
+            "cc.ImageAsset",
+            1
+        ],
+        "c28d9d2e-0969-4b76-bceb-08e0f11011b8@6c48a": [
+            "ui/controls/icon_checkmark/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "c28d9d2e-0969-4b76-bceb-08e0f11011b8@f9941": [
+            "ui/controls/icon_checkmark/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "f4b56924-5558-422a-8f6b-6437adc87a89": [
+            "ui/controls/icon_cross",
+            "cc.ImageAsset",
+            1
+        ],
+        "f4b56924-5558-422a-8f6b-6437adc87a89@6c48a": [
+            "ui/controls/icon_cross/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "f4b56924-5558-422a-8f6b-6437adc87a89@f9941": [
+            "ui/controls/icon_cross/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "d8ac51ff-cb39-4517-a753-d8980be681a6": [
+            "ui/controls/icon_outline_circle",
+            "cc.ImageAsset",
+            1
+        ],
+        "d8ac51ff-cb39-4517-a753-d8980be681a6@6c48a": [
+            "ui/controls/icon_outline_circle/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "d8ac51ff-cb39-4517-a753-d8980be681a6@f9941": [
+            "ui/controls/icon_outline_circle/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "5326b1ec-d6d3-40a9-a805-827a194e677c": [
+            "ui/fonts/interface",
+            "cc.Asset",
+            1
+        ],
+        "98cc3775-d76c-4e7a-927e-3d1f916424aa": [
+            "ui/fonts/LICENSE",
+            "cc.TextAsset",
+            1
+        ],
+        "e8b49c51-3142-4aaf-bb6c-3344faf18d60": [
+            "art/characters/bellshade/attack_0",
+            "cc.ImageAsset",
+            1
+        ],
+        "e8b49c51-3142-4aaf-bb6c-3344faf18d60@6c48a": [
+            "art/characters/bellshade/attack_0/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "e8b49c51-3142-4aaf-bb6c-3344faf18d60@f9941": [
+            "art/characters/bellshade/attack_0/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "b03184a7-08d1-46da-a97a-05fd0b33cf05": [
+            "art/characters/bellshade/attack_0_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "b03184a7-08d1-46da-a97a-05fd0b33cf05@6c48a": [
+            "art/characters/bellshade/attack_0_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "b03184a7-08d1-46da-a97a-05fd0b33cf05@f9941": [
+            "art/characters/bellshade/attack_0_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "e92badc2-c970-46eb-8287-3f8ff67abd8c": [
+            "art/characters/bellshade/attack_1",
+            "cc.ImageAsset",
+            1
+        ],
+        "e92badc2-c970-46eb-8287-3f8ff67abd8c@6c48a": [
+            "art/characters/bellshade/attack_1/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "e92badc2-c970-46eb-8287-3f8ff67abd8c@f9941": [
+            "art/characters/bellshade/attack_1/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "7c482afc-9f86-42f3-90e4-ee115c358116": [
+            "art/characters/bellshade/attack_1_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "7c482afc-9f86-42f3-90e4-ee115c358116@6c48a": [
+            "art/characters/bellshade/attack_1_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "7c482afc-9f86-42f3-90e4-ee115c358116@f9941": [
+            "art/characters/bellshade/attack_1_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "23f5787a-0bbc-4678-8fcd-328b22afc83b": [
+            "art/characters/bellshade/attack_2",
+            "cc.ImageAsset",
+            1
+        ],
+        "23f5787a-0bbc-4678-8fcd-328b22afc83b@6c48a": [
+            "art/characters/bellshade/attack_2/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "23f5787a-0bbc-4678-8fcd-328b22afc83b@f9941": [
+            "art/characters/bellshade/attack_2/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "492067c7-ef3a-4114-8a46-22ae511a704e": [
+            "art/characters/bellshade/attack_2_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "492067c7-ef3a-4114-8a46-22ae511a704e@6c48a": [
+            "art/characters/bellshade/attack_2_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "492067c7-ef3a-4114-8a46-22ae511a704e@f9941": [
+            "art/characters/bellshade/attack_2_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "032efc1a-a618-44be-b7db-e20564e7da80": [
+            "art/characters/bellshade/death_0",
+            "cc.ImageAsset",
+            1
+        ],
+        "032efc1a-a618-44be-b7db-e20564e7da80@6c48a": [
+            "art/characters/bellshade/death_0/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "032efc1a-a618-44be-b7db-e20564e7da80@f9941": [
+            "art/characters/bellshade/death_0/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "06819892-ff14-40d2-990c-1570d7f578a6": [
+            "art/characters/bellshade/death_0_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "06819892-ff14-40d2-990c-1570d7f578a6@6c48a": [
+            "art/characters/bellshade/death_0_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "06819892-ff14-40d2-990c-1570d7f578a6@f9941": [
+            "art/characters/bellshade/death_0_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "c7c6ea4a-826d-4ef9-93c5-2e3e21da031f": [
+            "art/characters/bellshade/death_1",
+            "cc.ImageAsset",
+            1
+        ],
+        "c7c6ea4a-826d-4ef9-93c5-2e3e21da031f@6c48a": [
+            "art/characters/bellshade/death_1/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "c7c6ea4a-826d-4ef9-93c5-2e3e21da031f@f9941": [
+            "art/characters/bellshade/death_1/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "152c68f4-2e03-4e08-a817-b550459d89a0": [
+            "art/characters/bellshade/death_1_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "152c68f4-2e03-4e08-a817-b550459d89a0@6c48a": [
+            "art/characters/bellshade/death_1_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "152c68f4-2e03-4e08-a817-b550459d89a0@f9941": [
+            "art/characters/bellshade/death_1_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "b2bd4586-6433-47c5-8287-bd6e7b163bc0": [
+            "art/characters/bellshade/idle_0",
+            "cc.ImageAsset",
+            1
+        ],
+        "b2bd4586-6433-47c5-8287-bd6e7b163bc0@6c48a": [
+            "art/characters/bellshade/idle_0/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "b2bd4586-6433-47c5-8287-bd6e7b163bc0@f9941": [
+            "art/characters/bellshade/idle_0/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "7ee1801b-495f-4326-87f7-8333e67c907c": [
+            "art/characters/bellshade/idle_0_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "7ee1801b-495f-4326-87f7-8333e67c907c@6c48a": [
+            "art/characters/bellshade/idle_0_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "7ee1801b-495f-4326-87f7-8333e67c907c@f9941": [
+            "art/characters/bellshade/idle_0_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "0e1d993a-97a6-4d31-8604-6a07bd5506f9": [
+            "art/characters/bellshade/idle_1",
+            "cc.ImageAsset",
+            1
+        ],
+        "0e1d993a-97a6-4d31-8604-6a07bd5506f9@6c48a": [
+            "art/characters/bellshade/idle_1/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "0e1d993a-97a6-4d31-8604-6a07bd5506f9@f9941": [
+            "art/characters/bellshade/idle_1/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "ff60d061-9575-44ee-a556-880eeb732d7b": [
+            "art/characters/bellshade/idle_1_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "ff60d061-9575-44ee-a556-880eeb732d7b@6c48a": [
+            "art/characters/bellshade/idle_1_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "ff60d061-9575-44ee-a556-880eeb732d7b@f9941": [
+            "art/characters/bellshade/idle_1_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "433dc178-4cb6-4a7a-a0a5-633f35e8c2db": [
+            "art/characters/bellshade/idle_2",
+            "cc.ImageAsset",
+            1
+        ],
+        "433dc178-4cb6-4a7a-a0a5-633f35e8c2db@6c48a": [
+            "art/characters/bellshade/idle_2/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "433dc178-4cb6-4a7a-a0a5-633f35e8c2db@f9941": [
+            "art/characters/bellshade/idle_2/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "386f2bea-d9e5-42e8-8c28-efd1c4496966": [
+            "art/characters/bellshade/idle_2_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "386f2bea-d9e5-42e8-8c28-efd1c4496966@6c48a": [
+            "art/characters/bellshade/idle_2_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "386f2bea-d9e5-42e8-8c28-efd1c4496966@f9941": [
+            "art/characters/bellshade/idle_2_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "de5ee184-0cc0-4867-84b4-8e27b2f1c8cb": [
+            "art/characters/bellshade/portrait",
+            "cc.ImageAsset",
+            1
+        ],
+        "de5ee184-0cc0-4867-84b4-8e27b2f1c8cb@6c48a": [
+            "art/characters/bellshade/portrait/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "de5ee184-0cc0-4867-84b4-8e27b2f1c8cb@f9941": [
+            "art/characters/bellshade/portrait/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "0a4dbcfb-0e97-4e26-9879-e05f4cb44844": [
+            "art/characters/bellshade/portrait_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "0a4dbcfb-0e97-4e26-9879-e05f4cb44844@6c48a": [
+            "art/characters/bellshade/portrait_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "0a4dbcfb-0e97-4e26-9879-e05f4cb44844@f9941": [
+            "art/characters/bellshade/portrait_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "2fe63460-5077-4e16-bde6-ad93feb57170": [
+            "art/characters/paperling/attack_0",
+            "cc.ImageAsset",
+            1
+        ],
+        "2fe63460-5077-4e16-bde6-ad93feb57170@6c48a": [
+            "art/characters/paperling/attack_0/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "2fe63460-5077-4e16-bde6-ad93feb57170@f9941": [
+            "art/characters/paperling/attack_0/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "f99202d1-bbf5-4a5c-a797-d9002b9b53bd": [
+            "art/characters/paperling/attack_0_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "f99202d1-bbf5-4a5c-a797-d9002b9b53bd@6c48a": [
+            "art/characters/paperling/attack_0_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "f99202d1-bbf5-4a5c-a797-d9002b9b53bd@f9941": [
+            "art/characters/paperling/attack_0_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "77445195-55b7-418e-b5eb-96d67d032d8e": [
+            "art/characters/paperling/attack_1",
+            "cc.ImageAsset",
+            1
+        ],
+        "77445195-55b7-418e-b5eb-96d67d032d8e@6c48a": [
+            "art/characters/paperling/attack_1/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "77445195-55b7-418e-b5eb-96d67d032d8e@f9941": [
+            "art/characters/paperling/attack_1/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "485007c4-7885-4ecb-8972-354f04c7f4a2": [
+            "art/characters/paperling/attack_1_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "485007c4-7885-4ecb-8972-354f04c7f4a2@6c48a": [
+            "art/characters/paperling/attack_1_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "485007c4-7885-4ecb-8972-354f04c7f4a2@f9941": [
+            "art/characters/paperling/attack_1_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "72665f6f-a124-4b1b-922d-79d0427eea8a": [
+            "art/characters/paperling/attack_2",
+            "cc.ImageAsset",
+            1
+        ],
+        "72665f6f-a124-4b1b-922d-79d0427eea8a@6c48a": [
+            "art/characters/paperling/attack_2/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "72665f6f-a124-4b1b-922d-79d0427eea8a@f9941": [
+            "art/characters/paperling/attack_2/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "686f39d5-9d1d-42e4-b22c-fb8899207f72": [
+            "art/characters/paperling/attack_2_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "686f39d5-9d1d-42e4-b22c-fb8899207f72@6c48a": [
+            "art/characters/paperling/attack_2_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "686f39d5-9d1d-42e4-b22c-fb8899207f72@f9941": [
+            "art/characters/paperling/attack_2_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "83746b91-a463-4e26-9f78-c194d8105b0f": [
+            "art/characters/paperling/death_0",
+            "cc.ImageAsset",
+            1
+        ],
+        "83746b91-a463-4e26-9f78-c194d8105b0f@6c48a": [
+            "art/characters/paperling/death_0/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "83746b91-a463-4e26-9f78-c194d8105b0f@f9941": [
+            "art/characters/paperling/death_0/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "fc4a8643-309c-4672-8761-430db3e3db33": [
+            "art/characters/paperling/death_0_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "fc4a8643-309c-4672-8761-430db3e3db33@6c48a": [
+            "art/characters/paperling/death_0_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "fc4a8643-309c-4672-8761-430db3e3db33@f9941": [
+            "art/characters/paperling/death_0_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "4cde3859-bc90-4770-96d4-c06be8a9934d": [
+            "art/characters/paperling/death_1",
+            "cc.ImageAsset",
+            1
+        ],
+        "4cde3859-bc90-4770-96d4-c06be8a9934d@6c48a": [
+            "art/characters/paperling/death_1/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "4cde3859-bc90-4770-96d4-c06be8a9934d@f9941": [
+            "art/characters/paperling/death_1/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "05afd687-3dc3-495c-8042-7d5fd15f1785": [
+            "art/characters/paperling/death_1_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "05afd687-3dc3-495c-8042-7d5fd15f1785@6c48a": [
+            "art/characters/paperling/death_1_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "05afd687-3dc3-495c-8042-7d5fd15f1785@f9941": [
+            "art/characters/paperling/death_1_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "8297324d-2d6a-415d-b69f-884e2b46ec99": [
+            "art/characters/paperling/portrait",
+            "cc.ImageAsset",
+            1
+        ],
+        "8297324d-2d6a-415d-b69f-884e2b46ec99@6c48a": [
+            "art/characters/paperling/portrait/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "8297324d-2d6a-415d-b69f-884e2b46ec99@f9941": [
+            "art/characters/paperling/portrait/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "7cfd1dbd-298d-48fe-bb23-16028e4cafab": [
+            "art/characters/paperling/portrait_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "7cfd1dbd-298d-48fe-bb23-16028e4cafab@6c48a": [
+            "art/characters/paperling/portrait_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "7cfd1dbd-298d-48fe-bb23-16028e4cafab@f9941": [
+            "art/characters/paperling/portrait_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "1e6211d0-7994-4ca1-b618-6fae4e7944f5": [
+            "art/characters/paperling/run_0",
+            "cc.ImageAsset",
+            1
+        ],
+        "1e6211d0-7994-4ca1-b618-6fae4e7944f5@6c48a": [
+            "art/characters/paperling/run_0/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "1e6211d0-7994-4ca1-b618-6fae4e7944f5@f9941": [
+            "art/characters/paperling/run_0/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "69b2e80f-cb23-47b4-9857-ab816f029b0a": [
+            "art/characters/paperling/run_0_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "69b2e80f-cb23-47b4-9857-ab816f029b0a@6c48a": [
+            "art/characters/paperling/run_0_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "69b2e80f-cb23-47b4-9857-ab816f029b0a@f9941": [
+            "art/characters/paperling/run_0_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "d72cb4fd-ab0a-437a-a0a8-696f2b2ab43a": [
+            "art/characters/paperling/run_1",
+            "cc.ImageAsset",
+            1
+        ],
+        "d72cb4fd-ab0a-437a-a0a8-696f2b2ab43a@6c48a": [
+            "art/characters/paperling/run_1/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "d72cb4fd-ab0a-437a-a0a8-696f2b2ab43a@f9941": [
+            "art/characters/paperling/run_1/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "721b4baf-77bf-40bb-9a15-d8138b17dfd7": [
+            "art/characters/paperling/run_1_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "721b4baf-77bf-40bb-9a15-d8138b17dfd7@6c48a": [
+            "art/characters/paperling/run_1_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "721b4baf-77bf-40bb-9a15-d8138b17dfd7@f9941": [
+            "art/characters/paperling/run_1_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "8fe99712-f36b-4f47-ad52-c93b079a3638": [
+            "art/characters/paperling/run_2",
+            "cc.ImageAsset",
+            1
+        ],
+        "8fe99712-f36b-4f47-ad52-c93b079a3638@6c48a": [
+            "art/characters/paperling/run_2/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "8fe99712-f36b-4f47-ad52-c93b079a3638@f9941": [
+            "art/characters/paperling/run_2/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "873b02de-2d5b-49e7-a235-cd2ea593e345": [
+            "art/characters/paperling/run_2_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "873b02de-2d5b-49e7-a235-cd2ea593e345@6c48a": [
+            "art/characters/paperling/run_2_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "873b02de-2d5b-49e7-a235-cd2ea593e345@f9941": [
+            "art/characters/paperling/run_2_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "89ee4126-4c3c-4e8f-8a15-008ecd132fc8": [
+            "art/characters/stoneback/attack_0",
+            "cc.ImageAsset",
+            1
+        ],
+        "89ee4126-4c3c-4e8f-8a15-008ecd132fc8@6c48a": [
+            "art/characters/stoneback/attack_0/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "89ee4126-4c3c-4e8f-8a15-008ecd132fc8@f9941": [
+            "art/characters/stoneback/attack_0/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "7f893719-6022-4e6f-8cd0-11670934d8d5": [
+            "art/characters/stoneback/attack_0_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "7f893719-6022-4e6f-8cd0-11670934d8d5@6c48a": [
+            "art/characters/stoneback/attack_0_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "7f893719-6022-4e6f-8cd0-11670934d8d5@f9941": [
+            "art/characters/stoneback/attack_0_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "cf9803aa-7335-445c-a97b-ba4d1f10a7fb": [
+            "art/characters/stoneback/attack_1",
+            "cc.ImageAsset",
+            1
+        ],
+        "cf9803aa-7335-445c-a97b-ba4d1f10a7fb@6c48a": [
+            "art/characters/stoneback/attack_1/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "cf9803aa-7335-445c-a97b-ba4d1f10a7fb@f9941": [
+            "art/characters/stoneback/attack_1/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "fca99d27-91be-4c9e-9f29-1e75ff5b96a2": [
+            "art/characters/stoneback/attack_1_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "fca99d27-91be-4c9e-9f29-1e75ff5b96a2@6c48a": [
+            "art/characters/stoneback/attack_1_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "fca99d27-91be-4c9e-9f29-1e75ff5b96a2@f9941": [
+            "art/characters/stoneback/attack_1_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "da567b67-4d9e-4e98-8382-9ba317842739": [
+            "art/characters/stoneback/attack_2",
+            "cc.ImageAsset",
+            1
+        ],
+        "da567b67-4d9e-4e98-8382-9ba317842739@6c48a": [
+            "art/characters/stoneback/attack_2/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "da567b67-4d9e-4e98-8382-9ba317842739@f9941": [
+            "art/characters/stoneback/attack_2/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "fde5b1e6-d4b8-4bb6-908e-b28968853595": [
+            "art/characters/stoneback/attack_2_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "fde5b1e6-d4b8-4bb6-908e-b28968853595@6c48a": [
+            "art/characters/stoneback/attack_2_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "fde5b1e6-d4b8-4bb6-908e-b28968853595@f9941": [
+            "art/characters/stoneback/attack_2_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "72469ceb-33e5-4ac8-9277-cf0b9e9b147e": [
+            "art/characters/stoneback/death_0",
+            "cc.ImageAsset",
+            1
+        ],
+        "72469ceb-33e5-4ac8-9277-cf0b9e9b147e@6c48a": [
+            "art/characters/stoneback/death_0/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "72469ceb-33e5-4ac8-9277-cf0b9e9b147e@f9941": [
+            "art/characters/stoneback/death_0/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "1e262859-7fd7-4628-bb1b-1f9270d2e04e": [
+            "art/characters/stoneback/death_0_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "1e262859-7fd7-4628-bb1b-1f9270d2e04e@6c48a": [
+            "art/characters/stoneback/death_0_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "1e262859-7fd7-4628-bb1b-1f9270d2e04e@f9941": [
+            "art/characters/stoneback/death_0_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "5f61bf3c-40d3-4a09-8622-723d2ef734ae": [
+            "art/characters/stoneback/death_1",
+            "cc.ImageAsset",
+            1
+        ],
+        "5f61bf3c-40d3-4a09-8622-723d2ef734ae@6c48a": [
+            "art/characters/stoneback/death_1/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "5f61bf3c-40d3-4a09-8622-723d2ef734ae@f9941": [
+            "art/characters/stoneback/death_1/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "adac0892-cec3-41db-91d0-287ad47caa51": [
+            "art/characters/stoneback/death_1_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "adac0892-cec3-41db-91d0-287ad47caa51@6c48a": [
+            "art/characters/stoneback/death_1_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "adac0892-cec3-41db-91d0-287ad47caa51@f9941": [
+            "art/characters/stoneback/death_1_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "d4515561-6083-4e3e-8ddc-5afba2357e8c": [
+            "art/characters/stoneback/idle_0",
+            "cc.ImageAsset",
+            1
+        ],
+        "d4515561-6083-4e3e-8ddc-5afba2357e8c@6c48a": [
+            "art/characters/stoneback/idle_0/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "d4515561-6083-4e3e-8ddc-5afba2357e8c@f9941": [
+            "art/characters/stoneback/idle_0/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "8a25b6c0-4886-48f3-a8b6-8985346f2f7b": [
+            "art/characters/stoneback/idle_0_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "8a25b6c0-4886-48f3-a8b6-8985346f2f7b@6c48a": [
+            "art/characters/stoneback/idle_0_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "8a25b6c0-4886-48f3-a8b6-8985346f2f7b@f9941": [
+            "art/characters/stoneback/idle_0_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "37af6ceb-fef4-466b-b258-3341de3d3f73": [
+            "art/characters/stoneback/idle_1",
+            "cc.ImageAsset",
+            1
+        ],
+        "37af6ceb-fef4-466b-b258-3341de3d3f73@6c48a": [
+            "art/characters/stoneback/idle_1/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "37af6ceb-fef4-466b-b258-3341de3d3f73@f9941": [
+            "art/characters/stoneback/idle_1/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "962cee34-f610-4976-9e3b-9d99800e9110": [
+            "art/characters/stoneback/idle_1_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "962cee34-f610-4976-9e3b-9d99800e9110@6c48a": [
+            "art/characters/stoneback/idle_1_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "962cee34-f610-4976-9e3b-9d99800e9110@f9941": [
+            "art/characters/stoneback/idle_1_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "de68ca41-360f-4cd8-ad17-2649c1039798": [
+            "art/characters/stoneback/idle_2",
+            "cc.ImageAsset",
+            1
+        ],
+        "de68ca41-360f-4cd8-ad17-2649c1039798@6c48a": [
+            "art/characters/stoneback/idle_2/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "de68ca41-360f-4cd8-ad17-2649c1039798@f9941": [
+            "art/characters/stoneback/idle_2/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "dcaef2ed-ad9f-4fec-96b5-766dce8e8c3c": [
+            "art/characters/stoneback/idle_2_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "dcaef2ed-ad9f-4fec-96b5-766dce8e8c3c@6c48a": [
+            "art/characters/stoneback/idle_2_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "dcaef2ed-ad9f-4fec-96b5-766dce8e8c3c@f9941": [
+            "art/characters/stoneback/idle_2_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "848c5721-648e-4bfb-b52d-3d1d2ccb0392": [
+            "art/characters/stoneback/portrait",
+            "cc.ImageAsset",
+            1
+        ],
+        "848c5721-648e-4bfb-b52d-3d1d2ccb0392@6c48a": [
+            "art/characters/stoneback/portrait/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "848c5721-648e-4bfb-b52d-3d1d2ccb0392@f9941": [
+            "art/characters/stoneback/portrait/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "0926a3a4-f1db-48fe-a239-39ff898ae279": [
+            "art/characters/stoneback/portrait_source",
+            "cc.ImageAsset",
+            1
+        ],
+        "0926a3a4-f1db-48fe-a239-39ff898ae279@6c48a": [
+            "art/characters/stoneback/portrait_source/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "0926a3a4-f1db-48fe-a239-39ff898ae279@f9941": [
+            "art/characters/stoneback/portrait_source/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "6fdebcb0-9b8d-4caa-b35e-f1d34a2d4517": [
+            "ui/premium/firefly/badge_frame",
+            "cc.ImageAsset",
+            1
+        ],
+        "6fdebcb0-9b8d-4caa-b35e-f1d34a2d4517@6c48a": [
+            "ui/premium/firefly/badge_frame/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "6fdebcb0-9b8d-4caa-b35e-f1d34a2d4517@f9941": [
+            "ui/premium/firefly/badge_frame/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "d436121c-a76c-4c80-90e4-56f3f928c1ef": [
+            "ui/premium/firefly/button_primary",
+            "cc.ImageAsset",
+            1
+        ],
+        "d436121c-a76c-4c80-90e4-56f3f928c1ef@6c48a": [
+            "ui/premium/firefly/button_primary/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "d436121c-a76c-4c80-90e4-56f3f928c1ef@f9941": [
+            "ui/premium/firefly/button_primary/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "5f6128f8-8356-493f-a887-24ea5a6b453a": [
+            "ui/premium/firefly/button_primary_pressed",
+            "cc.ImageAsset",
+            1
+        ],
+        "5f6128f8-8356-493f-a887-24ea5a6b453a@6c48a": [
+            "ui/premium/firefly/button_primary_pressed/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "5f6128f8-8356-493f-a887-24ea5a6b453a@f9941": [
+            "ui/premium/firefly/button_primary_pressed/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "d4b4d965-490a-4bc1-8a07-23c99625c2d1": [
+            "ui/premium/firefly/button_secondary",
+            "cc.ImageAsset",
+            1
+        ],
+        "d4b4d965-490a-4bc1-8a07-23c99625c2d1@6c48a": [
+            "ui/premium/firefly/button_secondary/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "d4b4d965-490a-4bc1-8a07-23c99625c2d1@f9941": [
+            "ui/premium/firefly/button_secondary/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "38fd62e1-80af-44e2-bc90-798410c92ac7": [
+            "ui/premium/firefly/icon_blessing",
+            "cc.ImageAsset",
+            1
+        ],
+        "38fd62e1-80af-44e2-bc90-798410c92ac7@6c48a": [
+            "ui/premium/firefly/icon_blessing/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "38fd62e1-80af-44e2-bc90-798410c92ac7@f9941": [
+            "ui/premium/firefly/icon_blessing/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "b5ea43bf-d10e-4243-8d51-d544869cafd3": [
+            "ui/premium/firefly/icon_codex",
+            "cc.ImageAsset",
+            1
+        ],
+        "b5ea43bf-d10e-4243-8d51-d544869cafd3@6c48a": [
+            "ui/premium/firefly/icon_codex/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "b5ea43bf-d10e-4243-8d51-d544869cafd3@f9941": [
+            "ui/premium/firefly/icon_codex/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "792e6d76-bf11-4f39-8ccc-88a9a0004e91": [
+            "ui/premium/firefly/icon_settings",
+            "cc.ImageAsset",
+            1
+        ],
+        "792e6d76-bf11-4f39-8ccc-88a9a0004e91@6c48a": [
+            "ui/premium/firefly/icon_settings/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "792e6d76-bf11-4f39-8ccc-88a9a0004e91@f9941": [
+            "ui/premium/firefly/icon_settings/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "b35a064c-c865-4374-b26a-6c1730931390": [
+            "ui/premium/firefly/panel_ornate",
+            "cc.ImageAsset",
+            1
+        ],
+        "b35a064c-c865-4374-b26a-6c1730931390@6c48a": [
+            "ui/premium/firefly/panel_ornate/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "b35a064c-c865-4374-b26a-6c1730931390@f9941": [
+            "ui/premium/firefly/panel_ornate/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "d398f139-c182-4677-8761-11818b0ca7a9": [
+            "ui/premium/firefly/tab_bar",
+            "cc.ImageAsset",
+            1
+        ],
+        "d398f139-c182-4677-8761-11818b0ca7a9@6c48a": [
+            "ui/premium/firefly/tab_bar/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "d398f139-c182-4677-8761-11818b0ca7a9@f9941": [
+            "ui/premium/firefly/tab_bar/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "eed463b0-343e-47c6-b257-bc15c6e73e27": [
+            "ui/premium/ice/badge_frame",
+            "cc.ImageAsset",
+            1
+        ],
+        "eed463b0-343e-47c6-b257-bc15c6e73e27@6c48a": [
+            "ui/premium/ice/badge_frame/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "eed463b0-343e-47c6-b257-bc15c6e73e27@f9941": [
+            "ui/premium/ice/badge_frame/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "5d3e0893-af58-4dd3-aaf1-03a60f17777e": [
+            "ui/premium/ice/button_primary",
+            "cc.ImageAsset",
+            1
+        ],
+        "5d3e0893-af58-4dd3-aaf1-03a60f17777e@6c48a": [
+            "ui/premium/ice/button_primary/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "5d3e0893-af58-4dd3-aaf1-03a60f17777e@f9941": [
+            "ui/premium/ice/button_primary/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "a5bb6368-6c69-48f8-bf61-4f5721064f16": [
+            "ui/premium/ice/button_primary_pressed",
+            "cc.ImageAsset",
+            1
+        ],
+        "a5bb6368-6c69-48f8-bf61-4f5721064f16@6c48a": [
+            "ui/premium/ice/button_primary_pressed/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "a5bb6368-6c69-48f8-bf61-4f5721064f16@f9941": [
+            "ui/premium/ice/button_primary_pressed/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "42586256-96ce-465a-9c64-58f21b7b3d67": [
+            "ui/premium/ice/button_secondary",
+            "cc.ImageAsset",
+            1
+        ],
+        "42586256-96ce-465a-9c64-58f21b7b3d67@6c48a": [
+            "ui/premium/ice/button_secondary/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "42586256-96ce-465a-9c64-58f21b7b3d67@f9941": [
+            "ui/premium/ice/button_secondary/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "8f3667c3-6a1b-4853-94f6-5fd93cf9bb66": [
+            "ui/premium/ice/icon_blessing",
+            "cc.ImageAsset",
+            1
+        ],
+        "8f3667c3-6a1b-4853-94f6-5fd93cf9bb66@6c48a": [
+            "ui/premium/ice/icon_blessing/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "8f3667c3-6a1b-4853-94f6-5fd93cf9bb66@f9941": [
+            "ui/premium/ice/icon_blessing/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "acef9ab5-b4bc-41be-90ec-d10fcc67382d": [
+            "ui/premium/ice/icon_codex",
+            "cc.ImageAsset",
+            1
+        ],
+        "acef9ab5-b4bc-41be-90ec-d10fcc67382d@6c48a": [
+            "ui/premium/ice/icon_codex/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "acef9ab5-b4bc-41be-90ec-d10fcc67382d@f9941": [
+            "ui/premium/ice/icon_codex/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "22183b6b-57fc-47eb-91b3-5887b08eeaf8": [
+            "ui/premium/ice/icon_settings",
+            "cc.ImageAsset",
+            1
+        ],
+        "22183b6b-57fc-47eb-91b3-5887b08eeaf8@6c48a": [
+            "ui/premium/ice/icon_settings/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "22183b6b-57fc-47eb-91b3-5887b08eeaf8@f9941": [
+            "ui/premium/ice/icon_settings/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "738113f3-3bdb-4d6c-ab87-79ef20b07c17": [
+            "ui/premium/ice/panel_ornate",
+            "cc.ImageAsset",
+            1
+        ],
+        "738113f3-3bdb-4d6c-ab87-79ef20b07c17@6c48a": [
+            "ui/premium/ice/panel_ornate/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "738113f3-3bdb-4d6c-ab87-79ef20b07c17@f9941": [
+            "ui/premium/ice/panel_ornate/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "27b2e60c-8560-4f71-872e-c1a5233a3066": [
+            "ui/premium/ice/tab_bar",
+            "cc.ImageAsset",
+            1
+        ],
+        "27b2e60c-8560-4f71-872e-c1a5233a3066@6c48a": [
+            "ui/premium/ice/tab_bar/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "27b2e60c-8560-4f71-872e-c1a5233a3066@f9941": [
+            "ui/premium/ice/tab_bar/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "99952007-8736-4462-9fe2-890e9185e406": [
+            "ui/premium/ink/badge_frame",
+            "cc.ImageAsset",
+            1
+        ],
+        "99952007-8736-4462-9fe2-890e9185e406@6c48a": [
+            "ui/premium/ink/badge_frame/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "99952007-8736-4462-9fe2-890e9185e406@f9941": [
+            "ui/premium/ink/badge_frame/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "6047ea09-df9a-4cff-a874-8a280565364e": [
+            "ui/premium/ink/button_primary",
+            "cc.ImageAsset",
+            1
+        ],
+        "6047ea09-df9a-4cff-a874-8a280565364e@6c48a": [
+            "ui/premium/ink/button_primary/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "6047ea09-df9a-4cff-a874-8a280565364e@f9941": [
+            "ui/premium/ink/button_primary/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "e8a9cbb4-856b-4283-921d-f787c6e91813": [
+            "ui/premium/ink/button_primary_pressed",
+            "cc.ImageAsset",
+            1
+        ],
+        "e8a9cbb4-856b-4283-921d-f787c6e91813@6c48a": [
+            "ui/premium/ink/button_primary_pressed/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "e8a9cbb4-856b-4283-921d-f787c6e91813@f9941": [
+            "ui/premium/ink/button_primary_pressed/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "7e2d6c35-4d7d-4815-b578-f2c7dd6ec9fc": [
+            "ui/premium/ink/button_secondary",
+            "cc.ImageAsset",
+            1
+        ],
+        "7e2d6c35-4d7d-4815-b578-f2c7dd6ec9fc@6c48a": [
+            "ui/premium/ink/button_secondary/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "7e2d6c35-4d7d-4815-b578-f2c7dd6ec9fc@f9941": [
+            "ui/premium/ink/button_secondary/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "49f764b2-ce54-4bae-826b-933aa5f2d872": [
+            "ui/premium/ink/icon_blessing",
+            "cc.ImageAsset",
+            1
+        ],
+        "49f764b2-ce54-4bae-826b-933aa5f2d872@6c48a": [
+            "ui/premium/ink/icon_blessing/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "49f764b2-ce54-4bae-826b-933aa5f2d872@f9941": [
+            "ui/premium/ink/icon_blessing/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "cfa3c662-627f-487c-ada1-e7b734b8ae14": [
+            "ui/premium/ink/icon_codex",
+            "cc.ImageAsset",
+            1
+        ],
+        "cfa3c662-627f-487c-ada1-e7b734b8ae14@6c48a": [
+            "ui/premium/ink/icon_codex/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "cfa3c662-627f-487c-ada1-e7b734b8ae14@f9941": [
+            "ui/premium/ink/icon_codex/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "934791d5-513d-433b-bb7a-db4f665631d0": [
+            "ui/premium/ink/icon_settings",
+            "cc.ImageAsset",
+            1
+        ],
+        "934791d5-513d-433b-bb7a-db4f665631d0@6c48a": [
+            "ui/premium/ink/icon_settings/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "934791d5-513d-433b-bb7a-db4f665631d0@f9941": [
+            "ui/premium/ink/icon_settings/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "023ac9ed-0e5a-4ad3-b2fd-12702b5a5310": [
+            "ui/premium/ink/panel_ornate",
+            "cc.ImageAsset",
+            1
+        ],
+        "023ac9ed-0e5a-4ad3-b2fd-12702b5a5310@6c48a": [
+            "ui/premium/ink/panel_ornate/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "023ac9ed-0e5a-4ad3-b2fd-12702b5a5310@f9941": [
+            "ui/premium/ink/panel_ornate/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "3e2abc26-c783-42bf-83ca-8067744d65b4": [
+            "ui/premium/ink/tab_bar",
+            "cc.ImageAsset",
+            1
+        ],
+        "3e2abc26-c783-42bf-83ca-8067744d65b4@6c48a": [
+            "ui/premium/ink/tab_bar/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "3e2abc26-c783-42bf-83ca-8067744d65b4@f9941": [
+            "ui/premium/ink/tab_bar/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "cc54a283-3cea-43aa-a482-99508c7114a7": [
+            "ui/premium/rain/badge_frame",
+            "cc.ImageAsset",
+            1
+        ],
+        "cc54a283-3cea-43aa-a482-99508c7114a7@6c48a": [
+            "ui/premium/rain/badge_frame/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "cc54a283-3cea-43aa-a482-99508c7114a7@f9941": [
+            "ui/premium/rain/badge_frame/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "86e1c6f5-8f89-44f6-ab33-2063c70ebe71": [
+            "ui/premium/rain/button_primary",
+            "cc.ImageAsset",
+            1
+        ],
+        "86e1c6f5-8f89-44f6-ab33-2063c70ebe71@6c48a": [
+            "ui/premium/rain/button_primary/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "86e1c6f5-8f89-44f6-ab33-2063c70ebe71@f9941": [
+            "ui/premium/rain/button_primary/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "4241218e-6749-4841-99da-7ad341fcaf0c": [
+            "ui/premium/rain/button_primary_pressed",
+            "cc.ImageAsset",
+            1
+        ],
+        "4241218e-6749-4841-99da-7ad341fcaf0c@6c48a": [
+            "ui/premium/rain/button_primary_pressed/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "4241218e-6749-4841-99da-7ad341fcaf0c@f9941": [
+            "ui/premium/rain/button_primary_pressed/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "ffddd296-810b-4b0c-94bf-3b1673d6db0e": [
+            "ui/premium/rain/button_secondary",
+            "cc.ImageAsset",
+            1
+        ],
+        "ffddd296-810b-4b0c-94bf-3b1673d6db0e@6c48a": [
+            "ui/premium/rain/button_secondary/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "ffddd296-810b-4b0c-94bf-3b1673d6db0e@f9941": [
+            "ui/premium/rain/button_secondary/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "61211941-a0c4-4809-99a5-4b6b73bdbc43": [
+            "ui/premium/rain/icon_blessing",
+            "cc.ImageAsset",
+            1
+        ],
+        "61211941-a0c4-4809-99a5-4b6b73bdbc43@6c48a": [
+            "ui/premium/rain/icon_blessing/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "61211941-a0c4-4809-99a5-4b6b73bdbc43@f9941": [
+            "ui/premium/rain/icon_blessing/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "b248c9d2-724e-4c1c-8500-34035e4cd956": [
+            "ui/premium/rain/icon_codex",
+            "cc.ImageAsset",
+            1
+        ],
+        "b248c9d2-724e-4c1c-8500-34035e4cd956@6c48a": [
+            "ui/premium/rain/icon_codex/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "b248c9d2-724e-4c1c-8500-34035e4cd956@f9941": [
+            "ui/premium/rain/icon_codex/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "bbda344d-ff23-4866-b10a-fa4efa6c9d9b": [
+            "ui/premium/rain/icon_settings",
+            "cc.ImageAsset",
+            1
+        ],
+        "bbda344d-ff23-4866-b10a-fa4efa6c9d9b@6c48a": [
+            "ui/premium/rain/icon_settings/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "bbda344d-ff23-4866-b10a-fa4efa6c9d9b@f9941": [
+            "ui/premium/rain/icon_settings/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "7c91b8a3-2be5-41a5-ad46-e1166b522b68": [
+            "ui/premium/rain/panel_ornate",
+            "cc.ImageAsset",
+            1
+        ],
+        "7c91b8a3-2be5-41a5-ad46-e1166b522b68@6c48a": [
+            "ui/premium/rain/panel_ornate/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "7c91b8a3-2be5-41a5-ad46-e1166b522b68@f9941": [
+            "ui/premium/rain/panel_ornate/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "a06423a9-8738-4c4a-ac1f-481ba00dd429": [
+            "ui/premium/rain/tab_bar",
+            "cc.ImageAsset",
+            1
+        ],
+        "a06423a9-8738-4c4a-ac1f-481ba00dd429@6c48a": [
+            "ui/premium/rain/tab_bar/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "a06423a9-8738-4c4a-ac1f-481ba00dd429@f9941": [
+            "ui/premium/rain/tab_bar/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ]
+    },
+    "scenes": {},
+    "packs": {
+        "033a809f0": [
+            "0a4dbcfb-0e97-4e26-9879-e05f4cb44844@6c48a",
+            "0df0b9b3-4f9f-4adf-b32d-4e2636bb0e6e@6c48a",
+            "0e1d993a-97a6-4d31-8604-6a07bd5506f9@6c48a",
+            "0f1b9bc7-6b26-40ad-89e6-eb6a0a2bfda5@6c48a",
+            "1c69fba2-5d73-49c1-adc0-89576403e370@6c48a",
+            "1e6211d0-7994-4ca1-b618-6fae4e7944f5@6c48a",
+            "1e153412-cddc-443d-9eff-13298cbc7c35@6c48a",
+            "1e262859-7fd7-4628-bb1b-1f9270d2e04e@6c48a",
+            "1fc24d45-2d4d-45c0-abfb-8df75f2eb84f@6c48a",
+            "2da78fa3-6733-4b70-8e40-3114974a60bb@6c48a",
+            "2f936673-4d20-48f6-aa04-3db1edd7d5f0@6c48a",
+            "02fa854a-9e43-4084-a85e-a71a3091e593@6c48a",
+            "2fe63460-5077-4e16-bde6-ad93feb57170@6c48a",
+            "3d0ca44c-c059-46de-bd40-23a9135c681c@6c48a",
+            "3e2abc26-c783-42bf-83ca-8067744d65b4@6c48a",
+            "3e3ba6be-8512-493f-ba15-514bfabb53c5@6c48a",
+            "3fc0f083-5bc6-43a1-a142-96fd4bf82dd1@6c48a",
+            "4aab1724-8be1-458c-af6c-aba6125df0fe@6c48a",
+            "4cde3859-bc90-4770-96d4-c06be8a9934d@6c48a",
+            "4e7bf062-aed7-4eeb-a648-609a939786d4@6c48a",
+            "05afd687-3dc3-495c-8042-7d5fd15f1785@6c48a",
+            "5b61c8b3-f1a6-4185-924f-6b631cc52697@6c48a",
+            "5d3e0893-af58-4dd3-aaf1-03a60f17777e@6c48a",
+            "5e151a13-9a80-4ea4-bbbb-ef62d3441c79@6c48a",
+            "5f61bf3c-40d3-4a09-8622-723d2ef734ae@6c48a",
+            "5f5748f8-ebca-4f26-95a1-5ca342a20d17@6c48a",
+            "5f6128f8-8356-493f-a887-24ea5a6b453a@6c48a",
+            "5f27650e-469c-4b05-aa2e-32d87ad37386@6c48a",
+            "6b33a882-fe8e-426e-8b4e-90c21e260542@6c48a",
+            "6fdebcb0-9b8d-4caa-b35e-f1d34a2d4517@6c48a",
+            "7c91b8a3-2be5-41a5-ad46-e1166b522b68@6c48a",
+            "7c482afc-9f86-42f3-90e4-ee115c358116@6c48a",
+            "7cfd1dbd-298d-48fe-bb23-16028e4cafab@6c48a",
+            "7d8ece9e-2020-4393-9f41-d46a53d34e74@6c48a",
+            "7e2d6c35-4d7d-4815-b578-f2c7dd6ec9fc@6c48a",
+            "7ee1801b-495f-4326-87f7-8333e67c907c@6c48a",
+            "7f893719-6022-4e6f-8cd0-11670934d8d5@6c48a",
+            "8a25b6c0-4886-48f3-a8b6-8985346f2f7b@6c48a",
+            "8f3667c3-6a1b-4853-94f6-5fd93cf9bb66@6c48a",
+            "8fe99712-f36b-4f47-ad52-c93b079a3638@6c48a",
+            "9bae0c7f-08bb-44cb-8e73-9eebb188e18f@6c48a",
+            "9cc89e7b-ce63-4b44-9298-a9b48bc00afb@6c48a",
+            "9ed4001f-f067-4732-962a-f82694fff430@6c48a",
+            "9f25e048-b0e4-4786-bc06-c2fadd26911c@6c48a",
+            "9f6230a4-bc6f-409b-9462-bc98b148ab14@6c48a",
+            "19db39aa-caa5-4768-bbbd-4b0000b59d66@6c48a",
+            "023ac9ed-0e5a-4ad3-b2fd-12702b5a5310@6c48a",
+            "23f5787a-0bbc-4678-8fcd-328b22afc83b@6c48a",
+            "27b2e60c-8560-4f71-872e-c1a5233a3066@6c48a",
+            "32ced3c8-ab54-4e02-b513-69dfee498ae8@6c48a",
+            "032efc1a-a618-44be-b7db-e20564e7da80@6c48a",
+            "37af6ceb-fef4-466b-b258-3341de3d3f73@6c48a",
+            "38fd62e1-80af-44e2-bc90-798410c92ac7@6c48a",
+            "49f764b2-ce54-4bae-826b-933aa5f2d872@6c48a",
+            "52aab317-5992-4bd4-8d77-59f3300f6e6b@6c48a",
+            "68ae271c-c341-48f7-a188-91f9048d5153@6c48a",
+            "69b2e80f-cb23-47b4-9857-ab816f029b0a@6c48a",
+            "72bd8093-a4af-4cbe-b6b7-2b6b016a7b72@6c48a",
+            "86e1c6f5-8f89-44f6-ab33-2063c70ebe71@6c48a",
+            "89ee4126-4c3c-4e8f-8a15-008ecd132fc8@6c48a",
+            "99ae5b07-48cf-4a09-85d2-e1c0a6fc3d6f@6c48a",
+            "152c68f4-2e03-4e08-a817-b550459d89a0@6c48a",
+            "185af8dc-1f82-4466-9c46-70d1edbb695a@6c48a",
+            "386f2bea-d9e5-42e8-8c28-efd1c4496966@6c48a",
+            "433dc178-4cb6-4a7a-a0a5-633f35e8c2db@6c48a",
+            "686f39d5-9d1d-42e4-b22c-fb8899207f72@6c48a",
+            "721b4baf-77bf-40bb-9a15-d8138b17dfd7@6c48a",
+            "787a011c-f747-4f7d-8f00-c3037a3c7f63@6c48a",
+            "792e6d76-bf11-4f39-8ccc-88a9a0004e91@6c48a",
+            "798b9db8-daa6-4b34-b82f-c0dcef6edae0@6c48a",
+            "814b910a-b371-412b-84e2-c9b8cbfff36d@6c48a",
+            "828bd9fd-4eb7-49c3-a9b5-b55270a2047e@6c48a",
+            "848c5721-648e-4bfb-b52d-3d1d2ccb0392@6c48a",
+            "873b02de-2d5b-49e7-a235-cd2ea593e345@6c48a",
+            "911bf1d5-9b0a-4aba-8e6d-3a6ca0cda2c0@6c48a",
+            "0926a3a4-f1db-48fe-a239-39ff898ae279@6c48a",
+            "962cee34-f610-4976-9e3b-9d99800e9110@6c48a",
+            "988b7bb8-03c0-4001-8650-34188c6605b5@6c48a",
+            "1428f0ce-db9f-45dd-9834-77a2c330a5d0@6c48a",
+            "1967b3f5-1ed7-4f48-868b-ef7c8d97d5cc@6c48a",
+            "04718a21-acce-43c0-bc5c-b4297784a0dd@6c48a",
+            "5053e032-615c-467b-9857-f391dc387a5d@6c48a",
+            "6047ea09-df9a-4cff-a874-8a280565364e@6c48a",
+            "7107a578-f4e3-4191-8431-3f160129ed6d@6c48a",
+            "8630c5eb-59b2-4206-b33d-fcb0cf75ac1c@6c48a",
+            "8978fa96-411c-4df3-a80b-41e5bbc558ca@6c48a",
+            "09947d30-4249-4115-941f-8233ccf49f8b@6c48a",
+            "22183b6b-57fc-47eb-91b3-5887b08eeaf8@6c48a",
+            "72469ceb-33e5-4ac8-9277-cf0b9e9b147e@6c48a",
+            "72665f6f-a124-4b1b-922d-79d0427eea8a@6c48a",
+            "83746b91-a463-4e26-9f78-c194d8105b0f@6c48a",
+            "485007c4-7885-4ecb-8972-354f04c7f4a2@6c48a",
+            "492067c7-ef3a-4114-8a46-22ae511a704e@6c48a",
+            "738084ea-12bb-4bbe-9f6f-825e231f6833@6c48a",
+            "738113f3-3bdb-4d6c-ab87-79ef20b07c17@6c48a",
+            "874334e1-c8cc-40dc-8e5b-57b706a4caa3@6c48a",
+            "934791d5-513d-433b-bb7a-db4f665631d0@6c48a",
+            "965461ba-d289-473f-a79c-b78de2d03029@6c48a",
+            "4241218e-6749-4841-99da-7ad341fcaf0c@6c48a",
+            "06819892-ff14-40d2-990c-1570d7f578a6@6c48a",
+            "8297324d-2d6a-415d-b69f-884e2b46ec99@6c48a",
+            "9505443e-8b8c-4a57-b4ce-f409f8308059@6c48a",
+            "42586256-96ce-465a-9c64-58f21b7b3d67@6c48a",
+            "61211941-a0c4-4809-99a5-4b6b73bdbc43@6c48a",
+            "77445195-55b7-418e-b5eb-96d67d032d8e@6c48a",
+            "81480455-c27b-415a-aab5-d6bfa1672a11@6c48a",
+            "99952007-8736-4462-9fe2-890e9185e406@6c48a",
+            "a5bb6368-6c69-48f8-bf61-4f5721064f16@6c48a",
+            "a36c9ffd-e34f-474f-b6fb-8078156edcfa@6c48a",
+            "a06423a9-8738-4c4a-ac1f-481ba00dd429@6c48a",
+            "a38339ed-ae37-4d57-aac9-0d3b4a3bbcbb@6c48a",
+            "a44478ad-f882-48b1-98e4-2701302c747d@6c48a",
+            "a2422075-3184-4702-86de-81fddd442b40@6c48a",
+            "aabdd62d-8404-4ab2-bd85-3e750f631615@6c48a",
+            "abd8d736-e870-40b6-b732-5edad0aff21a@6c48a",
+            "acef9ab5-b4bc-41be-90ec-d10fcc67382d@6c48a",
+            "adac0892-cec3-41db-91d0-287ad47caa51@6c48a",
+            "b2bd4586-6433-47c5-8287-bd6e7b163bc0@6c48a",
+            "b5ea43bf-d10e-4243-8d51-d544869cafd3@6c48a",
+            "b35a064c-c865-4374-b26a-6c1730931390@6c48a",
+            "b248c9d2-724e-4c1c-8500-34035e4cd956@6c48a",
+            "b630d026-61b4-4db3-8b6a-6453a4c04238@6c48a",
+            "b03184a7-08d1-46da-a97a-05fd0b33cf05@6c48a",
+            "b9464b3b-af28-4804-9866-623c8393bc60@6c48a",
+            "bb379bbe-a5b0-4863-bc8a-7aa4cb4d5f05@6c48a",
+            "bbda344d-ff23-4866-b10a-fa4efa6c9d9b@6c48a",
+            "bc1ec37b-f77f-410d-939f-d6f75fd3e1eb@6c48a",
+            "bcf9c82a-e2c6-45bb-b9b6-e8a4d377c4dc@6c48a",
+            "c1ae9a16-21bd-4c93-b220-1e4813a3c0f8@6c48a",
+            "c7c6ea4a-826d-4ef9-93c5-2e3e21da031f@6c48a",
+            "c8ed880c-46bf-4914-9135-b2d9667556f5@6c48a",
+            "c11b07b7-ff78-4e2d-b65c-b57ec6b8c7c4@6c48a",
+            "c28d9d2e-0969-4b76-bceb-08e0f11011b8@6c48a",
+            "c48af71b-cede-4f16-aba1-4cb0b26b163f@6c48a",
+            "c678d67d-006b-40b4-a217-daeeb6a5a19b@6c48a",
+            "c800b2dc-ef7e-45fc-b892-14b546458b98@6c48a",
+            "ca59baae-9c7a-4b89-aeae-c72b5fb669ba@6c48a",
+            "cc54a283-3cea-43aa-a482-99508c7114a7@6c48a",
+            "ce50b859-31bb-4549-8711-0d897f3dd32e@6c48a",
+            "cf9803aa-7335-445c-a97b-ba4d1f10a7fb@6c48a",
+            "cfa3c662-627f-487c-ada1-e7b734b8ae14@6c48a",
+            "d4b4d965-490a-4bc1-8a07-23c99625c2d1@6c48a",
+            "d8ac51ff-cb39-4517-a753-d8980be681a6@6c48a",
+            "d24b6919-dc3b-4b60-88e4-869ad7aa0f3a@6c48a",
+            "d72cb4fd-ab0a-437a-a0a8-696f2b2ab43a@6c48a",
+            "d398f139-c182-4677-8761-11818b0ca7a9@6c48a",
+            "d575b862-6d6d-4d74-a685-4a3914d6bae7@6c48a",
+            "d436121c-a76c-4c80-90e4-56f3f928c1ef@6c48a",
+            "d4515561-6083-4e3e-8ddc-5afba2357e8c@6c48a",
+            "da567b67-4d9e-4e98-8382-9ba317842739@6c48a",
+            "dbc0cc5b-4773-4ece-a68a-8b559efc7150@6c48a",
+            "dcaef2ed-ad9f-4fec-96b5-766dce8e8c3c@6c48a",
+            "dcc4cda6-1954-42ca-870d-a043c333dcb7@6c48a",
+            "de4ef6f4-52bb-40a2-997d-b0eec07c54e8@6c48a",
+            "de5ee184-0cc0-4867-84b4-8e27b2f1c8cb@6c48a",
+            "de68ca41-360f-4cd8-ad17-2649c1039798@6c48a",
+            "e8a9cbb4-856b-4283-921d-f787c6e91813@6c48a",
+            "e8b49c51-3142-4aaf-bb6c-3344faf18d60@6c48a",
+            "e92badc2-c970-46eb-8287-3f8ff67abd8c@6c48a",
+            "e744c4b5-c650-449e-827d-ba1de242fb51@6c48a",
+            "ea5df909-ef9a-4a65-89fb-a635c863bbed@6c48a",
+            "ea64eb80-bbf9-42ca-a469-c28e5a678e0f@6c48a",
+            "eb0b5239-3928-4bd8-9c6d-c33a7e63fcd1@6c48a",
+            "eed463b0-343e-47c6-b257-bc15c6e73e27@6c48a",
+            "f4b56924-5558-422a-8f6b-6437adc87a89@6c48a",
+            "f9d894be-51fc-4468-949f-c129ff881d43@6c48a",
+            "f1024bb8-4385-4386-9e10-a5cc99b72a7d@6c48a",
+            "f79109c0-7011-4d84-8c2c-78a41b7c93ad@6c48a",
+            "f99202d1-bbf5-4a5c-a797-d9002b9b53bd@6c48a",
+            "fc4a8643-309c-4672-8761-430db3e3db33@6c48a",
+            "fca99d27-91be-4c9e-9f29-1e75ff5b96a2@6c48a",
+            "fde5b1e6-d4b8-4bb6-908e-b28968853595@6c48a",
+            "fdec29db-8a31-4198-bbff-bd22476bc476@6c48a",
+            "ff60d061-9575-44ee-a556-880eeb732d7b@6c48a",
+            "ffddd296-810b-4b0c-94bf-3b1673d6db0e@6c48a"
+        ]
+    },
+    "versions": {
+        "import": [],
+        "native": []
+    },
+    "redirect": [],
+    "debug": true,
+    "extensionMap": {},
+    "hasPreloadScript": true,
+    "dependencyRelationships": {}
+}

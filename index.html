@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>郭朝阳 · 个人主页</title>
+<meta name="description" content="郭朝阳的个人主页：Java 后端 / AI Agent 应用开发实习求职，项目与游戏作品，均附 GitHub 提交记录或上线链接。">
+<link rel="icon" href="assets/img/lr-icon.png">
+<style>
+:root{
+  --bg:#f6f3ec; --paper:#fffdf8; --ink:#1d2321; --ink-2:#4a524f; --ink-3:#7b827f;
+  --line:#e3ddd0; --accent:#b23a2e; --accent-soft:#f6e3df; --jade:#2f6b5f; --jade-soft:#e2efeb;
+  --shadow:0 1px 2px rgba(30,25,15,.05),0 8px 24px rgba(30,25,15,.06);
+  --r:14px; --mono:ui-monospace,"Cascadia Code",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141716; --paper:#1c201f; --ink:#e9ece9; --ink-2:#b3bab6; --ink-3:#848b88;
+  --line:#2d3331; --accent:#e0705f; --accent-soft:#3a2522; --jade:#7cc2ae; --jade-soft:#1f302b;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);}}
+:root[data-theme="dark"]{
+  --bg:#141716; --paper:#1c201f; --ink:#e9ece9; --ink-2:#b3bab6; --ink-3:#848b88;
+  --line:#2d3331; --accent:#e0705f; --accent-soft:#3a2522; --jade:#7cc2ae; --jade-soft:#1f302b;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.brand{font-weight:700;text-decoration:none;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+.seal{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;background:var(--accent);color:#fff;font-size:14px;font-weight:700}
+nav .links{margin-left:auto;display:flex;gap:18px;font-size:14.5px}
+nav .links a{text-decoration:none;color:var(--ink-2)} nav .links a:hover{color:var(--accent)}
+#themeBtn{border:1px solid var(--line);background:var(--paper);color:var(--ink-2);border-radius:8px;width:34px;height:32px;cursor:pointer;font-size:15px}
+@media (max-width:640px){nav .links{display:none}#themeBtn{margin-left:auto}}
+/* hero */
+header.hero{padding:72px 0 48px}
+.kicker{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:2px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.15;margin:10px 0 14px;letter-spacing:1px}
+.lead{font-size:18px;color:var(--ink-2);max-width:680px;margin:0 0 26px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:26px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+.fact b{display:block;font-size:16.5px}
+.fact span{color:var(--ink-3);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;text-decoration:none;font-size:15px;border:1px solid var(--line);background:var(--paper)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+/* sections */
+section{padding:44px 0}
+h2{font-size:26px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--accent)}
+.sub{color:var(--ink-3);margin:0 0 24px;font-size:15px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card h3{margin:0;font-size:19px}
+.card .one{color:var(--ink-2);margin:6px 0 12px;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tag{font-size:12.5px;padding:2px 9px;border-radius:999px;background:var(--jade-soft);color:var(--jade);font-weight:500}
+.card ul{margin:0 0 14px;padding-left:1.1em;color:var(--ink-2);font-size:14.5px}
+.card li{margin:3px 0}
+.card li b{color:var(--ink)}
+.proof{margin-top:auto;border-top:1px dashed var(--line);padding-top:12px;font-size:13.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.proof a{color:var(--accent);text-decoration:none;font-weight:500} .proof a:hover{text-decoration:underline}
+.sha{font-family:var(--mono);font-size:12.5px;background:var(--bg);border:1px solid var(--line);padding:0 6px;border-radius:5px}
+.badge{font-size:12px;padding:1px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:600;margin-left:8px;vertical-align:2px}
+.small{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+/* games */
+.game{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:start}
+@media (max-width:860px){.game{grid-template-columns:1fr}}
+.shots{display:grid;gap:10px}
+.shots.portrait{grid-template-columns:repeat(4,1fr)}
+.shots.land{grid-template-columns:1fr 1fr}
+.shots img{width:100%;display:block;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:var(--bg)}
+.shots.land img:first-child{grid-column:1/-1}
+.gtitle{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.gtitle img{width:52px;height:52px;border-radius:12px}
+/* edu */
+.timeline{display:grid;gap:12px}
+.edu{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px}
+.edu b{font-size:17px}.edu span{color:var(--ink-3)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:5px 12px;font-size:14px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.skill{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;font-size:14.5px;color:var(--ink-2)}
+.skill b{display:block;color:var(--ink);margin-bottom:4px;font-size:15.5px}
+.note{background:var(--jade-soft);color:var(--ink-2);border-radius:var(--r);padding:14px 18px;font-size:14.5px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--ink-3);font-size:14px}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(10,12,11,.86);display:none;place-items:center;z-index:50;padding:20px;cursor:zoom-out}
+#lb.on{display:grid}#lb img{max-width:100%;max-height:92vh;border-radius:10px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><span class="seal">郭</span>郭朝阳个人主页</a>
+  <div class="links"><a href="#projects">项目</a><a href="#games">游戏作品</a><a href="#about">教育与技能</a><a href="#contact">联系</a></div>
+  <button id="themeBtn" aria-label="切换深浅色" title="切换深浅色">◐</button>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="kicker">2028 届硕士 · 寻找实习</div>
+  <h1>郭朝阳</h1>
+  <p class="lead">求职方向：Java 后端 / AI Agent 应用开发实习。一周内可到岗，每周 5 天，可实习 6 个月以上。下面每个项目都附了 GitHub 仓库和提交记录，游戏附上线页面或可在线试玩的版本。</p>
+  <div class="facts">
+    <div class="fact"><b>宁夏大学 · 计算机技术 · 硕士</b><span>2025.09 – 2028.06</span></div>
+    <div class="fact"><b>江苏大学京江学院 · 软件工程 · 本科</b><span>2019.09 – 2023.06</span></div>
+  </div>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/yang-cloud-0" target="_blank" rel="noopener">GitHub · yang-cloud-0</a>
+    <a class="btn" href="mailto:13013806823@163.com">13013806823@163.com</a>
+    <a class="btn" href="#games">看游戏作品 →</a>
+  </div>
+</div></header>
+
+<section id="projects"><div class="wrap">
+  <h2>AI 与后端项目</h2>
+  <p class="sub">描述摘自各仓库 README，数字均为 README 中标注的测试或评测实测结果；提交数与日期来自 GitHub 公开提交记录（2026-11-28 查询）。</p>
+  <div class="grid g2">
+
+    <article class="card">
+      <h3>企业 IT 服务工单平台（含 AI 分派）</h3>
+      <p class="one">员工提交 IT 工单，大模型判断分类、优先级并推荐处理坐席，坐席在网页工作台实时看到新单并领取；超过 SLA 的工单自动升级。</p>
+      <div class="tags"><span class="tag">Java 17</span><span class="tag">Spring Boot 3.4</span><span class="tag">Spring Security + JWT</span><span class="tag">MyBatis-Plus</span><span class="tag">MySQL</span><span class="tag">Redis / Redisson</span><span class="tag">RabbitMQ</span><span class="tag">Spring AI</span><span class="tag">Vue 3</span><span class="tag">Testcontainers</span></div>
+      <ul>
+        <li><b>幂等：</b>requestId 去重，10 个线程同时提交同一请求，数据库只入库 1 条。</li>
+        <li><b>抢单：</b>Redisson 分布式锁加 version 乐观锁，4 个坐席同时领同一张单只有 1 人成功。</li>
+        <li><b>缓存一致性：</b>对比三种写库/删缓存顺序各 500 轮，延迟双删的不一致次数为 1（刻意放大竞争窗口的实验）。</li>
+        <li><b>异步与超时：</b>事务提交后再发 MQ；重试队列 + TTL 死信队列实现重试与 SLA 超时升级；SSE + Redis Pub/Sub 跨实例推送。</li>
+        <li><b>测试：</b>Testcontainers 起真实 MySQL / Redis / RabbitMQ，18 个测试类、33 个用例全部通过。</li>
+      </ul>
+      <div class="proof">
+        <a href="https://github.com/yang-cloud-0/it-ticket-agent" target="_blank" rel="noopener">仓库与 README</a>
+        <a href="https://github.com/yang-cloud-0/it-ticket-agent/commits" target="_blank" rel="noopener">17 次提交</a>
+        <span>2026-11-26</span>
+        <span>最近 <a class="sha" href="https://github.com/yang-cloud-0/it-ticket-agent/commit/e570151" target="_blank" rel="noopener">e570151</a></span>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>电商经营数据问数 Agent（NL2SQL）</h3>
+      <p class="one">用自然语言问电商经营数据（如“华南大区 10 月的 GMV 是多少”），Agent 先召回元数据再生成 SQL、执行，并通过 SSE 推送每一步进度。</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">LangGraph</span><span class="tag">FastAPI</span><span class="tag">SSE</span><span class="tag">MySQL</span><span class="tag">Qdrant</span><span class="tag">Elasticsearch</span><span class="tag">sqlglot</span><span class="tag">MCP</span></div>
+      <ul>
+        <li><b>先检索后生成：</b>字段和指标口径向量化存 Qdrant，维度取值放 ES，只把召回并裁剪后的表结构写进提示词。</li>
+        <li><b>安全：</b>sqlglot 校验 + EXPLAIN 预检，失败经纠错回边重试；只读账号执行 DELETE 被数据库拒绝（集成测试验证）。</li>
+        <li><b>交互：</b>支持多轮追问；同一说法对应多个指标口径时反问用户；另封装为 MCP Server。</li>
+        <li><b>评测：</b>自建 40 题评测集，qwen-plus 本地模式实测 SQL 可执行率 100%、结果正确率 75.0% / 77.5%（两版），README 如实说明本轮纠错未被触发。</li>
+      </ul>
+      <div class="proof">
+        <a href="https://github.com/yang-cloud-0/nl2sql-shop-agent" target="_blank" rel="noopener">仓库与 README</a>
+        <a href="https://github.com/yang-cloud-0/nl2sql-shop-agent/commits" target="_blank" rel="noopener">21 次提交</a>
+        <span>2026-11-26 ~ 11-28</span>
+        <span>最近 <a class="sha" href="https://github.com/yang-cloud-0/nl2sql-shop-agent/commit/fd0704e" target="_blank" rel="noopener">fd0704e</a></span>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>termchat · 多协议 LLM 终端对话助手</h3>
+      <p class="one">在终端里和大模型对话。用 typing.Protocol 定义统一的 Provider 接口，把 OpenAI 与 Anthropic 两种完全不同的流式协议翻译成 3 种统一事件，界面只认这 3 种。</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">httpx 流式</span><span class="tag">SSE 解析</span><span class="tag">Textual</span><span class="tag">pytest</span></div>
+      <ul>
+        <li>接入 OpenAI 兼容协议（自定义 base_url）和 Anthropic 协议，分别丢弃 reasoning_content / thinking 增量。</li>
+        <li>鉴权、限流、模型不存在、网络四类错误分类提示，出错不中断会话；/use 切换模型时保留历史。</li>
+        <li>19 个测试用例，不需要网络和密钥。范围说明：这是对话助手，没有实现工具调用循环。</li>
+      </ul>
+      <div class="proof">
+        <a href="https://github.com/yang-cloud-0/llm-terminal-chat" target="_blank" rel="noopener">仓库与 README</a>
+        <a href="https://github.com/yang-cloud-0/llm-terminal-chat/commits" target="_blank" rel="noopener">9 次提交</a>
+        <span>2026-11-25</span>
+        <span>最近 <a class="sha" href="https://github.com/yang-cloud-0/llm-terminal-chat/commit/da26a44" target="_blank" rel="noopener">da26a44</a></span>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>MewCode Lite · 手写终端编码 Agent</h3>
+      <p class="one">不用 Agent 框架，手写实现最小可用的终端编码 Agent：给一句任务，它自己读文件、写文件、搜代码、跑命令，一步步完成。学习型项目 v0.1。</p>
+      <div class="tags"><span class="tag">Python 标准库</span><span class="tag">Function Calling</span><span class="tag">ReAct</span><span class="tag">pytest</span></div>
+      <ul>
+        <li>ReAct 式主循环；流式响应中把按 index 分组的 tool_calls 碎片拼回完整调用。</li>
+        <li>工具出错回传结构化错误让模型自行重试；最大步数和重复调用检测防止死循环。</li>
+        <li>文件工具限制在工作区内，危险命令黑名单，非只读命令需人工确认；19 个测试通过。</li>
+      </ul>
+      <div class="proof">
+        <a href="https://github.com/yang-cloud-0/mewcode" target="_blank" rel="noopener">仓库与 README</a>
+        <a href="https://github.com/yang-cloud-0/mewcode/commits" target="_blank" rel="noopener">9 次提交</a>
+        <span>2026-11-06</span>
+        <span>最近 <a class="sha" href="https://github.com/yang-cloud-0/mewcode/commit/33e00e5" target="_blank" rel="noopener">33e00e5</a></span>
+      </div>
+    </article>
+  </div>
+
+  <h3 style="margin:30px 0 12px;font-size:18px">学习记录</h3>
+  <div class="grid small">
+    <article class="card">
+      <h3>Vue3 商城练习</h3>
+      <p class="one">学习 Vue3 时跟做的商城项目：Vite 工程、布局与一级导航渲染、吸顶导航、Pinia 管理导航数据、首页结构拆分。</p>
+      <div class="tags"><span class="tag">Vue 3</span><span class="tag">Vite</span><span class="tag">Pinia</span></div>
+      <div class="proof">
+        <a href="https://github.com/yang-cloud-0/Vue3_study" target="_blank" rel="noopener">仓库</a>
+        <a href="https://github.com/yang-cloud-0/Vue3_study/commits" target="_blank" rel="noopener">13 次提交</a>
+        <span>2025-07-15</span>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section id="games"><div class="wrap">
+  <h2>游戏作品</h2>
+  <p class="sub">用 Claude Code、Codex 辅助开发，自己定玩法、验收和上线。点击截图可放大。</p>
+
+  <article class="card" style="margin-bottom:20px">
+    <div class="game">
+      <div>
+        <div class="gtitle"><img src="assets/img/lr-icon.png" alt="光绳守夜人图标"><div><h3>光绳守夜人<span class="badge">TapTap 已上线测试</span></h3><span style="color:var(--ink-3);font-size:14px">竖屏 · 单指画圈封印 Roguelike · TapTap 制造（Lua + NanoVG）</span></div></div>
+        <p class="one">按住屏幕拖出一条光绳，首尾交叉成圈，圈内的暗影被封印，守住屏幕中央的灯笼。</p>
+        <ul>
+          <li>守夜（12 波，最后一波是首领）、长夜（无尽）、每日一夜（每天固定种子和词条）三种模式。</li>
+          <li>9 种暗影、18 种祝福（各 3 级，三选一）、5 盏可解锁灯笼；后续版本加入四套心情主题、墨斗格斗、排行榜。</li>
+          <li>画面全部由代码矢量绘制，未使用第三方图片；用自动画圈的机器人脚本跑整局流程做回归。</li>
+        </ul>
+        <div class="proof">
+          <a href="https://www.taptap.cn/app/1049641" target="_blank" rel="noopener">TapTap 游戏页</a>
+          <span>TapTap 制造工程，Git 记录 20 次提交（2026-11-10 ~ 11-11）</span>
+        </div>
+      </div>
+      <div class="shots portrait">
+        <img src="assets/img/lr-1.jpg" alt="水墨画圈封印" loading="lazy">
+        <img src="assets/img/lr-2.jpg" alt="冰蓝主题夜魇首领" loading="lazy">
+        <img src="assets/img/lr-3.jpg" alt="心情主题选择" loading="lazy">
+        <img src="assets/img/lr-4.jpg" alt="主菜单" loading="lazy">
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="game">
+      <div>
+        <div class="gtitle"><div><h3>听雨破墨<span class="badge">可在线试玩</span></h3><span style="color:var(--ink-3);font-size:14px">横屏 · 水墨风动作 Roguelite · Cocos Creator 3.8.8 · v0.3.0</span></div></div>
+        <p class="one">俯视角自由走位战斗：墨痕远征关卡、心境主题与天气、永久修炼成长，以及本机 AI 对手的同种子影子竞速排位。</p>
+        <ul>
+          <li>墨痕远征：点亮听雨碑选遗物、击败半血加速的金环巡卫、在回澜阵内完成封印，支持暂停存档恢复。</li>
+          <li>AI 接管是本地战术算法（移动、回避攻击预警、施法、加点），不调用网络；自适应难度依据受伤和击杀节奏调整。</li>
+          <li>网页版支持触屏摇杆与多点触控、键盘操作；用浏览器自动化脚本做冒烟和手机横屏测试。</li>
+        </ul>
+        <div class="proof">
+          <a href="play/tingyu/" target="_blank" rel="noopener">在线试玩（约 55 MB，建议电脑或横屏手机）</a>
+          <span>键盘：WASD 移动 · J 轻击 · 按住 K 蓄力 · L 闪避</span>
+        </div>
+      </div>
+      <div class="shots land">
+        <img src="assets/img/ty-1.jpg" alt="战斗画面" loading="lazy">
+        <img src="assets/img/ty-2.jpg" alt="主菜单" loading="lazy">
+        <img src="assets/img/ty-3.jpg" alt="配招" loading="lazy">
+      </div>
+    </div>
+  </article>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2>教育与技能</h2>
+  <p class="sub">以简历为准。</p>
+  <div class="timeline">
+    <div class="edu"><div><b>宁夏大学</b> · 计算机技术 · 硕士</div><span>2025.09 – 2028.06 · 研究生入学最高奖学金</span></div>
+    <div class="edu"><div><b>江苏大学京江学院</b> · 软件工程 · 本科</div><span>2019.09 – 2023.06</span></div>
+  </div>
+  <div class="chips"><span class="chip">软件设计师（中级）</span><span class="chip">CET-6</span><span class="chip">蓝桥杯研究生组省赛二等奖</span><span class="chip">研究生入学最高奖学金</span></div>
+  <div class="skills" style="margin-top:22px">
+    <div class="skill"><b>Java 后端</b>Java 基础、集合与多线程；Spring Boot、MyBatis、MySQL、Redis；RabbitMQ 消息与死信队列（见工单平台）。</div>
+    <div class="skill"><b>Python 与 AI 应用</b>FastAPI、SSE 流式输出、Pydantic、asyncio；LangChain、LangGraph、Function Calling、RAG、NL2SQL；接入过 OpenAI / Anthropic 协议及国产兼容模型。</div>
+    <div class="skill"><b>工程与部署</b>Docker Compose、Nginx、Git、Linux 常用操作与云服务器部署；了解 Vue3；日常使用 Claude Code、Codex 辅助开发。</div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>联系</h2>
+  <div class="note">邮箱 <a href="mailto:13013806823@163.com">13013806823@163.com</a> · GitHub <a href="https://github.com/yang-cloud-0" target="_blank" rel="noopener">yang-cloud-0</a>。欢迎直接看代码和提交记录后联系我。</div>
+</div></section>
+
+<footer><div class="wrap">© 2026 郭朝阳 · 本页为纯静态页面，内容均可通过上方链接核实。</div></footer>
+
+<div id="lb"><img alt=""></div>
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById('themeBtn');
+  try{var s=localStorage.getItem('theme');if(s)root.dataset.theme=s;}catch(e){}
+  btn.addEventListener('click',function(){
+    var dark=root.dataset.theme? root.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme=dark?'light':'dark';
+    try{localStorage.setItem('theme',root.dataset.theme);}catch(e){}
+  });
+  var lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+  document.querySelectorAll('.shots img').forEach(function(im){im.addEventListener('click',function(){lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('on');});});
+  lb.addEventListener('click',function(){lb.classList.remove('on');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on');});
+})();
+</script>
+</body>
+</html>
