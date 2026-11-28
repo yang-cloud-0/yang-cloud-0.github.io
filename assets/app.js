@@ -151,10 +151,19 @@ updateThemeButton();
   });
   preview.addEventListener('click',close);
   if(!reduce&&matchMedia('(min-width:1180px)').matches){
-    showTimer=setTimeout(function(){
-      intro=true;update();
-      hideTimer=setTimeout(function(){intro=false;update();},2600);
-    },350);
+    var games=$('#games'), fired=false;
+    if(games&&'IntersectionObserver' in window){
+      var gio=new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(e.isIntersecting&&!fired){
+            fired=true;gio.disconnect();
+            intro=true;update();
+            hideTimer=setTimeout(function(){intro=false;update();},2600);
+          }
+        });
+      },{threshold:.4});
+      gio.observe(games);
+    }
   }
   update();
 })();
