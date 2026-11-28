@@ -395,3 +395,57 @@ function table(r){
   return '<table class="t"><tr>'+r.cols.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr>'+rows.map(function(row){return '<tr>'+row.map(function(v){return '<td>'+esc(typeof v==='number'&&!Number.isInteger(v)?Math.round(v*100)/100:v)+'</td>';}).join('')+'</tr>';}).join('')+'</table>'+more;
 }
 })();
+
+/* ---------- hero aside: looping typewriter ---------- */
+(function(){
+  var card=document.querySelector('.hero-aside');
+  if(!card)return;
+  var reduceM=matchMedia('(prefers-reduced-motion: reduce)');
+  var items=[];
+  [].slice.call(card.querySelectorAll('li')).forEach(function(li){
+    var b=li.querySelector('b');
+    var head=b?b.outerHTML:'';
+    var full=li.textContent||'';
+    var rest=head?full.slice((b.textContent||'').length):full;
+    li.innerHTML=head+'<span class="tw"><span class="tw-out"></span><i class="tw-caret" aria-hidden="true"></i></span>';
+    items.push({li:li,out:li.querySelector('.tw-out'),text:rest});
+  });
+  if(!items.length)return;
+  function settle(){
+    items.forEach(function(o){o.out.textContent=o.text;o.li.classList.remove('on');});
+  }
+  if(reduceM.matches){settle();return;}
+  var alive=true,running=false;
+  function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  async function loop(){
+    if(running)return;running=true;
+    while(alive){
+      items.forEach(function(o){o.out.textContent='';o.li.classList.remove('on');});
+      await sleep(420);
+      for(var k=0;k<items.length&&alive;k++){
+        var o=items[k];o.li.classList.add('on');
+        for(var i=1;i<=o.text.length&&alive;i++){
+          while(document.hidden&&alive)await sleep(320);
+          o.out.textContent=o.text.slice(0,i);
+          await sleep(19);
+        }
+        o.li.classList.remove('on');
+        await sleep(360);
+      }
+      await sleep(3400);
+    }
+    running=false;
+  }
+  var started=false,io=null;
+  if('IntersectionObserver' in window){
+    io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting&&!started){started=true;io.disconnect();loop();}
+      });
+    },{threshold:.3});
+    io.observe(card);
+  }else{started=true;loop();}
+  if(reduceM.addEventListener)reduceM.addEventListener('change',function(){
+    if(reduceM.matches){alive=false;settle();}
+  });
+})();

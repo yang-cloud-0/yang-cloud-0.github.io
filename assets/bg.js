@@ -106,7 +106,7 @@
     }
 
     /* ---- 文字雨：整列缓慢下落，鼠标附近提亮 ---- */
-    ctx.font = '11px ui-monospace, "Cascadia Code", Consolas, monospace';
+    ctx.font = '12px ui-monospace, "Cascadia Code", Consolas, monospace';
     ctx.textBaseline = 'top';
     var offset = scrollY * 0.04;
     for (var c = 0; c < rain.length; c++) {
@@ -118,7 +118,7 @@
         if (yy < -24 || yy > H + 24) return;
         var d = mouse.active ? Math.hypot(col.x - mouse.x, yy - mouse.y) : 1e9;
         var hot = d < 250 ? (1 - d / 250) : 0;
-        var a = 0.105 + hot * 0.2;
+        var a = 0.135 + hot * 0.22;
         ctx.fillStyle = 'rgba(' + col.color + ',' + a.toFixed(3) + ')';
         ctx.fillText(item.t, col.x, yy);
       });
