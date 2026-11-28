@@ -89,7 +89,8 @@ updateThemeButton();
 /* ---------- game preview dock ---------- */
 (function(){
   var dock=$('#game-dock'), trigger=$('.game-trigger',dock), preview=$('#game-preview');
-  var intro=!reduce&&(!location.hash||location.hash==='#top');
+  // 首屏不再自动弹出游戏预览，避免遮挡“项目亮点”卡片；鼠标悬停或点按钮仍会展开
+  var intro=false;
   var hovered=false, expanded=false, introTimer;
 
   function update(){
