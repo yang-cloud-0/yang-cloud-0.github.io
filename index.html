@@ -67,6 +67,7 @@ h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--a
 .proof a{color:var(--accent);text-decoration:none;font-weight:500} .proof a:hover{text-decoration:underline}
 .sha{font-family:var(--mono);font-size:12.5px;background:var(--bg);border:1px solid var(--line);padding:0 6px;border-radius:5px}
 .badge{font-size:12px;padding:1px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:600;margin-left:8px;vertical-align:2px}
+.featured{border:1.5px solid var(--accent);box-shadow:0 0 0 4px var(--accent-soft),var(--shadow)}
 .small{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 /* games */
 .game{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:start}
@@ -97,7 +98,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--ink-3);f
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><span class="seal">郭</span>郭朝阳个人主页</a>
-  <div class="links"><a href="#projects">项目</a><a href="#games">游戏作品</a><a href="#about">教育与技能</a><a href="#contact">联系</a></div>
+  <div class="links"><a href="#games">游戏作品</a><a href="#projects">项目</a><a href="#about">教育与技能</a><a href="#contact">联系</a></div>
   <button id="themeBtn" aria-label="切换深浅色" title="切换深浅色">◐</button>
 </div></nav>
 
@@ -112,9 +113,71 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--ink-3);f
   <div class="btns">
     <a class="btn primary" href="https://github.com/yang-cloud-0" target="_blank" rel="noopener">GitHub · yang-cloud-0</a>
     <a class="btn" href="mailto:13013806823@163.com">13013806823@163.com</a>
-    <a class="btn" href="#games">看游戏作品 →</a>
+    <a class="btn" href="#games">先看《光绳守夜人》 →</a>
   </div>
 </div></header>
+
+<section id="games"><div class="wrap">
+  <h2>游戏作品</h2>
+  <p class="sub">用 Claude Code、Codex 辅助开发，自己定玩法、验收和上线。两款游戏的源码与提交记录都在 GitHub，点击截图可放大。</p>
+
+  <article class="card featured" style="margin-bottom:20px">
+    <div class="game">
+      <div>
+        <div class="kicker" style="margin-bottom:10px">代表作品</div>
+        <div class="gtitle"><img src="assets/img/lr-icon.png" alt="光绳守夜人图标"><div><h3 style="font-size:24px">光绳守夜人<span class="badge">TapTap 已上线测试</span></h3><span style="color:var(--ink-3);font-size:14px">竖屏 · 单指画圈封印 Roguelike · TapTap 制造（Lua + NanoVG）· v0.3.0</span></div></div>
+        <p class="one">按住屏幕拖出一条光绳，首尾交叉成圈，圈内的暗影被封印，守住屏幕中央的灯笼。圈越小伤害越高，圈越大一次封得越多，画得够圆还有加成。</p>
+        <ul>
+          <li><b>五种模式：</b>守夜（12 波，终局首领夜魇）、长夜（无尽）、行灯、破阵、每日一夜（每天固定种子和词条）。</li>
+          <li><b>构筑深度：</b>10 种暗影各有应对（剪影会剪断光绳、甲影只怕小圈、隐影要等现形）；18 种祝福各 3 级随机三选一；5 盏开局特性不同的灯笼；6 种每日词条。</li>
+          <li><b>拔剑·墨斗格斗：</b>8 名对手的单挑关卡，红招预警、弹反和 1.15 秒弹反追击斩窗口。</li>
+          <li><b>完整度：</b>四套心情主题、18 条守夜手记成就、守夜榜与长夜榜、云存档镜像；画面全部由代码矢量绘制。</li>
+          <li><b>验证：</b>运行时校验脚本 9/9 断言通过、0 个 Lua 错误；机器人脚本自动画圈跑整局流程。</li>
+        </ul>
+        <div class="proof">
+          <a href="https://www.taptap.cn/app/1049641" target="_blank" rel="noopener">TapTap 游戏页</a>
+          <a href="https://github.com/yang-cloud-0/lightrope-keeper" target="_blank" rel="noopener">源码仓库</a>
+          <a href="https://github.com/yang-cloud-0/lightrope-keeper/commits" target="_blank" rel="noopener">25 次提交</a>
+          <span>2026-11-10 ~ 11-28</span>
+        </div>
+      </div>
+      <div class="shots portrait" style="grid-template-columns:repeat(3,1fr)">
+        <img src="assets/img/lr-1.jpg" alt="水墨画圈封印" loading="lazy">
+        <img src="assets/img/lr-2.jpg" alt="冰蓝主题夜魇首领" loading="lazy">
+        <img src="assets/img/lr-5.jpg" alt="墨斗格斗红招" loading="lazy">
+        <img src="assets/img/lr-6.jpg" alt="雨夜弹反" loading="lazy">
+        <img src="assets/img/lr-3.jpg" alt="心情主题选择" loading="lazy">
+        <img src="assets/img/lr-4.jpg" alt="主菜单" loading="lazy">
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="game">
+      <div>
+        <div class="gtitle"><div><h3>听雨破墨<span class="badge">可在线试玩</span></h3><span style="color:var(--ink-3);font-size:14px">横屏 · 水墨风动作 Roguelite · Cocos Creator 3.8.8 · v0.3.0</span></div></div>
+        <p class="one">俯视角自由走位战斗：墨痕远征关卡、心境主题与天气、永久修炼成长，以及本机 AI 对手的同种子影子竞速排位。</p>
+        <ul>
+          <li>墨痕远征：点亮听雨碑选遗物、击败半血加速的金环巡卫、在回澜阵内完成封印，支持暂停存档恢复。</li>
+          <li>AI 接管是本地战术算法（移动、回避攻击预警、施法、加点），不调用网络；自适应难度依据受伤和击杀节奏调整。</li>
+          <li>网页版支持触屏摇杆与多点触控、键盘操作；用浏览器自动化脚本做冒烟和手机横屏测试。</li>
+        </ul>
+        <div class="proof">
+          <a href="play/tingyu/" target="_blank" rel="noopener">在线试玩（约 55 MB，建议电脑或横屏手机）</a>
+          <a href="https://github.com/yang-cloud-0/tingyu-pomo" target="_blank" rel="noopener">源码仓库</a>
+          <a href="https://github.com/yang-cloud-0/tingyu-pomo/commits" target="_blank" rel="noopener">5 次提交</a>
+          <span>99 项单测通过</span>
+          <span>键盘：WASD 移动 · J 轻击 · 按住 K 蓄力 · L 闪避</span>
+        </div>
+      </div>
+      <div class="shots land">
+        <img src="assets/img/ty-1.jpg" alt="战斗画面" loading="lazy">
+        <img src="assets/img/ty-2.jpg" alt="主菜单" loading="lazy">
+        <img src="assets/img/ty-3.jpg" alt="配招" loading="lazy">
+      </div>
+    </div>
+  </article>
+</div></section>
 
 <section id="projects"><div class="wrap">
   <h2>AI 与后端项目</h2>
@@ -206,58 +269,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--ink-3);f
       </div>
     </article>
   </div>
-</div></section>
-
-<section id="games"><div class="wrap">
-  <h2>游戏作品</h2>
-  <p class="sub">用 Claude Code、Codex 辅助开发，自己定玩法、验收和上线。点击截图可放大。</p>
-
-  <article class="card" style="margin-bottom:20px">
-    <div class="game">
-      <div>
-        <div class="gtitle"><img src="assets/img/lr-icon.png" alt="光绳守夜人图标"><div><h3>光绳守夜人<span class="badge">TapTap 已上线测试</span></h3><span style="color:var(--ink-3);font-size:14px">竖屏 · 单指画圈封印 Roguelike · TapTap 制造（Lua + NanoVG）</span></div></div>
-        <p class="one">按住屏幕拖出一条光绳，首尾交叉成圈，圈内的暗影被封印，守住屏幕中央的灯笼。</p>
-        <ul>
-          <li>守夜（12 波，最后一波是首领）、长夜（无尽）、每日一夜（每天固定种子和词条）三种模式。</li>
-          <li>9 种暗影、18 种祝福（各 3 级，三选一）、5 盏可解锁灯笼；后续版本加入四套心情主题、墨斗格斗、排行榜。</li>
-          <li>画面全部由代码矢量绘制，未使用第三方图片；用自动画圈的机器人脚本跑整局流程做回归。</li>
-        </ul>
-        <div class="proof">
-          <a href="https://www.taptap.cn/app/1049641" target="_blank" rel="noopener">TapTap 游戏页</a>
-          <span>TapTap 制造工程，Git 记录 20 次提交（2026-11-10 ~ 11-11）</span>
-        </div>
-      </div>
-      <div class="shots portrait">
-        <img src="assets/img/lr-1.jpg" alt="水墨画圈封印" loading="lazy">
-        <img src="assets/img/lr-2.jpg" alt="冰蓝主题夜魇首领" loading="lazy">
-        <img src="assets/img/lr-3.jpg" alt="心情主题选择" loading="lazy">
-        <img src="assets/img/lr-4.jpg" alt="主菜单" loading="lazy">
-      </div>
-    </div>
-  </article>
-
-  <article class="card">
-    <div class="game">
-      <div>
-        <div class="gtitle"><div><h3>听雨破墨<span class="badge">可在线试玩</span></h3><span style="color:var(--ink-3);font-size:14px">横屏 · 水墨风动作 Roguelite · Cocos Creator 3.8.8 · v0.3.0</span></div></div>
-        <p class="one">俯视角自由走位战斗：墨痕远征关卡、心境主题与天气、永久修炼成长，以及本机 AI 对手的同种子影子竞速排位。</p>
-        <ul>
-          <li>墨痕远征：点亮听雨碑选遗物、击败半血加速的金环巡卫、在回澜阵内完成封印，支持暂停存档恢复。</li>
-          <li>AI 接管是本地战术算法（移动、回避攻击预警、施法、加点），不调用网络；自适应难度依据受伤和击杀节奏调整。</li>
-          <li>网页版支持触屏摇杆与多点触控、键盘操作；用浏览器自动化脚本做冒烟和手机横屏测试。</li>
-        </ul>
-        <div class="proof">
-          <a href="play/tingyu/" target="_blank" rel="noopener">在线试玩（约 55 MB，建议电脑或横屏手机）</a>
-          <span>键盘：WASD 移动 · J 轻击 · 按住 K 蓄力 · L 闪避</span>
-        </div>
-      </div>
-      <div class="shots land">
-        <img src="assets/img/ty-1.jpg" alt="战斗画面" loading="lazy">
-        <img src="assets/img/ty-2.jpg" alt="主菜单" loading="lazy">
-        <img src="assets/img/ty-3.jpg" alt="配招" loading="lazy">
-      </div>
-    </div>
-  </article>
 </div></section>
 
 <section id="about"><div class="wrap">
