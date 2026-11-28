@@ -48,7 +48,8 @@ updateThemeButton();
     };
   });
   var length=Math.max.apply(null,cards.map(function(item){return item.text.length;}));
-  var shown=0, paused=false, timer;
+  var START=8;
+  var shown=START, paused=false, timer;
 
   function render(){
     clearTimeout(timer);
@@ -74,10 +75,10 @@ updateThemeButton();
     if(playing)timer=setTimeout(function(){
       shown++;
       render();
-    },36);
+    },22);
   }
   toggle.addEventListener('click',function(){
-    if(shown>=length)shown=0;
+    if(shown>=length)shown=START;
     else paused=!paused;
     render();
   });
@@ -138,7 +139,7 @@ updateThemeButton();
     }
   });
   preview.addEventListener('click',close);
-  if(!reduce&&matchMedia('(min-width:881px)').matches){
+  if(!reduce&&matchMedia('(min-width:1180px)').matches){
     showTimer=setTimeout(function(){
       intro=true;update();
       hideTimer=setTimeout(function(){intro=false;update();},2600);
