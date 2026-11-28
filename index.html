@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>郭朝阳 · 个人主页</title>
-<meta name="description" content="郭朝阳的个人主页：Java 后端 / AI Agent 应用开发实习求职。项目附交互演示（基于仓库真实测试与评测输出），均可通过 GitHub 提交记录核实。">
+<meta name="description" content="郭朝阳的软件开发实习作品集，展示 Java 后端、前后端分离和 AI Agent 项目。提供交互演示、项目源码和评测记录。">
 <link rel="icon" href="assets/img/lr-icon.png">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
-<a class="skip" href="#projects">跳到项目</a>
+<a class="skip" href="#practice">跳到项目</a>
 <div id="progress" aria-hidden="true"></div>
 <nav aria-label="站内导航"><div class="wrap">
   <a class="brand" href="#top"><span class="seal" aria-hidden="true">郭</span>郭朝阳</a>
-  <div class="links"><a href="#projects">AI 项目</a><a href="#practice">工程实践</a><a href="#games">游戏作品</a><a href="#about">教育技能</a><a href="#contact">联系</a></div>
+  <div class="links"><a href="#practice">工程实践</a><a href="#projects">AI 与后端</a><a href="#games">游戏作品</a><a href="#about">教育技能</a><a href="#contact">联系</a></div>
   <button id="themeBtn" type="button" aria-label="深色模式" aria-pressed="false" title="切换深浅色">◐</button>
 </div></nav>
 
@@ -22,89 +22,50 @@
     <div class="intro">
       <p class="kicker">宁夏大学 · 计算机技术硕士 · 2028 届</p>
       <h1>郭朝阳</h1>
-      <p class="h1sub">Java 后端 <span>/</span> AI Agent 应用开发</p>
+      <p class="h1sub">软件开发实习 <span>/</span> Java 后端</p>
       <p class="availability"><strong>寻找实习</strong><span>一周内到岗 · 每周 5 天 · 可实习 6 个月以上</span></p>
-      <div class="hero-stream" id="hero-stream" role="group" aria-label="项目亮点">
-        <div class="hero-stream-head">
-          <span id="stream-label">Java 后端</span>
-          <button id="stream-toggle" type="button" hidden>暂停</button>
-        </div>
-        <p class="stream-line">
-          <span aria-hidden="true">&gt; <span id="stream-text">10 个线程提交同一请求，最终只入库 1 条。</span><span class="stream-cursor"></span></span>
-          <span id="stream-readable" class="sr-only">10 个线程提交同一请求，最终只入库 1 条。</span>
-        </p>
-      </div>
+      <p class="intro-stack">Spring Boot · MyBatis / MySQL · Vue 3 · AI Agent</p>
       <div class="btns">
-        <a class="btn primary" href="#projects">查看项目演示</a>
-        <a class="btn" href="https://github.com/yang-cloud-0" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://gitee.com/sky_gcy" target="_blank" rel="noopener">Gitee</a>
+        <a class="btn primary" href="#practice">工程实践</a>
+        <a class="btn" href="#projects">AI 与后端项目</a>
         <a class="btn plain" href="mailto:13013806823@163.com">邮件联系</a>
       </div>
     </div>
-    <a class="hero-art" href="#games">
-      <div class="hero-images" aria-hidden="true">
-        <img src="assets/img/lr-1.jpg" alt="" width="480" height="853" fetchpriority="high">
-        <img src="assets/img/lr-2.jpg" alt="" width="480" height="853">
+    <div class="hero-stream" id="hero-stream" aria-labelledby="stream-title">
+      <div class="hero-stream-head">
+        <h2 id="stream-title">项目亮点</h2>
+        <button id="stream-toggle" type="button" hidden>暂停</button>
       </div>
-      <div class="hero-caption">
-        <div><strong>光绳守夜人</strong><span>水墨 Roguelike · 实机画面</span></div>
-        <span class="hero-jump">查看作品</span>
+      <div class="stream-grid">
+        <a class="stream-card" href="#practice">
+          <span class="stream-label">早期 Java 项目</span>
+          <h3>两套 Spring Boot 业务接口</h3>
+          <p class="stream-line"><span class="stream-copy">用 MyBatis 实现文章分类和分页查询，在外卖后端写了菜品管理，并校验在售状态和套餐关联。</span></p>
+        </a>
+        <a class="stream-card" href="#projects">
+          <span class="stream-label">Java 后端</span>
+          <h3>10 路并发，1 条入库</h3>
+          <p class="stream-line"><span class="stream-copy">用请求 ID 去重，给并发抢单加锁，并用 RabbitMQ 做工单超时升级。33 个测试用例通过。</span></p>
+        </a>
+        <a class="stream-card" href="#projects">
+          <span class="stream-label">AI Agent</span>
+          <h3>问数实测 40 题，正确率 77.5%</h3>
+          <p class="stream-line"><span class="stream-copy">先检索字段和指标口径，再生成 SQL。自建评测集，逐题比对查询结果。</span></p>
+        </a>
+        <a class="stream-card" href="#projects">
+          <span class="stream-label">Agent 工具链</span>
+          <h3>手写工具循环，统一两种事件流</h3>
+          <p class="stream-line"><span class="stream-copy">MewCode 手写 ReAct 工具循环。termchat 将 OpenAI 和 Anthropic 的流式响应统一成 3 类事件。</span></p>
+        </a>
       </div>
-    </a>
-    <dl class="stats" aria-label="作品统计">
-      <div class="stat"><dd>7</dd><dt>交互演示</dt></div>
-      <div class="stat"><dd>2</dd><dt>可玩游戏</dt></div>
-      <div class="stat"><dd>7</dd><dt>GitHub 收录仓库</dt></div>
-      <div class="stat"><dd>99</dd><dt>GitHub 提交 <small>截至 2026.11.28</small></dt></div>
-    </dl>
+    </div>
   </div>
 </header>
 
 <main>
-<section id="projects"><div class="wrap">
-  <div id="project-showcase" v-cloak>
-    <div class="section-head">
-      <div><h2>AI 与后端项目</h2><p class="sub">在浏览器里查看源自仓库的测试、评测与流式运行记录。</p></div>
-      <div class="filters" role="group" aria-label="按技术方向筛选项目">
-        <button v-for="filter in filters" :key="filter.id" type="button" :aria-pressed="active === filter.id" @click="active = filter.id">{{ filter.label }}</button>
-      </div>
-    </div>
-    <div class="grid g2" id="cards">
-      <article v-for="project in projects" :key="project.id" v-show="matches(project)" class="card project-card">
-        <div class="project-metric" :class="project.id">
-          <span>{{ project.metric.context }}</span>
-          <div><strong>{{ project.metric.value }}</strong> {{ project.metric.unit }}</div>
-        </div>
-        <div class="project-content">
-          <div class="card-top"><span class="cat" :class="project.category">{{ project.label }}</span><a class="project-commits" :href="project.source + '/commits'" target="_blank" rel="noopener">{{ project.commits }}</a></div>
-          <h3>{{ project.title }}</h3>
-          <p class="one">{{ project.description }}</p>
-          <div class="tags">
-            <span v-for="tag in project.tags.slice(0, 4)" :key="tag" class="tag">{{ tag }}</span>
-          </div>
-          <div class="card-actions">
-            <button type="button" class="btn demo" :data-demo="project.id">交互演示</button>
-            <a class="btn" :href="project.source" target="_blank" rel="noopener">源码</a>
-          </div>
-          <details class="project-details">
-            <summary>技术细节</summary>
-            <div v-if="project.tags.length > 4" class="tags">
-              <span v-for="tag in project.tags.slice(4)" :key="tag" class="tag">{{ tag }}</span>
-            </div>
-            <ul><li v-for="detail in project.details" :key="detail.text"><b v-if="detail.label">{{ detail.label }}</b>{{ detail.text }}</li></ul>
-            <a class="sha" :href="project.source + '/commit/' + project.revision" target="_blank" rel="noopener">查看提交 {{ project.revision }}</a>
-          </details>
-        </div>
-      </article>
-    </div>
-  </div>
-  <noscript><p>启用 JavaScript 可筛选项目和运行演示。<a href="https://github.com/yang-cloud-0?tab=repositories">浏览 GitHub 源码</a></p></noscript>
-
-</div></section>
-
 <section id="practice"><div class="wrap">
   <div class="section-head">
-    <div><h2>工程实践</h2><p class="sub">三个早期手写项目。用浏览器示例操作关键功能，再看原始实现。</p></div>
+    <div><h2>工程实践</h2><p class="sub">用 Spring Boot、MyBatis 和 MySQL 写业务接口，用 Vue 3 实现页面交互。</p></div>
     <a class="btn" href="https://gitee.com/sky_gcy" target="_blank" rel="noopener">Gitee · sky_gcy</a>
   </div>
   <div id="practice-showcase" v-cloak>
@@ -113,6 +74,15 @@
         <div class="practice-cover" :class="project.id">
           <span>{{ project.area }}</span>
           <strong>{{ project.focus }}</strong>
+          <div v-if="project.id === 'mall'" class="practice-preview">
+            <span>选规格</span><span aria-hidden="true">→</span><span>加购</span><span aria-hidden="true">→</span><span>重算金额</span>
+          </div>
+          <div v-else-if="project.id === 'news'" class="practice-preview">
+            <span>条件筛选</span><span aria-hidden="true">→</span><span>状态统计</span><span class="mini-chart" aria-hidden="true"><i></i><i></i></span>
+          </div>
+          <div v-else class="practice-preview">
+            <span>在售校验</span><span aria-hidden="true">→</span><span>套餐校验</span><span aria-hidden="true">→</span><span>删除</span>
+          </div>
         </div>
         <div class="practice-content">
           <h3>{{ project.title }}</h3>
@@ -200,11 +170,64 @@
   <noscript><p>启用 JavaScript 后可运行浏览器演示。</p></noscript>
 </div></section>
 
+<section id="projects"><div class="wrap">
+  <div id="project-showcase" v-cloak>
+    <div class="section-head">
+      <div><h2>AI 与后端项目</h2><p class="sub">体验工单并发校验、SQL 评测和 Agent 流式运行，结果可对照源码。</p></div>
+      <div class="filters" role="group" aria-label="按技术方向筛选项目">
+        <button v-for="filter in filters" :key="filter.id" type="button" :aria-pressed="active === filter.id" @click="active = filter.id">{{ filter.label }}</button>
+      </div>
+    </div>
+    <div class="grid g2" id="cards">
+      <article v-for="project in projects" :key="project.id" v-show="matches(project)" class="card project-card">
+        <div class="project-metric" :class="project.id">
+          <div class="metric-value"><span>{{ project.metric.context }}</span><div><strong>{{ project.metric.value }}</strong> {{ project.metric.unit }}</div></div>
+          <div v-if="project.id === 'ticket'" class="metric-preview request-preview" aria-label="10 个并发请求合并为 1 条记录">
+            <span class="request-points" aria-hidden="true"><i v-for="request in 10" :key="request"></i></span>
+            <span aria-hidden="true">→</span><b aria-hidden="true">入库 1 条</b>
+          </div>
+          <div v-else-if="project.id === 'nl2sql'" class="metric-preview score-preview">
+            <span>结果正确 · 31 / 40</span><span class="score-track" aria-hidden="true"><i></i></span>
+          </div>
+          <div v-else-if="project.id === 'mewcode'" class="metric-preview flow-preview">
+            <b>模型</b><span aria-hidden="true">→</span><b>工具</b><span aria-hidden="true">→</span><b>结果</b>
+          </div>
+          <div v-else class="metric-preview flow-preview">
+            <span>OpenAI / Anthropic</span><span aria-hidden="true">→</span><b>统一事件</b>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="card-top"><span class="cat" :class="project.category">{{ project.label }}</span><a class="project-commits" :href="project.source + '/commits'" target="_blank" rel="noopener">{{ project.commits }}</a></div>
+          <h3>{{ project.title }}</h3>
+          <p class="one">{{ project.description }}</p>
+          <div class="tags">
+            <span v-for="tag in project.tags.slice(0, 4)" :key="tag" class="tag">{{ tag }}</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn demo" :data-demo="project.id">交互演示</button>
+            <a class="btn" :href="project.source" target="_blank" rel="noopener">源码</a>
+          </div>
+          <details class="project-details">
+            <summary>技术细节</summary>
+            <div v-if="project.tags.length > 4" class="tags">
+              <span v-for="tag in project.tags.slice(4)" :key="tag" class="tag">{{ tag }}</span>
+            </div>
+            <ul><li v-for="detail in project.details" :key="detail.text"><b v-if="detail.label">{{ detail.label }}</b>{{ detail.text }}</li></ul>
+            <a class="sha" :href="project.source + '/commit/' + project.revision" target="_blank" rel="noopener">查看提交 {{ project.revision }}</a>
+          </details>
+        </div>
+      </article>
+    </div>
+  </div>
+  <noscript><p>启用 JavaScript 可筛选项目和运行演示。<a href="https://github.com/yang-cloud-0?tab=repositories">浏览 GitHub 源码</a></p></noscript>
+
+</div></section>
+
 <section id="games"><div class="wrap">
   <h2>游戏作品</h2>
-  <p class="sub">用 Claude Code、Codex 辅助开发，自己定玩法、验收和上线。源码与提交记录都在 GitHub，点击截图可放大。</p>
+  <p class="sub">AI 协作开发实践。用 Claude Code 和 Codex 辅助实现，自己定玩法、测试验收并发布。</p>
 
-  <article class="card featured">
+  <article class="card featured" id="lightrope" tabindex="-1">
     <div class="game">
       <div>
         <div class="gtitle"><img src="assets/img/lr-icon.png" alt="光绳守夜人图标"><div><h3>光绳守夜人<span class="badge">TapTap 已上线测试</span></h3><span class="game-meta">竖屏 · 单指画圈封印 Roguelike · TapTap 制造（Lua + NanoVG）· v0.3.0</span></div></div>
@@ -273,8 +296,14 @@
 </div></section>
 
 <section id="contact"><div class="wrap">
+  <dl class="stats" aria-label="作品统计">
+    <div class="stat"><dd>7</dd><dt>交互演示</dt></div>
+    <div class="stat"><dd>2</dd><dt>可玩游戏</dt></div>
+    <div class="stat"><dd>7</dd><dt>GitHub 收录仓库</dt></div>
+    <div class="stat"><dd>99</dd><dt>GitHub 提交 <small>截至 2026.11.28</small></dt></div>
+  </dl>
   <div class="contact-box">
-    <div><h2>联系</h2><p>Java 后端 / AI Agent 应用开发实习</p></div>
+    <div><h2>联系</h2><p>软件开发实习 · Java 后端 / 前后端分离 / AI Agent 应用</p></div>
     <div class="btns">
       <a class="btn primary" href="mailto:13013806823@163.com">13013806823@163.com</a>
       <a class="btn" href="https://github.com/yang-cloud-0" target="_blank" rel="noopener">GitHub · yang-cloud-0</a>
@@ -282,6 +311,20 @@
   </div>
 </div></section>
 </main>
+
+<aside class="game-dock" id="game-dock" aria-label="游戏展示">
+  <button type="button" class="game-trigger" aria-expanded="false" aria-controls="game-preview">游戏展示</button>
+  <a class="hero-art" id="game-preview" href="#lightrope" hidden>
+    <div class="hero-images" aria-hidden="true">
+      <img src="assets/img/lr-1.jpg" alt="" width="480" height="853">
+      <img src="assets/img/lr-2.jpg" alt="" width="480" height="853">
+    </div>
+    <div class="hero-caption">
+      <div><strong>光绳守夜人</strong><span>水墨 Roguelike · 实机画面</span></div>
+      <span class="hero-jump">查看作品</span>
+    </div>
+  </a>
+</aside>
 
 <footer><div class="wrap">© 2026 郭朝阳 <a href="#top">回到顶部</a></div></footer>
 
@@ -295,7 +338,7 @@
 </dialog>
 <script src="assets/vendor/vue.global.prod.js" defer></script>
 <script src="assets/projects.js" defer></script>
-<script src="assets/practice.js" defer></script>
-<script src="assets/app.js?v=4" defer></script>
+<script src="assets/practice.js?v=5" defer></script>
+<script src="assets/app.js?v=5" defer></script>
 </body>
 </html>

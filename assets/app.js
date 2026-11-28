@@ -34,58 +34,101 @@ updateThemeButton();
 
 /* ---------- hero project highlights ---------- */
 (function(){
-  var host=$('#hero-stream'), label=$('#stream-label'), toggle=$('#stream-toggle');
-  var text=$('#stream-text'), readable=$('#stream-readable');
+  var host=$('#hero-stream'), toggle=$('#stream-toggle');
   var motion=matchMedia('(prefers-reduced-motion: reduce)');
-  var highlights=[
-    ['Java 后端','10 个线程提交同一请求，最终只入库 1 条。'],
-    ['问数 Agent','40 道实测题，可以在浏览器里重跑模型生成的 SQL。'],
-    ['Vue 3 商城','换规格、加减数量，购物车金额随操作实时更新。'],
-    ['游戏作品','《光绳守夜人》已在 TapTap 上线测试。'],
-  ];
-  var index=0, shown=0, paused=false, timer;
+  var cards=$$('.stream-card',host).map(function(card){
+    var copy=$('.stream-copy',card);
+    var output=el('span',{class:'stream-output','aria-hidden':'true'});
+    copy.after(output);
+    return {card:card,output:output,text:copy.textContent};
+  });
+  var length=Math.max.apply(null,cards.map(function(item){return item.text.length;}));
+  var shown=0, paused=false, timer;
 
   function render(){
-    var line=highlights[index];
-    label.textContent=line[0];
-    text.textContent=line[1].slice(0,shown);
-    readable.textContent=line[1];
-  }
-  function advance(){
-    if(shown===highlights[index][1].length){
-      index=(index+1)%highlights.length;
-      shown=0;
-    }
-    shown++;
-    render();
-    schedule();
-  }
-  function schedule(){
     clearTimeout(timer);
-    var playing=!paused&&!motion.matches&&!document.hidden;
-    host.dataset.playing=String(playing);
-    if(playing)timer=setTimeout(advance,shown===highlights[index][1].length?2400:37);
-  }
-  function updateMotion(){
+    var finished=shown>=length;
+    var playing=!finished&&!paused&&!motion.matches&&!document.hidden;
     toggle.hidden=motion.matches;
-    if(motion.matches)shown=highlights[index][1].length;
-    render();
-    schedule();
+    toggle.textContent=finished?'重播':paused?'继续':'暂停';
+    toggle.setAttribute('aria-label',toggle.textContent+'项目亮点');
+    cards.forEach(function(item){
+      if(motion.matches||shown>=item.text.length){
+        delete item.card.dataset.typing;
+        item.output.textContent='';
+        return;
+      }
+      item.card.dataset.typing=playing?'playing':'paused';
+      item.output.textContent=item.text.slice(0,shown);
+    });
+    if(playing)timer=setTimeout(function(){
+      shown++;
+      render();
+    },36);
   }
   toggle.addEventListener('click',function(){
-    paused=!paused;
-    toggle.textContent=paused?'播放':'暂停';
-    toggle.setAttribute('aria-label',paused?'播放项目亮点':'暂停项目亮点');
-    if(paused){
-      shown=highlights[index][1].length;
-      render();
-    }
-    schedule();
+    if(shown>=length)shown=0;
+    else paused=!paused;
+    render();
   });
-  toggle.setAttribute('aria-label','暂停项目亮点');
-  document.addEventListener('visibilitychange',schedule);
-  motion.addEventListener('change',updateMotion);
-  updateMotion();
+  document.addEventListener('visibilitychange',render);
+  motion.addEventListener('change',render);
+  render();
+})();
+
+/* ---------- game preview dock ---------- */
+(function(){
+  var dock=$('#game-dock'), trigger=$('.game-trigger',dock), preview=$('#game-preview');
+  var intro=!reduce&&(!location.hash||location.hash==='#top');
+  var hovered=false, expanded=false, introTimer;
+
+  function update(){
+    var visible=intro||hovered||expanded;
+    trigger.setAttribute('aria-expanded',String(visible));
+    preview.hidden=!visible;
+  }
+  function close(){
+    clearTimeout(introTimer);
+    intro=hovered=expanded=false;
+    update();
+  }
+  dock.addEventListener('pointerenter',function(e){
+    if(e.pointerType!=='mouse')return;
+    hovered=true;
+    update();
+  });
+  dock.addEventListener('pointerleave',function(e){
+    if(e.pointerType!=='mouse')return;
+    intro=hovered=false;
+    update();
+  });
+  trigger.addEventListener('click',function(e){
+    if(hovered&&e.detail>0){
+      preview.click();
+      return;
+    }
+    intro=false;
+    expanded=!expanded;
+    update();
+  });
+  dock.addEventListener('focusout',function(e){
+    if(e.relatedTarget&&!dock.contains(e.relatedTarget)){
+      expanded=false;
+      update();
+    }
+  });
+  document.addEventListener('pointerdown',function(e){
+    if(!dock.contains(e.target))close();
+  });
+  dock.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      close();
+      trigger.focus();
+    }
+  });
+  preview.addEventListener('click',close);
+  if(intro)introTimer=setTimeout(function(){intro=false;update();},1600);
+  update();
 })();
 
 /* ---------- lightbox ---------- */
