@@ -784,3 +784,38 @@ html[data-time="night"] .amb-ico { background: linear-gradient(135deg, #5b4f8f, 
 @media (max-width: 380px) {
   nav .links a { padding: 6px 8px; font-size: 12.5px }
 }
+
+/* v44 氛围控制台收进左侧标签；手机端保留游戏侧边栏；时间弧线可拖动；论文结构与声音选项 */
+.amb { left: 0; bottom: 26px }
+.amb-pill { gap: 8px; padding: 6px 7px 6px 14px; border-left: 0; border-radius: 0 16px 16px 0; transform: translateX(calc(-100% + 44px)); transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .25s }
+.amb-pill:hover, .amb-pill:focus-visible, .amb.open .amb-pill { transform: none }
+.amb-pill .amb-txt { opacity: 0; transition: opacity .25s }
+.amb-pill:hover .amb-txt, .amb-pill:focus-visible .amb-txt, .amb.open .amb-txt { opacity: 1 }
+.amb-panel { left: 8px; width: 360px }
+.amb-dial svg { cursor: grab; touch-action: none; outline: none }
+.amb.dragging .amb-dial svg { cursor: grabbing }
+.amb-dial svg:focus-visible .amb-sun-halo { stroke: var(--c2); stroke-width: 2 }
+.amb-sun-halo { fill: #ffcf5a33; stroke: #ffcf5a88; stroke-width: 1; stroke-dasharray: 3 3; transition: cx .8s, cy .8s; animation: amb-spin 8s linear infinite; transform-box: fill-box; transform-origin: center }
+.amb.dragging .amb-sun, .amb.dragging .amb-sun-halo { transition: none }
+@keyframes amb-spin { to { transform: rotate(360deg) } }
+.amb-chips[data-k="time"], .amb-chips[data-k="season"] { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) }
+.amb-chips[data-k="weather"] { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px }
+.amb-chips[data-k="time"] .amb-chip, .amb-chips[data-k="season"] .amb-chip, .amb-chips[data-k="weather"] .amb-chip { padding-left: 2px; padding-right: 2px; min-width: 0; white-space: nowrap }
+.amb-snd-row { flex-wrap: wrap; gap: 8px }
+.amb-snds { display: flex; gap: 4px }
+.amb-snds .amb-chip { padding: 4px 9px }
+.amb-vol { min-width: 90px }
+@media (max-width: 620px) {
+  .amb { left: 0; bottom: 18px }
+  .amb-panel { left: 8px; width: calc(100vw - 16px) }
+  .amb-chips[data-k="weather"] .amb-chip { font-size: 11.5px }
+}
+@media (max-width: 680px) {
+  .game-dock { position: fixed; right: 0; bottom: 18px; margin: 0; justify-content: flex-end }
+  .game-trigger { writing-mode: vertical-rl; padding: 10px 6px; min-width: 32px; font-size: 12px; letter-spacing: .06em; border: 0; border-radius: 12px 0 0 12px; box-shadow: -6px 6px 22px rgba(17, 41, 30, .18) }
+  .hero-art { position: fixed; top: auto; right: 12px; bottom: 74px; width: min(270px, calc(100vw - 56px)); min-height: 170px }
+}
+/* 游戏预览从右下角的侧边标签旁滑出，不再压在导航下面 */
+.hero-art { top: auto; bottom: 26px; right: 40px; transform-origin: right bottom; animation: game-preview-slide .38s cubic-bezier(.2, .7, .2, 1) }
+@keyframes game-preview-slide { from { opacity: 0; transform: translateX(24px) scale(.96) } to { opacity: 1; transform: none } }
+@media (max-width: 680px) { .hero-art { bottom: 18px; right: 34px } }

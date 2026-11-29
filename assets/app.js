@@ -151,7 +151,7 @@ updateThemeButton();
   });
   preview.addEventListener('click',close);
   // 打开页面先亮出游戏预览约 2 秒，再收回侧边；鼠标悬停时重新展开
-  if(!reduce&&matchMedia('(min-width:981px)').matches){
+  if(!reduce){
     showTimer=setTimeout(function(){
       if(hovered||expanded)return;
       intro=true;update();

@@ -1,4 +1,4 @@
-/* 氛围层：季节 × 时段 × 天气。默认跟随本地时间、北方季节和银川实时天气，也可以在「氛围控制台」里手动调节 */
+/* 氛围层：季节 × 时段 × 天气。默认跟随本地时间、北方季节和访客所在城市的实时天气（按 IP 粗略定位，失败时用银川），也可以在「氛围控制台」里手动调节 */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -28,8 +28,8 @@
   var W_ICON = { clear: '☀', cloudy: '☁', fog: '〰', rain: '☂', snow: '❄', storm: '⚡' };
   function autoSeason(m) { return m >= 2 && m <= 4 ? 'spring' : m >= 5 && m <= 7 ? 'summer' : m >= 8 && m <= 9 ? 'autumn' : 'winter'; }
   function autoTime(h) { return h >= 5 && h < 8 ? 'dawn' : h >= 8 && h < 17 ? 'day' : h >= 17 && h < 20 ? 'dusk' : 'night'; }
-  var st = { season: null, time: null, weather: 'auto' };   // null = 自动
-  var live = { kind: null, temp: null, ok: false };
+  var st = { season: null, time: null, weather: 'auto', hour: null };   // null = 自动
+  var live = { kind: null, temp: null, ok: false, city: '' };
   function season() { return st.season || autoSeason(new Date().getMonth()); }
   function timeK() { return st.time || autoTime(new Date().getHours()); }
   function scene() { return st.weather === 'auto' ? (live.kind || 'clear') : st.weather; }
@@ -41,7 +41,7 @@
   }
   apply();
 
-  /* ---------------- 实时天气（Open-Meteo，地点：银川） ---------------- */
+  /* ---------------- 实时天气：先按访客 IP 粗略定位到城市，再查 Open-Meteo；定位失败用银川 ---------------- */
   function kind(c) {
     if (c === 0 || c === 1) return 'clear';
     if (c === 2 || c === 3) return 'cloudy';
@@ -57,18 +57,18 @@
   box.className = 'amb';
   box.innerHTML =
     '<button type="button" class="amb-pill" aria-expanded="false" aria-controls="amb-panel" title="打开氛围控制台">' +
-      '<span class="amb-ico" aria-hidden="true">☀</span><span class="amb-txt"><b class="amb-time">--:--</b><span class="amb-wx">银川</span></span><span class="amb-caret" aria-hidden="true">⌃</span>' +
+      '<span class="amb-txt"><b class="amb-time">--:--</b><span class="amb-wx">定位中</span></span><span class="amb-ico" aria-hidden="true">☀</span>' +
     '</button>' +
     '<div class="amb-panel" id="amb-panel" role="dialog" aria-label="氛围控制台" hidden>' +
-      '<div class="amb-head"><b>氛围控制台</b><span>季节 × 时段 × 天气，默认跟随真实时间与银川天气</span></div>' +
-      '<div class="amb-dial" aria-hidden="true"><svg viewBox="0 0 240 92"><defs><linearGradient id="ambg" x1="0" x2="1"><stop offset="0" stop-color="#3b4a7a"/><stop offset=".22" stop-color="#f3a46b"/><stop offset=".33" stop-color="#ffd36b"/><stop offset=".7" stop-color="#ffd36b"/><stop offset=".8" stop-color="#f08a5d"/><stop offset=".92" stop-color="#5b4f8f"/><stop offset="1" stop-color="#3b4a7a"/></linearGradient></defs>' +
+      '<div class="amb-head"><b>氛围控制台</b><span>拖动弧线上的太阳调时间，下面选季节、天气和声音</span></div>' +
+      '<div class="amb-dial"><svg viewBox="0 0 240 92" role="slider" tabindex="0" aria-label="拖动太阳调节时间" aria-valuemin="0" aria-valuemax="24" aria-valuenow="12"><defs><linearGradient id="ambg" x1="0" x2="1"><stop offset="0" stop-color="#3b4a7a"/><stop offset=".22" stop-color="#f3a46b"/><stop offset=".33" stop-color="#ffd36b"/><stop offset=".7" stop-color="#ffd36b"/><stop offset=".8" stop-color="#f08a5d"/><stop offset=".92" stop-color="#5b4f8f"/><stop offset="1" stop-color="#3b4a7a"/></linearGradient></defs>' +
         '<path d="M14 82 A106 72 0 0 1 226 82" fill="none" stroke="url(#ambg)" stroke-width="7" stroke-linecap="round" opacity=".9"/>' +
-        '<g class="amb-ticks"></g><circle class="amb-sun" r="9" cx="120" cy="10"/><text class="amb-clock" x="120" y="80" text-anchor="middle">--:--</text></svg></div>' +
+        '<path class="amb-hit" d="M14 82 A106 72 0 0 1 226 82" fill="none" stroke="transparent" stroke-width="34"/><g class="amb-ticks"></g><circle class="amb-sun-halo" r="15" cx="120" cy="10"/><circle class="amb-sun" r="9" cx="120" cy="10"/><text class="amb-clock" x="120" y="80" text-anchor="middle">--:--</text></svg></div>' +
       '<div class="amb-row"><span class="amb-lab">时段</span><div class="amb-chips" data-k="time"></div></div>' +
       '<div class="amb-row"><span class="amb-lab">季节</span><div class="amb-chips" data-k="season"></div></div>' +
       '<div class="amb-row"><span class="amb-lab">天气</span><div class="amb-chips" data-k="weather"></div></div>' +
-      '<div class="amb-row"><span class="amb-lab">声音</span><div class="amb-snd-row"><button type="button" class="amb-chip amb-snd" aria-pressed="false">♪ 雨声</button><input type="range" class="amb-vol" min="0" max="100" value="55" aria-label="雨声音量"></div></div>' +
-      '<p class="amb-foot"><span class="amb-live">读取银川天气…</span><button type="button" class="amb-reset">全部跟随真实</button></p>' +
+      '<div class="amb-row"><span class="amb-lab">声音</span><div class="amb-snd-row"><div class="amb-chips amb-snds" data-k="sound"><button type="button" class="amb-chip" data-s="">关</button><button type="button" class="amb-chip" data-s="rain">细雨</button><button type="button" class="amb-chip" data-s="storm">雷雨</button><button type="button" class="amb-chip" data-s="noise">白噪音</button></div><input type="range" class="amb-vol" min="0" max="100" value="55" aria-label="音量"></div></div>' +
+      '<p class="amb-foot"><span class="amb-live">正在定位你所在的城市…</span><button type="button" class="amb-reset">全部跟随真实</button></p>' +
     '</div>';
   document.body.appendChild(box);
   var pill = $('.amb-pill', box), panel = $('.amb-panel', box);
@@ -83,6 +83,7 @@
       b.addEventListener('click', function () {
         var v = b.dataset.v;
         if (k === 'weather') st.weather = v; else st[k] = v || null;
+        if (k === 'time') st.hour = null;
         refresh(true);
       });
     });
@@ -99,11 +100,33 @@
     t.setAttribute('text-anchor', end ? (h ? 'end' : 'start') : 'middle'); t.textContent = h + '时'; ticks.appendChild(t);
   });
   var MID = { dawn: 6.5, day: 12.5, dusk: 18.5, night: 22.5 };
+  var svg = $('.amb-dial svg', box), halo = $('.amb-sun-halo', box);
+  function fmtH(h) { var m = Math.round(h * 60) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); }
+  function setHour(h) {
+    h = Math.max(0, Math.min(23.99, h));
+    st.hour = Math.round(h * 4) / 4; var nk = autoTime(Math.floor(st.hour));
+    var changed = nk !== st.time; st.time = nk; refresh(changed);
+  }
+  function hourAt(e) {
+    var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 240, y = (e.clientY - r.top) / r.height * 92;
+    var a = Math.atan2(Math.max(0, (82 - y) / 72), (x - 120) / 106);
+    return 24 * (1 - a / Math.PI);
+  }
+  var dragging = false;
+  svg.addEventListener('pointerdown', function (e) { dragging = true; svg.setPointerCapture(e.pointerId); box.classList.add('dragging'); setHour(hourAt(e)); e.preventDefault(); });
+  svg.addEventListener('pointermove', function (e) { if (dragging) setHour(hourAt(e)); });
+  function endDrag() { dragging = false; box.classList.remove('dragging'); }
+  svg.addEventListener('pointerup', endDrag); svg.addEventListener('pointercancel', endDrag);
+  svg.addEventListener('keydown', function (e) {
+    var cur = st.hour != null ? st.hour : new Date().getHours();
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { setHour(cur + 0.5); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { setHour(cur - 0.5); e.preventDefault(); }
+  });
 
   function refresh(rebuildFx) {
     apply();
     var d = new Date(), k = scene(), ss = season();
-    var hh = st.time ? MID[st.time] : d.getHours() + d.getMinutes() / 60;
+    var hh = st.hour != null ? st.hour : st.time ? MID[st.time] : d.getHours() + d.getMinutes() / 60;
     $('.amb-time', box).textContent = pad(d.getHours()) + ':' + pad(d.getMinutes());
     var name = { spring: '春', summer: '夏', autumn: '秋', winter: '冬' }[ss];
     var tn = TIMES.filter(function (x) { return x.id === timeK(); })[0].name;
@@ -111,10 +134,13 @@
     $('.amb-ico', box).textContent = W_ICON[k] || '☀';
     var p = arcPos(hh);
     sun.setAttribute('cx', p.x.toFixed(1)); sun.setAttribute('cy', p.y.toFixed(1));
+    halo.setAttribute('cx', p.x.toFixed(1)); halo.setAttribute('cy', p.y.toFixed(1));
+    svg.setAttribute('aria-valuenow', hh.toFixed(1)); svg.setAttribute('aria-valuetext', fmtH(hh) + ' ' + tn);
     sun.setAttribute('class', 'amb-sun' + (timeK() === 'night' ? ' moon' : ''));
-    clock.textContent = st.time ? tn + '（手动）' : pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' · ' + tn;
-    $('.amb-live', box).textContent = live.ok ? '银川实时：' + W_NAME[live.kind] + ' ' + Math.round(live.temp) + '°C · Open-Meteo' : '实时天气暂不可用，按晴天显示';
+    clock.textContent = st.hour != null ? fmtH(st.hour) + ' · ' + tn + '（手动）' : st.time ? tn + '（手动）' : pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' · ' + tn;
+    $('.amb-live', box).textContent = live.ok ? (live.city || '当地') + '实时：' + W_NAME[live.kind] + ' ' + Math.round(live.temp) + '°C · Open-Meteo' : '实时天气暂不可用，按晴天显示';
     $$('.amb-chips', box).forEach(function (host) {
+      if (host.dataset.k === 'sound') return;
       var kk = host.dataset.k, cur = kk === 'weather' ? st.weather : (st[kk] || '');
       $$('.amb-chip', host).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === cur ? 'true' : 'false'); });
     });
@@ -128,56 +154,91 @@
   pill.addEventListener('click', function () { openPanel(panel.hidden); });
   document.addEventListener('pointerdown', function (e) { if (!panel.hidden && !box.contains(e.target)) openPanel(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { openPanel(false); pill.focus(); } });
-  $('.amb-reset', box).addEventListener('click', function () { st.season = null; st.time = null; st.weather = 'auto'; refresh(true); });
+  $('.amb-reset', box).addEventListener('click', function () { st.season = null; st.time = null; st.hour = null; st.weather = 'auto'; refresh(true); });
 
-  /* ---------------- 雨声：WebAudio 合成（滤波噪声 + 随机雨滴），点击后才播放 ---------------- */
-  var bSnd = $('.amb-snd', box), vol = $('.amb-vol', box);
-  var ac = null, master = null, dropTimer = 0, on = false;
-  function level() { return (+vol.value / 100) * 0.9; }
-  function startSound() {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!ac) {
-      ac = new AC();
-      master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
-      var len = ac.sampleRate * 2, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0), last = 0;
-      for (var i = 0; i < len; i++) { var w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = w * 0.5 + last * 3; }
-      var src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
-      var hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 350;
-      var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600;
-      var g = ac.createGain(); g.gain.value = 0.32;
-      src.connect(hp); hp.connect(lp); lp.connect(g); g.connect(master); src.start();
+  /* ---------------- 声音：WebAudio 合成的细雨 / 助眠雷雨 / 白噪音，无采样文件，点击后才播放 ---------------- */
+  var sndBtns = $$('.amb-snds .amb-chip', box), vol = $('.amb-vol', box);
+  var ac = null, master = null, layers = {}, mode = '', thunderT = 0;
+  function level() { return (+vol.value / 100) * 0.8; }
+  function noiseBuf(kind, secs) {
+    var n = Math.floor(ac.sampleRate * secs), buf = ac.createBuffer(2, n, ac.sampleRate);
+    for (var ch = 0; ch < 2; ch++) {
+      var d = buf.getChannelData(ch), b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, br = 0;
+      for (var i = 0; i < n; i++) {
+        var w = Math.random() * 2 - 1;
+        if (kind === 'brown') { br = (br + 0.02 * w) / 1.02; d[i] = br * 3.2; continue; }
+        b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759; b2 = 0.969 * b2 + w * 0.153852;
+        b3 = 0.8665 * b3 + w * 0.3104856; b4 = 0.55 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.016898;
+        d[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11; b6 = w * 0.115926;
+      }
+      var fade = Math.floor(ac.sampleRate * 0.05);   // 首尾交叉淡化，循环处没有咔哒声
+      for (var j = 0; j < fade; j++) { var k2 = j / fade; d[j] = d[j] * k2 + d[n - fade + j] * (1 - k2); }
     }
-    ac.resume();
-    master.gain.cancelScheduledValues(ac.currentTime);
-    master.gain.setTargetAtTime(level(), ac.currentTime, 0.8);
-    clearInterval(dropTimer);
-    dropTimer = setInterval(function () {
-      if (!on || Math.random() < 0.35) return;
-      var o = ac.createOscillator(), gg = ac.createGain(), t = ac.currentTime;
-      o.type = 'sine'; o.frequency.setValueAtTime(1800 + Math.random() * 2200, t);
-      o.frequency.exponentialRampToValueAtTime(400 + Math.random() * 300, t + 0.05);
-      gg.gain.setValueAtTime(0.0001, t); gg.gain.exponentialRampToValueAtTime(0.05 + Math.random() * 0.05, t + 0.004);
-      gg.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
-      o.connect(gg); gg.connect(master); o.start(t); o.stop(t + 0.08);
-    }, 90);
-    on = true; bSnd.setAttribute('aria-pressed', 'true'); bSnd.textContent = '♪ 雨声 开'; box.classList.add('sound');
+    return buf;
   }
-  function stopSound() {
-    on = false; clearInterval(dropTimer);
-    if (ac) master.gain.setTargetAtTime(0, ac.currentTime, 0.4);
-    bSnd.setAttribute('aria-pressed', 'false'); bSnd.textContent = '♪ 雨声'; box.classList.remove('sound');
+  function layer(buf, filters, gain, lfo) {
+    var src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
+    var node = src;
+    filters.forEach(function (f) { var bq = ac.createBiquadFilter(); bq.type = f[0]; bq.frequency.value = f[1]; if (f[2]) bq.Q.value = f[2]; node.connect(bq); node = bq; });
+    var g = ac.createGain(); g.gain.value = 0; node.connect(g);
+    var out = ac.createGain(); out.gain.value = 1; g.connect(out); out.connect(master);
+    if (lfo) {   // 很慢的起伏，让雨声有远近变化
+      var o = ac.createOscillator(), og = ac.createGain(); o.frequency.value = lfo; og.gain.value = 0.22;
+      o.connect(og); og.connect(out.gain); o.start();
+    }
+    src.start(0, Math.random() * 3);
+    return { g: g, v: gain };
   }
-  bSnd.addEventListener('click', function () {
-    if (on) stopSound(); else startSound();
-    try { localStorage.setItem('amb-sound', on ? '1' : '0'); } catch (e) {}
-  });
-  vol.addEventListener('input', function () { if (on && ac) master.gain.setTargetAtTime(level(), ac.currentTime, 0.1); });
+  function build() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    var comp = ac.createDynamicsCompressor(); master.connect(comp); comp.connect(ac.destination);
+    var pink = noiseBuf('pink', 6), brown = noiseBuf('brown', 6);
+    layers.rainHi = layer(pink, [['highpass', 900], ['lowpass', 9000], ['peaking', 3800, 0.7]], 0.55, 0.07);   // 清亮的雨幕
+    layers.rainLo = layer(brown, [['highpass', 180], ['lowpass', 1400]], 0.35, 0.05);                        // 远处的雨
+    layers.rumble = layer(brown, [['lowpass', 160]], 0.5, 0.03);                                            // 雷雨夜的低频底噪
+    layers.noise = layer(pink, [['lowpass', 5200], ['highpass', 60]], 0.6, 0);                              // 柔和白噪音（粉红噪声）
+    layers.thunderBuf = brown;
+    return true;
+  }
+  var MIX = { rain: { rainHi: 1, rainLo: 0.8 }, storm: { rainHi: 1.15, rainLo: 1.2, rumble: 1 }, noise: { noise: 1 } };
+  function thunder() {
+    if (mode !== 'storm' || !ac) return;
+    var t = ac.currentTime, src = ac.createBufferSource(); src.buffer = layers.thunderBuf;
+    var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(700, t); lp.frequency.exponentialRampToValueAtTime(110, t + 5);
+    var g = ac.createGain(), pk = 0.5 + Math.random() * 0.5;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(pk, t + 0.35);
+    g.gain.exponentialRampToValueAtTime(pk * 0.45, t + 1.4); g.gain.exponentialRampToValueAtTime(pk * 0.6, t + 2);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 6.5);
+    src.connect(lp); lp.connect(g); g.connect(master); src.start(t, Math.random() * 2); src.stop(t + 7);
+    if (fx && fx.flash) fx.flash();
+    thunderT = setTimeout(thunder, 14000 + Math.random() * 22000);
+  }
+  function setMode(m) {
+    if (m && !ac && !build()) return;
+    mode = m || '';
+    if (ac) {
+      ac.resume(); var t = ac.currentTime, mix = MIX[mode] || {};
+      ['rainHi', 'rainLo', 'rumble', 'noise'].forEach(function (k) { layers[k].g.gain.setTargetAtTime((mix[k] || 0) * layers[k].v, t, 0.9); });
+      master.gain.setTargetAtTime(mode ? level() : 0, t, mode ? 0.8 : 0.4);
+    }
+    clearTimeout(thunderT); if (mode === 'storm') thunderT = setTimeout(thunder, 4000);
+    sndBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.s === mode ? 'true' : 'false'); });
+    box.classList.toggle('sound', !!mode);
+    try { localStorage.setItem('amb-sound', mode); } catch (e) {}
+  }
+  sndBtns.forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.s); }); });
+  sndBtns[0].setAttribute('aria-pressed', 'true');
+  vol.addEventListener('input', function () { if (mode && ac) master.gain.setTargetAtTime(level(), ac.currentTime, 0.1); });
   try {
-    if (localStorage.getItem('amb-sound') === '1') {
+    var saved = localStorage.getItem('amb-sound');
+    if (saved === '1') saved = 'rain';
+    if (saved && MIX[saved]) {
       window.addEventListener('pointerdown', function once(e) {
         window.removeEventListener('pointerdown', once);
-        if (!on && !(e.target.closest && e.target.closest('.amb-snd'))) startSound();
+        if (!mode && !(e.target.closest && e.target.closest('.amb-snds'))) setMode(saved);
       });
     }
   } catch (e) {}
@@ -185,10 +246,27 @@
   /* ---------------- 画布特效 ---------------- */
   if (!reduce) fx = makeFx();
   refresh(true);
-  fetch('https://api.open-meteo.com/v1/forecast?latitude=38.49&longitude=106.23&current=temperature_2m,weather_code&timezone=Asia%2FShanghai')
-    .then(function (r) { return r.json(); })
-    .then(function (j) { if (j && j.current) { live.kind = kind(j.current.weather_code); live.temp = j.current.temperature_2m; live.ok = true; } refresh(true); })
-    .catch(function () { refresh(false); });
+  var YC = { lat: 38.49, lon: 106.23, city: '银川' };
+  function getJSON(u) { return fetch(u, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
+  function locate() {
+    try { var c = JSON.parse(sessionStorage.getItem('amb-geo') || 'null'); if (c && c.lat) return Promise.resolve(c); } catch (e) {}
+    function save(g) { try { sessionStorage.setItem('amb-geo', JSON.stringify(g)); } catch (e) {} return g; }
+    return getJSON('https://ipwho.is/?lang=zh-CN&fields=success,city,region,latitude,longitude').then(function (j) {
+      if (!j || !j.success) throw 0;
+      return save({ lat: +j.latitude, lon: +j.longitude, city: j.city || j.region || '' });
+    }).catch(function () {
+      return getJSON('https://get.geojs.io/v1/ip/geo.json').then(function (j) {
+        if (!j || !j.latitude) throw 0;
+        return save({ lat: +j.latitude, lon: +j.longitude, city: j.city || j.region || j.country || '' });
+      });
+    }).catch(function () { return YC; });
+  }
+  function loadWeather(g) {
+    return getJSON('https://api.open-meteo.com/v1/forecast?latitude=' + g.lat.toFixed(2) + '&longitude=' + g.lon.toFixed(2) + '&current=temperature_2m,weather_code&timezone=auto')
+      .then(function (j) { if (j && j.current) { live.kind = kind(j.current.weather_code); live.temp = j.current.temperature_2m; live.ok = true; live.city = g.city; } refresh(true); })
+      .catch(function () { refresh(false); });
+  }
+  locate().then(loadWeather);
 
   function makeFx() {
     var cv = document.createElement('canvas');
@@ -379,6 +457,6 @@
     window.addEventListener('resize', resize, { passive: true });
     resize();
     requestAnimationFrame(loop);
-    return { rebuild: rebuild };
+    return { rebuild: rebuild, flash: function () { flash = 1; } };
   }
 })();
