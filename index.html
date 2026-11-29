@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>郭朝阳 · Java 后端 / AI Agent 实习</title>
-<meta name="description" content="郭朝阳的软件开发实习作品集：Java 后端、前后端分离与 AI Agent 项目，含并发测试、SQL 评测与可玩小游戏。">
+<title>郭朝阳 · AI Agent / AI 全栈开发实习</title>
+<meta name="description" content="郭朝阳的 AI Agent / AI 全栈实习作品集：问数 Agent（NL2SQL）与手写类 Claude Code 编码 Agent，重度使用 Claude Code / Codex，用测试和评测验证 AI 的产出。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="郭朝阳 · Java 后端 / AI Agent 实习">
-<meta property="og:description" content="Java 后端、前后端分离与 AI Agent 项目作品集，提供交互演示与源码。">
+<meta property="og:title" content="郭朝阳 · AI Agent / AI 全栈开发实习">
+<meta property="og:description" content="问数 Agent 与手写编码 Agent 两个核心项目，附评测回放、工具调用回放与源码。">
 <meta property="og:image" content="https://yang-cloud-0.github.io/assets/img/lr31-01.jpg">
 <link rel="icon" href="assets/img/lr-icon.png">
 <script>
@@ -29,11 +29,11 @@
 <body>
 <div id="sky" aria-hidden="true"></div>
 <canvas id="bgfx" aria-hidden="true"></canvas>
-<a class="skip" href="#practice">跳到工程实践</a>
+<a class="skip" href="#projects">跳到核心项目</a>
 <div id="progress" aria-hidden="true"></div>
 <nav aria-label="站内导航"><div class="wrap">
   <a class="brand" href="#top"><span class="seal" aria-hidden="true">郭</span>郭朝阳</a>
-  <div class="links"><a href="#edge">AI 能力</a><a href="#practice">工程实践</a><a href="#projects">AI 与后端</a><a href="#games">游戏作品</a><a href="#about">教育技能</a><a href="#contact">联系</a></div>
+  <div class="links"><a href="#edge">AI 协作</a><a href="#projects">核心项目</a><a href="#practice">早期练习</a><a href="#games">游戏作品</a><a href="#about">教育技能</a><a href="#contact">联系</a></div>
   <button id="themeBtn" type="button" aria-label="深色模式" aria-pressed="false" title="切换深浅色">◐</button>
 </div></nav>
 
@@ -51,13 +51,13 @@
     <div class="intro">
       <p class="kicker">宁夏大学 · 计算机技术硕士 · 2028 届</p>
       <h1>郭朝阳</h1>
-      <p class="h1sub">软件开发实习 <span>/</span> Java 后端</p>
+      <p class="h1sub">AI Agent 开发实习 <span>/</span> AI 全栈</p>
       <p class="availability"><strong>寻找实习</strong><span>一周内到岗 · 每周 5 天 · 可实习 6 个月以上</span></p>
-      <p class="intro-stack">Spring Boot · MyBatis / MySQL · Vue 3 · AI Agent</p>
-      <p class="intro-summary">高频使用 Claude Code 和 Codex 辅助编码、排障及日常工作。开发时，我先把需求拆成可验收的功能，再读代码、跑测试确认结果。曾借助 AI 独立完成中小型项目的开发和部署上线。</p>
+      <p class="intro-stack">LangGraph · RAG · Function Calling · FastAPI · Claude Code / Codex</p>
+      <p class="intro-summary">Claude Code 和 Codex 是我的主力开发方式。我先把需求拆成能单独验收的小任务，写清规则交给 AI，再读代码、跑测试和评测确认它真的对。两个核心项目：问数 Agent（NL2SQL，40 题评测）和不用框架手写的类 Claude Code 编码 Agent。</p>
       <div class="btns">
-        <a class="btn primary" href="#practice">工程实践</a>
-        <a class="btn" href="#projects">AI 与后端项目</a>
+        <a class="btn primary" href="#projects">两个核心项目</a>
+        <a class="btn" href="#edge">我怎么和 AI 协作</a>
         <a class="btn plain" href="mailto:13013806823@163.com">邮件联系</a>
       </div>
     </div>
@@ -65,10 +65,10 @@
       <p class="aside-kicker">AI 时代的定位</p>
       <h3 id="aside-title">AI 负责快，<br>我负责对</h3>
       <ul>
-        <li><b>会验证：</b>需求拆成可验收的功能，逐条读代码、跑测试，不让“看起来能跑”变成“真的能跑”。</li>
-        <li><b>能改到底层：</b>Java、Spring Boot、MySQL、Vue 3 自己写自己调，AI 生成的部分定位得到具体表和接口。</li>
-        <li><b>做得完：</b>从页面、接口、数据库到 Docker + Nginx 部署走完整条链路，两款游戏可玩：一款 TapTap 测试上线，一款网页直接试玩。</li>
-        <li><b>能交接：</b>每个仓库都写了 README 和启动说明，换人接手不用再问一遍。</li>
+        <li><b>拆得开：</b>工单平台拆成 T1–T16 共 16 个任务，问数 Agent 分 22 次提交，每次只做一件事，能回到任一阶段。</li>
+        <li><b>讲得清：</b>给仓库写 CLAUDE.md 规则：事务边界、一次只改一个接口并说明怎么验证、并发改动必须附测试。</li>
+        <li><b>验得了：</b>“能跑”不算完成。Agent 项目全部能离线测试；问数 Agent 自建 40 题评测，逐题归类错因。</li>
+        <li><b>判断准：</b>评测里纠错回边一次没触发，就如实写“不能说成纠错提升了正确率”；宁可分数难看，也不放宽判分。</li>
       </ul>
     </aside>
     <div class="hero-stream" id="hero-stream" aria-labelledby="stream-title">
@@ -77,19 +77,30 @@
         <button id="stream-toggle" type="button" hidden>暂停</button>
       </div>
       <div class="stream-grid">
-        <article class="stream-card stack-card">
-          <span class="stream-label">早期 Java 项目</span>
-          <h3>两套 Spring Boot 业务接口</h3>
-          <div class="stream-visual stack-scene" aria-hidden="true">
-            <div class="scene-row" data-scene-step="0.06"><code>Spring Boot</code><span>业务接口</span></div>
-            <div class="scene-row" data-scene-step="0.32"><code>MyBatis</code><span>查询与持久化</span></div>
-            <div class="scene-row" data-scene-step="0.56"><code>MySQL</code><span>业务数据</span></div>
+        <article class="stream-card sql-card">
+          <span class="stream-label">核心项目 · 问数 Agent</span>
+          <h3>问数实测 40 题，正确率 77.5%</h3>
+          <div class="stream-visual sql-scene" aria-hidden="true">
+            <div class="scene-row" data-scene-step="0.14"><span>检索字段</span><span>生成 SQL</span><span>核对结果</span></div>
+            <div class="hero-score" data-scene-step="0.31"><span>结果正确</span><strong>31 / 40</strong></div>
+            <div class="hero-score-track"><span></span></div>
           </div>
-          <p class="stream-line"><span class="stream-copy">用 MyBatis 实现文章分类和分页查询，在外卖后端写了菜品管理，并校验在售状态和套餐关联。</span></p>
-          <a class="stream-action" href="#practice">查看工程实践</a>
+          <p class="stream-line"><span class="stream-copy">先检索字段和指标口径，再生成 SQL。自建评测集，逐题比对结果，9 道错题逐一归类错因。</span></p>
+          <button type="button" class="stream-action" data-demo="nl2sql">打开问数评测</button>
+        </article>
+        <article class="stream-card agent-card">
+          <span class="stream-label">核心项目 · 编码 Agent</span>
+          <h3>手写类 Claude Code 编码 Agent</h3>
+          <div class="stream-visual agent-scene" aria-hidden="true">
+            <div class="scene-row" data-scene-step="0.08"><code>01</code><span>模型请求调用工具</span></div>
+            <div class="scene-row" data-scene-step="0.33"><code>02</code><span>拼接参数并执行</span></div>
+            <div class="scene-row" data-scene-step="0.57"><code>03</code><span>结果回到上下文</span></div>
+          </div>
+          <p class="stream-line"><span class="stream-copy">不用 Agent 框架，手写读写文件、搜代码、跑命令的工具循环；termchat 把 OpenAI 和 Anthropic 的流式响应统一成 3 类事件。</span></p>
+          <button type="button" class="stream-action" data-demo="mewcode">回放工具调用</button>
         </article>
         <article class="stream-card ticket-card">
-          <span class="stream-label">Java 后端</span>
+          <span class="stream-label">其他 · Java 后端</span>
           <h3>10 路并发，1 条入库</h3>
           <div class="stream-visual ticket-scene" aria-hidden="true">
             <div class="request-input">
@@ -102,27 +113,16 @@
           <p class="stream-line"><span class="stream-copy">用请求 ID 去重，给并发抢单加锁，并用 RabbitMQ 做工单超时升级。32 个测试用例全部通过。</span></p>
           <button type="button" class="stream-action" data-demo="ticket">运行并发实验</button>
         </article>
-        <article class="stream-card sql-card">
-          <span class="stream-label">AI Agent</span>
-          <h3>问数实测 40 题，正确率 77.5%</h3>
-          <div class="stream-visual sql-scene" aria-hidden="true">
-            <div class="scene-row" data-scene-step="0.14"><span>检索字段</span><span>生成 SQL</span><span>核对结果</span></div>
-            <div class="hero-score" data-scene-step="0.31"><span>结果正确</span><strong>31 / 40</strong></div>
-            <div class="hero-score-track"><span></span></div>
+        <article class="stream-card stack-card">
+          <span class="stream-label">早期 Java 项目</span>
+          <h3>两套 Spring Boot 业务接口</h3>
+          <div class="stream-visual stack-scene" aria-hidden="true">
+            <div class="scene-row" data-scene-step="0.06"><code>Spring Boot</code><span>业务接口</span></div>
+            <div class="scene-row" data-scene-step="0.32"><code>MyBatis</code><span>查询与持久化</span></div>
+            <div class="scene-row" data-scene-step="0.56"><code>MySQL</code><span>业务数据</span></div>
           </div>
-          <p class="stream-line"><span class="stream-copy">先检索字段和指标口径，再生成 SQL。自建评测集，逐题比对查询结果。</span></p>
-          <button type="button" class="stream-action" data-demo="nl2sql">打开问数评测</button>
-        </article>
-        <article class="stream-card agent-card">
-          <span class="stream-label">Agent 工具链</span>
-          <h3>手写工具循环，统一两种事件流</h3>
-          <div class="stream-visual agent-scene" aria-hidden="true">
-            <div class="scene-row" data-scene-step="0.08"><code>01</code><span>模型请求调用工具</span></div>
-            <div class="scene-row" data-scene-step="0.33"><code>02</code><span>拼接参数并执行</span></div>
-            <div class="scene-row" data-scene-step="0.57"><code>03</code><span>结果回到上下文</span></div>
-          </div>
-          <p class="stream-line"><span class="stream-copy">MewCode 手写 ReAct 工具循环。termchat 将 OpenAI 和 Anthropic 的流式响应统一成 3 类事件。</span></p>
-          <button type="button" class="stream-action" data-demo="mewcode">回放工具调用</button>
+          <p class="stream-line"><span class="stream-copy">用 MyBatis 实现文章分类和分页查询，在外卖后端写了菜品管理，并校验在售状态和套餐关联。</span></p>
+          <a class="stream-action" href="#practice">查看工程实践</a>
         </article>
       </div>
     </div>
@@ -134,7 +134,7 @@
   <div class="edge-head">
     <p class="edge-kicker">AI 时代的稀缺能力</p>
     <h2 id="edge-title"><span class="grad">AI 写得越快，</span><br>越需要有人<span class="grad2">判断它写得对不对</span></h2>
-    <p class="sub">生成代码已经不稀缺。稀缺的是把需求拆清楚、读懂 AI 的产出、用测试和数据证明它真的可用，再一路交付上线。下面每一条都对应这个页面里能点开验证的项目。</p>
+    <p class="sub">生成代码已经不稀缺。稀缺的是把问题定义清楚、把任务讲清楚给 AI、读懂并验证它的产出、在结果面前做判断，以及快速学会新东西。下面每一条都对应这个页面里能点开验证的项目。</p>
   </div>
   <div class="edge-grid">
     <div class="edge-term" aria-label="流式输出演示">
@@ -144,13 +144,67 @@
     </div>
     <ol class="edge-flow" id="edge-flow" aria-label="AI 协作开发流程，点击每一步查看对应证据">
       <li><button type="button" data-step="0"><em>01</em><strong>拆需求</strong><span>拆成可验收的条目</span></button></li>
-      <li><button type="button" data-step="1"><em>02</em><strong>让 AI 写</strong><span>Claude Code · Codex</span></button></li>
-      <li><button type="button" data-step="2"><em>03</em><strong>读代码</strong><span>定位到表和接口</span></button></li>
-      <li><button type="button" data-step="3"><em>04</em><strong>跑测试</strong><span>用数据说话</span></button></li>
+      <li><button type="button" data-step="1"><em>02</em><strong>讲清楚给 AI</strong><span>CLAUDE.md · Claude Code · Codex</span></button></li>
+      <li><button type="button" data-step="2"><em>03</em><strong>审读产出</strong><span>读懂每一步在干什么</span></button></li>
+      <li><button type="button" data-step="3"><em>04</em><strong>测试与评测</strong><span>用数据说话</span></button></li>
       <li><button type="button" data-step="4"><em>05</em><strong>交付上线</strong><span>部署 · 发布 · 交接</span></button></li>
     </ol>
   </div>
   <div class="edge-ticker" aria-hidden="true"><div class="edge-ticker-track" id="edge-ticker"></div></div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <div id="project-showcase" v-cloak>
+    <div class="section-head">
+      <div><h2>核心项目</h2><p class="sub">前两个是核心项目：问数 Agent 用 40 题评测检查结果，编码 Agent 用离线测试和运行记录追踪每一次工具调用。后两个是配套和早期作品。</p></div>
+      <div class="filters" role="group" aria-label="按技术方向筛选项目">
+        <button v-for="filter in filters" :key="filter.id" type="button" :aria-pressed="active === filter.id" @click="active = filter.id">{{ filter.label }}</button>
+      </div>
+    </div>
+    <div class="grid g2" id="cards">
+      <article v-for="project in projects" :key="project.id" v-show="matches(project)" class="card project-card">
+        <div class="project-metric" :class="project.id">
+          <div class="metric-value"><span>{{ project.metric.context }}</span><div><strong>{{ project.metric.value }}</strong> {{ project.metric.unit }}</div></div>
+          <div v-if="project.id === 'ticket'" class="metric-preview request-preview" aria-label="10 个并发请求合并为 1 条记录">
+            <span class="request-points" aria-hidden="true"><i v-for="request in 10" :key="request"></i></span>
+            <span aria-hidden="true">→</span><b aria-hidden="true">入库 1 条</b>
+          </div>
+          <div v-else-if="project.id === 'nl2sql'" class="metric-preview score-preview">
+            <span>结果正确 · 31 / 40</span><span class="score-track" aria-hidden="true"><i></i></span>
+          </div>
+          <div v-else-if="project.id === 'mewcode'" class="metric-preview flow-preview">
+            <b>模型</b><span aria-hidden="true">→</span><b>工具</b><span aria-hidden="true">→</span><b>结果</b>
+          </div>
+          <div v-else class="metric-preview flow-preview">
+            <span>OpenAI / Anthropic</span><span aria-hidden="true">→</span><b>统一事件</b>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="card-top"><span class="cat" :class="project.category">{{ project.label }}</span><a class="project-commits" :href="project.source + '/commits'" target="_blank" rel="noopener">{{ project.commits }}</a></div>
+          <h3>{{ project.title }}</h3>
+          <p class="one">{{ project.description }}</p>
+          <p v-if="project.insight" class="insight"><b>AI 协作中我做的判断</b>{{ project.insight }}</p>
+          <div class="tags">
+            <span v-for="tag in project.tags.slice(0, 4)" :key="tag" class="tag">{{ tag }}</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn demo" :data-demo="project.id">交互演示</button>
+            <a class="btn" :href="project.source" target="_blank" rel="noopener">源码</a>
+          </div>
+          <details class="project-details">
+            <summary>技术细节</summary>
+            <div v-if="project.tags.length > 4" class="tags">
+              <span v-for="tag in project.tags.slice(4)" :key="tag" class="tag">{{ tag }}</span>
+            </div>
+            <ul><li v-for="detail in project.details" :key="detail.text"><b v-if="detail.label">{{ detail.label }}</b>{{ detail.text }}</li></ul>
+            <a class="sha" :href="project.source + '/commit/' + project.revision" target="_blank" rel="noopener">查看提交 {{ project.revision }}</a>
+          </details>
+        </div>
+      </article>
+    </div>
+  </div>
+  <noscript><p>启用 JavaScript 可筛选项目和运行演示。<a href="https://github.com/yang-cloud-0?tab=repositories">浏览 GitHub 源码</a></p></noscript>
+
 </div></section>
 
 <section id="practice"><div class="wrap">
@@ -260,60 +314,6 @@
   <noscript><p>启用 JavaScript 后可运行浏览器演示。</p></noscript>
 </div></section>
 
-<section id="projects"><div class="wrap">
-  <div id="project-showcase" v-cloak>
-    <div class="section-head">
-      <div><h2>AI 与后端项目</h2><p class="sub">用并发测试核对工单行为，用 SQL 评测检查问数结果，用运行记录追踪 Agent 的工具调用。</p></div>
-      <div class="filters" role="group" aria-label="按技术方向筛选项目">
-        <button v-for="filter in filters" :key="filter.id" type="button" :aria-pressed="active === filter.id" @click="active = filter.id">{{ filter.label }}</button>
-      </div>
-    </div>
-    <div class="grid g2" id="cards">
-      <article v-for="project in projects" :key="project.id" v-show="matches(project)" class="card project-card">
-        <div class="project-metric" :class="project.id">
-          <div class="metric-value"><span>{{ project.metric.context }}</span><div><strong>{{ project.metric.value }}</strong> {{ project.metric.unit }}</div></div>
-          <div v-if="project.id === 'ticket'" class="metric-preview request-preview" aria-label="10 个并发请求合并为 1 条记录">
-            <span class="request-points" aria-hidden="true"><i v-for="request in 10" :key="request"></i></span>
-            <span aria-hidden="true">→</span><b aria-hidden="true">入库 1 条</b>
-          </div>
-          <div v-else-if="project.id === 'nl2sql'" class="metric-preview score-preview">
-            <span>结果正确 · 31 / 40</span><span class="score-track" aria-hidden="true"><i></i></span>
-          </div>
-          <div v-else-if="project.id === 'mewcode'" class="metric-preview flow-preview">
-            <b>模型</b><span aria-hidden="true">→</span><b>工具</b><span aria-hidden="true">→</span><b>结果</b>
-          </div>
-          <div v-else class="metric-preview flow-preview">
-            <span>OpenAI / Anthropic</span><span aria-hidden="true">→</span><b>统一事件</b>
-          </div>
-        </div>
-        <div class="project-content">
-          <div class="card-top"><span class="cat" :class="project.category">{{ project.label }}</span><a class="project-commits" :href="project.source + '/commits'" target="_blank" rel="noopener">{{ project.commits }}</a></div>
-          <h3>{{ project.title }}</h3>
-          <p class="one">{{ project.description }}</p>
-          <p v-if="project.insight" class="insight"><b>AI 协作中我做的判断</b>{{ project.insight }}</p>
-          <div class="tags">
-            <span v-for="tag in project.tags.slice(0, 4)" :key="tag" class="tag">{{ tag }}</span>
-          </div>
-          <div class="card-actions">
-            <button type="button" class="btn demo" :data-demo="project.id">交互演示</button>
-            <a class="btn" :href="project.source" target="_blank" rel="noopener">源码</a>
-          </div>
-          <details class="project-details">
-            <summary>技术细节</summary>
-            <div v-if="project.tags.length > 4" class="tags">
-              <span v-for="tag in project.tags.slice(4)" :key="tag" class="tag">{{ tag }}</span>
-            </div>
-            <ul><li v-for="detail in project.details" :key="detail.text"><b v-if="detail.label">{{ detail.label }}</b>{{ detail.text }}</li></ul>
-            <a class="sha" :href="project.source + '/commit/' + project.revision" target="_blank" rel="noopener">查看提交 {{ project.revision }}</a>
-          </details>
-        </div>
-      </article>
-    </div>
-  </div>
-  <noscript><p>启用 JavaScript 可筛选项目和运行演示。<a href="https://github.com/yang-cloud-0?tab=repositories">浏览 GitHub 源码</a></p></noscript>
-
-</div></section>
-
 <section id="games"><div class="wrap">
   <h2>游戏作品</h2>
   <p class="sub">从玩法构思到发布的 AI 协作案例。我拆解玩法需求，借助 AI 实现功能，通过试玩和测试验收版本并发布。</p>
@@ -393,8 +393,9 @@
   <div class="edu"><div><b>江苏大学京江学院</b> · 软件工程 · 本科</div><span>2019.09 – 2023.06</span></div>
   <div class="chips"><span class="chip">软件设计师（中级）</span><span class="chip">CET-6</span></div>
   <div class="skills">
-    <div class="skill"><b>Java 后端</b>Java 基础、集合与多线程；Spring Boot、MyBatis、MySQL、Redis；RabbitMQ 消息与死信队列（见工单平台）。</div>
-    <div class="skill"><b>Python 与 AI 应用</b>FastAPI、SSE 流式输出、Pydantic、asyncio；LangChain、LangGraph、Function Calling、RAG、NL2SQL；接入过 OpenAI / Anthropic 协议及国产兼容模型。</div>
+    <div class="skill"><b>Agent 与大模型应用</b>LangGraph（条件边、并行召回、checkpointer、interrupt）；Function Calling 工具循环；RAG 元数据召回；MCP Server；OpenAI / Anthropic 流式协议；评测集设计与错因分析。</div>
+    <div class="skill"><b>AI 协作开发</b>Claude Code、Codex 为主力开发方式：拆任务、写 CLAUDE.md 规则、审读 AI 改动、用测试和评测验收。</div>
+    <div class="skill"><b>Python 与后端</b>FastAPI、SSE、Pydantic、pytest；MySQL；项目中用过 Spring Boot、Redis、RabbitMQ（见工单平台）。</div>
     <div class="skill"><b>排障与部署</b>遇到问题先复现，再定位原因、记录处理过程。用 Git 管理变更，使用 Docker Compose 和 Nginx 部署服务。</div>
   </div>
 </div></section>
@@ -404,10 +405,10 @@
     <div class="stat"><dd>7</dd><dt>交互演示</dt></div>
     <div class="stat"><dd>2</dd><dt>可玩游戏</dt></div>
     <div class="stat"><dd>6</dd><dt>核心项目仓库</dt></div>
-    <div class="stat"><dd>3</dd><dt>技术方向 <small>Java · AI Agent · 游戏</small></dt></div>
+    <div class="stat"><dd>3</dd><dt>技术方向 <small>AI Agent · 全栈 · 游戏</small></dt></div>
   </dl>
   <div class="contact-box">
-    <div><h2>联系</h2><p>软件开发实习 · Java 后端 / 前后端分离 / AI Agent 应用</p></div>
+    <div><h2>联系</h2><p>AI Agent 开发实习 · AI 全栈开发实习</p></div>
     <div class="btns">
       <a class="btn primary" href="mailto:13013806823@163.com">13013806823@163.com</a>
       <a class="btn" href="https://github.com/yang-cloud-0" target="_blank" rel="noopener">GitHub · yang-cloud-0</a>
@@ -442,10 +443,10 @@
   <div class="dbody" id="demoBody"></div>
 </dialog>
 <script src="assets/vendor/vue.global.prod.js" defer></script>
-<script src="assets/projects.js?v=40" defer></script>
+<script src="assets/projects.js?v=41" defer></script>
 <script src="assets/practice.js?v=5" defer></script>
 <script src="assets/bg.js?v=46" defer></script>
-<script src="assets/edge.js?v=46" defer></script>
+<script src="assets/edge.js?v=47" defer></script>
 <script src="assets/ambient.js?v=44" defer></script>
 <script src="assets/app.js?v=44" defer></script>
 </body>

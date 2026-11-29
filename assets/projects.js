@@ -7,9 +7,9 @@ const projects = [
     "title": "电商经营数据问数 Agent（NL2SQL）",
     "category": "ai",
     "categories": ["ai", "py"],
-    "label": "AI Agent",
+    "label": "核心项目 · AI Agent",
     "description": "用自然语言问电商经营数据（如“华南大区 10 月的 GMV 是多少”），Agent 先召回元数据再生成 SQL、执行，并通过 SSE 推送每一步进度。",
-    "insight": "AI 负责生成 SQL，我负责判断对错：自建 40 道评测题，逐题执行并比对结果，用正确率决定下一步改哪里。",
+    "insight": "AI 负责生成 SQL，我负责判断对错：自建 40 道评测题按结果集严格判分，9 道错题逐题归类（4 题漏指标条件、1 题去重口径错、4 题结果形式不同），据此决定下一步改哪里；纠错回边没被触发，就如实写明。",
     "tags": ["Python", "LangGraph", "FastAPI", "SSE", "MySQL", "Qdrant", "Elasticsearch", "sqlglot", "MCP"],
     "metric": {
       "context": "40 题评测 · v2",
@@ -17,7 +17,7 @@ const projects = [
       "unit": "结果正确率"
     },
     "source": "https://github.com/yang-cloud-0/nl2sql-shop-agent",
-    "commits": "21 次提交",
+    "commits": "22 次提交",
     "revision": "fd0704e",
     "details": [
       {
@@ -40,12 +40,12 @@ const projects = [
   },
   {
     "id": "mewcode",
-    "title": "MewCode Lite · 手写终端编码 Agent",
+    "title": "MewCode · 手写类 Claude Code 终端编码 Agent",
     "category": "ai",
     "categories": ["ai", "py"],
-    "label": "AI Agent",
+    "label": "核心项目 · 编码 Agent",
     "description": "不用 Agent 框架，手写实现最小可用的终端编码 Agent：给一句任务，它自己读文件、写文件、搜代码、跑命令，一步步完成。学习型项目 v0.1。",
-    "insight": "不把 Agent 当黑盒：亲手实现“模型请求工具 → 执行 → 结果回到上下文”的循环，清楚每一步发生了什么。",
+    "insight": "天天用 Claude Code，就想弄清它内部怎么转：亲手实现“模型请求工具 → 执行 → 结果回到上下文”的循环，再给它加上步数上限、死循环检测和工作区边界。上下文压缩和评测集还没做，README 里如实列出。",
     "tags": ["Python 标准库", "Function Calling", "ReAct", "pytest"],
     "metric": {
       "context": "离线测试",
@@ -75,7 +75,7 @@ const projects = [
     "title": "termchat · 多协议 LLM 终端对话助手",
     "category": "py",
     "categories": ["ai", "py"],
-    "label": "Python",
+    "label": "编码 Agent 配套 · 协议层",
     "description": "在终端里和大模型对话。用 typing.Protocol 定义统一的 Provider 接口，把 OpenAI 与 Anthropic 两种完全不同的流式协议翻译成 3 种统一事件，界面只认这 3 种。",
     "insight": "把两家模型厂商的协议差异收在一层接口里，换模型不用改界面代码。",
     "tags": ["Python", "httpx 流式", "SSE 解析", "Textual", "pytest"],
