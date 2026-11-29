@@ -276,7 +276,7 @@ h2 { margin: 0 0 10px; font-size: clamp(27px, 3.4vw, 40px); line-height: 1.22; f
 .card-actions a:not(.btn), .project-commits, .sha { color: var(--accent); text-underline-offset: 3px }
 .project-card { padding: 0 }
 .project-content { padding: 17px 20px 14px }
-.project-commits { font-size: 13px }
+.project-commits { font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums }
 .project-metric {
   position: relative; overflow: hidden; z-index: 0;
   padding: 17px 20px;
@@ -651,11 +651,10 @@ main section > .wrap > h2::after, main .section-head h2::after { content: ""; po
 
 /* 版式变化：项目改为左右交错的横排；工程实践加时间线 */
 @media (min-width: 981px) {
-  #cards.g2 { grid-template-columns: minmax(0, 1fr); gap: 18px }
   #cards .project-card { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: stretch }
   #cards .project-card:nth-child(even) { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr) }
-  #cards .project-card:nth-child(even) .project-metric { order: 2 }
-  #cards .project-metric { display: flex; flex-direction: column; justify-content: center; min-height: 100% }
+  #cards .project-card:nth-child(even) .project-metric { order: 2; border-radius: 0 calc(var(--r) - 1px) calc(var(--r) - 1px) 0 }
+  #cards .project-metric { flex-direction: column; justify-content: center; border-radius: calc(var(--r) - 1px) 0 0 calc(var(--r) - 1px) }
   .practice-grid { position: relative; padding-top: 22px }
   .practice-grid::before { content: ""; position: absolute; top: 6px; left: 4%; right: 4%; height: 2px; background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3)); opacity: .5 }
   .practice-card { position: relative }
@@ -870,7 +869,7 @@ html[data-time="night"] .amb-ico { background: linear-gradient(135deg, #5b4f8f, 
 }
 
 /* 荣誉证书 */
-.sec-lead { color: var(--ink-2); max-width: 760px; margin: -4px 0 18px; line-height: 1.7 }
+.sec-lead { color: var(--ink-2); margin: -4px 0 18px; line-height: 1.7 }
 .cert-grid { columns: 4 230px; column-gap: 14px }
 .cert-grid.js-mason { columns: auto; display: flex; gap: 14px; align-items: flex-start }
 .cert-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column }

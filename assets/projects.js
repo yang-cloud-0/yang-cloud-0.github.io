@@ -17,7 +17,7 @@ const projects = [
       "unit": "结果正确率"
     },
     "source": "https://github.com/yang-cloud-0/nl2sql-shop-agent",
-    "commits": "22 次提交",
+    "commits": 22,
     "revision": "fd0704e",
     "details": [
       {
@@ -53,7 +53,7 @@ const projects = [
       "unit": "个 pytest 用例"
     },
     "source": "https://github.com/yang-cloud-0/mewcode",
-    "commits": "9 次提交",
+    "commits": 9,
     "revision": "33e00e5",
     "details": [
       {
@@ -85,7 +85,7 @@ const projects = [
       "unit": "类统一事件"
     },
     "source": "https://github.com/yang-cloud-0/llm-terminal-chat",
-    "commits": "9 次提交",
+    "commits": 9,
     "revision": "da26a44",
     "details": [
       {
@@ -117,7 +117,7 @@ const projects = [
       "unit": "个用例全绿 / 14 个测试类"
     },
     "source": "https://github.com/yang-cloud-0/it-ticket-agent",
-    "commits": "17 次提交",
+    "commits": 17,
     "revision": "e570151",
     "details": [
       {
@@ -153,7 +153,7 @@ const filters = [
 
 Vue.createApp({
   data() {
-    return { projects, filters, active: 'all' };
+    return { projects: [...projects].sort((a, b) => b.commits - a.commits), filters, active: 'all' };
   },
   methods: {
     matches(project) {

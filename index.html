@@ -24,7 +24,7 @@
   setInterval(function(){if(root.dataset.timeLock)return;var s=slot();if(root.dataset.time!==s)root.dataset.time=s;},60000);
 })();
 </script>
-<link rel="stylesheet" href="assets/style.css?v=54">
+<link rel="stylesheet" href="assets/style.css?v=55">
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
@@ -156,12 +156,12 @@
 <section id="projects"><div class="wrap">
   <div id="project-showcase" v-cloak>
     <div class="section-head">
-      <div><h2>核心项目</h2><p class="sub">前两个是核心项目：问数 Agent 用 40 题评测检查结果，编码 Agent 用离线测试和运行记录追踪每一次工具调用。后两个是配套和早期作品。</p></div>
+      <div><h2>核心项目</h2><p class="sub">按提交次数从多到少排列，点击提交次数可查看仓库记录。</p></div>
       <div class="filters" role="group" aria-label="按技术方向筛选项目">
         <button v-for="filter in filters" :key="filter.id" type="button" :aria-pressed="active === filter.id" @click="active = filter.id">{{ filter.label }}</button>
       </div>
     </div>
-    <div class="grid g2" id="cards">
+    <div class="grid" id="cards">
       <article v-for="project in projects" :key="project.id" v-show="matches(project)" class="card project-card">
         <div class="project-metric" :class="project.id">
           <div class="metric-value"><span>{{ project.metric.context }}</span><div><strong>{{ project.metric.value }}</strong> {{ project.metric.unit }}</div></div>
@@ -190,7 +190,7 @@
           </div>
         </div>
         <div class="project-content">
-          <div class="card-top"><span class="cat" :class="project.category">{{ project.label }}</span><a class="project-commits" :href="project.source + '/commits'" target="_blank" rel="noopener">{{ project.commits }}</a></div>
+          <div class="card-top"><span class="cat" :class="project.category">{{ project.label }}</span><a class="project-commits" :href="project.source + '/commits'" target="_blank" rel="noopener">{{ project.commits }} 次提交</a></div>
           <h3>{{ project.title }}</h3>
           <p class="one">{{ project.description }}</p>
           <p v-if="project.insight" class="insight"><b>AI 协作中我做的判断</b>{{ project.insight }}</p>
@@ -412,7 +412,7 @@
 
 <section id="honors"><div class="wrap">
   <h2>荣誉证书</h2>
-  <p class="sec-lead">本科连续三年获校级奖学金并两次获评三好学生；研一获 2025 级最高等级的硕士二等学业奖学金（综合排名年级第 4），并获蓝桥杯省赛二等奖与 ICICML 最佳海报奖。点开可看证书原件，身份证号等个人信息已打码。</p>
+  <p class="sec-lead">本科三年获校级奖学金、两次获评三好学生。研一获硕士学业奖学金（年级第 4）、蓝桥杯省赛二等奖和 ICICML 最佳海报奖。点击可看打码证书。</p>
   <div class="cert-grid">
     <button class="cert" type="button" data-src="assets/img/certs/icicml-2026.jpg"><img src="assets/img/certs/icicml-2026.jpg" alt="ICICML 2026 最佳海报展示奖证书" loading="lazy" width="372" height="562"><span class="cert-tag">研究生</span><b>ICICML 2026 最佳海报展示奖</b><small>Excellent Poster Presentation，论文《Partial Large-Kernel Features and Coordinate-Guided Dynamic Sampling for Thangka Object Detection》</small><em>2026.11 · 长沙</em></button>
     <button class="cert" type="button" data-src="assets/img/certs/lanqiao-2026.jpg"><img src="assets/img/certs/lanqiao-2026.jpg" alt="第十七届蓝桥杯 Python 研究生组 宁夏赛区二等奖证书" loading="lazy" width="635" height="908"><span class="cert-tag">研究生</span><b>第十七届蓝桥杯 Python 研究生组 宁夏赛区二等奖</b><small>全国大学生软件和信息技术大赛 · 软件赛</small><em>2026.05</em></button>
@@ -472,7 +472,7 @@
   <div class="dbody" id="demoBody"></div>
 </dialog>
 <script src="assets/vendor/vue.global.prod.js" defer></script>
-<script src="assets/projects.js?v=41" defer></script>
+<script src="assets/projects.js?v=42" defer></script>
 <script src="assets/practice.js?v=5" defer></script>
 <script src="assets/bg.js?v=47" defer></script>
 <script src="assets/edge.js?v=48" defer></script>
