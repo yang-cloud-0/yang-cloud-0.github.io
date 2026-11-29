@@ -24,7 +24,7 @@
   setInterval(function(){if(root.dataset.timeLock)return;var s=slot();if(root.dataset.time!==s)root.dataset.time=s;},60000);
 })();
 </script>
-<link rel="stylesheet" href="assets/style.css?v=55">
+<link rel="stylesheet" href="assets/style.css?v=56">
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
@@ -65,7 +65,7 @@
       <p class="aside-kicker">AI 时代的定位</p>
       <h3 id="aside-title">AI 负责快，<br>我负责对</h3>
       <ul>
-        <li><b>拆得开：</b>工单平台拆成 T1–T16 共 16 个任务，问数 Agent 分 22 次提交，每次只做一件事，能回到任一阶段。</li>
+        <li><b>拆得开：</b>工单平台拆成 T1–T16 共 16 个任务，问数 Agent 按召回、校验和执行拆分提交，能回到任一阶段。</li>
         <li><b>讲得清：</b>给仓库写 CLAUDE.md 规则：事务边界、一次只改一个接口并说明怎么验证、并发改动必须附测试。</li>
         <li><b>验得了：</b>“能跑”不算完成。Agent 项目全部能离线测试；问数 Agent 自建 40 题评测，逐题归类错因。</li>
         <li><b>判断准：</b>评测里纠错回边一次没触发，就如实写“不能说成纠错提升了正确率”；宁可分数难看，也不放宽判分。</li>
@@ -185,12 +185,15 @@
               <span style="--d:2s"><em>模型</em> 已修复，给出结论</span>
             </span>
           </div>
+          <div v-else-if="project.id === 'deepsearch'" class="metric-preview flow-preview">
+            <b>主 Agent</b><span aria-hidden="true">→</span><span>网络 / 数据库 / 知识库</span>
+          </div>
           <div v-else class="metric-preview flow-preview">
             <span>OpenAI / Anthropic</span><span aria-hidden="true">→</span><b>统一事件</b>
           </div>
         </div>
         <div class="project-content">
-          <div class="card-top"><span class="cat" :class="project.category">{{ project.label }}</span><a class="project-commits" :href="project.source + '/commits'" target="_blank" rel="noopener">{{ project.commits }} 次提交</a></div>
+          <div class="card-top"><span class="cat" :class="project.category">{{ project.label }}</span><a class="project-commits" :href="project.commitHistory || project.source + '/commits' + (project.development ? '/' + project.development : '')" target="_blank" rel="noopener">{{ project.commits }} {{ project.commitLabel || '次提交' }}</a></div>
           <h3>{{ project.title }}</h3>
           <p class="one">{{ project.description }}</p>
           <p v-if="project.insight" class="insight"><b>AI 协作中我做的判断</b>{{ project.insight }}</p>
@@ -198,8 +201,10 @@
             <span v-for="tag in project.tags.slice(0, 4)" :key="tag" class="tag">{{ tag }}</span>
           </div>
           <div class="card-actions">
-            <button type="button" class="btn demo" :data-demo="project.id">交互演示</button>
+            <button v-if="project.id !== 'deepsearch'" type="button" class="btn demo" :data-demo="project.id">交互演示</button>
             <a class="btn" :href="project.source" target="_blank" rel="noopener">源码</a>
+            <a v-if="project.development" class="btn" :href="project.source + '/tree/' + project.development" target="_blank" rel="noopener">开发分支</a>
+            <a v-if="project.upstreamPr" class="btn" :href="project.upstreamPr" target="_blank" rel="noopener">上游 PR</a>
           </div>
           <details class="project-details">
             <summary>技术细节</summary>
@@ -412,7 +417,7 @@
 
 <section id="honors"><div class="wrap">
   <h2>荣誉证书</h2>
-  <p class="sec-lead">本科三年获校级奖学金、两次获评三好学生。研一获硕士学业奖学金（年级第 4）、蓝桥杯省赛二等奖和 ICICML 最佳海报奖。点击可看打码证书。</p>
+  <p class="sec-lead">本科连续三年获校级奖学金并两次获评三好学生；研一获 2025 级最高等级的硕士二等学业奖学金（综合排名年级第 4），并获蓝桥杯省赛二等奖与 ICICML 最佳海报奖。点开可看证书原件，身份证号等个人信息已打码。</p>
   <div class="cert-grid">
     <button class="cert" type="button" data-src="assets/img/certs/icicml-2026.jpg"><img src="assets/img/certs/icicml-2026.jpg" alt="ICICML 2026 最佳海报展示奖证书" loading="lazy" width="372" height="562"><span class="cert-tag">研究生</span><b>ICICML 2026 最佳海报展示奖</b><small>Excellent Poster Presentation，论文《Partial Large-Kernel Features and Coordinate-Guided Dynamic Sampling for Thangka Object Detection》</small><em>2026.11 · 长沙</em></button>
     <button class="cert" type="button" data-src="assets/img/certs/lanqiao-2026.jpg"><img src="assets/img/certs/lanqiao-2026.jpg" alt="第十七届蓝桥杯 Python 研究生组 宁夏赛区二等奖证书" loading="lazy" width="635" height="908"><span class="cert-tag">研究生</span><b>第十七届蓝桥杯 Python 研究生组 宁夏赛区二等奖</b><small>全国大学生软件和信息技术大赛 · 软件赛</small><em>2026.05</em></button>
@@ -472,10 +477,10 @@
   <div class="dbody" id="demoBody"></div>
 </dialog>
 <script src="assets/vendor/vue.global.prod.js" defer></script>
-<script src="assets/projects.js?v=42" defer></script>
+<script src="assets/projects.js?v=43" defer></script>
 <script src="assets/practice.js?v=5" defer></script>
-<script src="assets/bg.js?v=47" defer></script>
-<script src="assets/edge.js?v=48" defer></script>
+<script src="assets/bg.js?v=48" defer></script>
+<script src="assets/edge.js?v=49" defer></script>
 <script src="assets/ambient.js?v=44" defer></script>
 <script src="assets/app.js?v=44" defer></script>
 <script src="assets/activity.js?v=3" defer></script>

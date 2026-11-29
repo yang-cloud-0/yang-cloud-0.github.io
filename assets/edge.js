@@ -7,7 +7,7 @@
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
   var ITEMS = [
-    { tag: '拆需求', text: '先定义问题再动手。问数 Agent 的问题是“模型直接写 SQL 会选错表、写错取值、算错口径”，于是拆成召回、裁剪、生成、校验、执行几步，分 22 次提交，每次只做一件事。工单平台同样拆成 T1–T16 共 16 个可验收任务，32 个测试用例全部通过。', link: '#projects', cta: '看工单平台', go: '#cards [data-demo="ticket"]', demo: '' },
+    { tag: '拆需求', text: '先定义问题再动手。问数 Agent 的问题是“模型直接写 SQL 会选错表、写错取值、算错口径”，于是拆成召回、裁剪、生成、校验、执行几步，每步单独验证。工单平台同样拆成 T1–T16 共 16 个可验收任务，32 个测试用例全部通过。', link: '#projects', cta: '看工单平台', go: '#cards [data-demo="ticket"]', demo: '' },
     { tag: '讲清楚给 AI', text: 'Claude Code 和 Codex 是我的主力开发方式。动手前先写清验收标准和边界，并把长期规则写进仓库的 CLAUDE.md：事务边界、不吞异常、一次只改一个接口并说明怎么验证、并发改动必须附测试。AI 负责快速出第一版，规则负责让它不越界。', link: '#games', cta: '看 AI 协作做的游戏', go: '#lightrope', demo: '' },
     { tag: '审读产出', text: 'AI 写的代码我要能讲清每一步。比如编码 Agent 的流式响应里，一个工具调用会被拆成很多 arguments 碎片，要按 index 分组拼回完整调用才能执行；问数 Agent 里被只读防护拦下的 SQL 直接拒绝，不交给模型去“修”，否则提示注入可以诱导它反复试探。', link: '#projects', cta: '回放工具调用', go: '#cards [data-demo="mewcode"]', demo: 'mewcode' },
     { tag: '测试与评测', text: '结论靠数据，不靠“看起来能跑”。问数 Agent 自建 40 道评测题，按结果集严格判分，正确 31 题（77.5%），9 道错题逐题归类错因；纠错回边一次没被触发，就如实写明，不说成“纠错提升了正确率”。编码 Agent 用脚本化假模型离线测试真实主循环。', link: '#projects', cta: '在浏览器里重跑评测', go: '#cards [data-demo="nl2sql"]', demo: 'nl2sql' },

@@ -869,6 +869,7 @@ html[data-time="night"] .amb-ico { background: linear-gradient(135deg, #5b4f8f, 
 }
 
 /* 荣誉证书 */
+@media (min-width: 1225px) { #honors > .wrap { width: min(100% - 64px, 1580px) } }
 .sec-lead { color: var(--ink-2); margin: -4px 0 18px; line-height: 1.7 }
 .cert-grid { columns: 4 230px; column-gap: 14px }
 .cert-grid.js-mason { columns: auto; display: flex; gap: 14px; align-items: flex-start }

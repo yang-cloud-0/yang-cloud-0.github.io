@@ -8,7 +8,7 @@ const projects = [
     "category": "ai",
     "categories": ["ai", "py"],
     "label": "核心项目 · AI Agent",
-    "description": "用自然语言问电商经营数据（如“华南大区 10 月的 GMV 是多少”），Agent 先召回元数据再生成 SQL、执行，并通过 SSE 推送每一步进度。",
+    "description": "参照开源课程的 shopkeeper-agent 设计重写。Agent 先召回元数据，再生成、校验和执行 SQL，通过 SSE 推送每步进度。",
     "insight": "AI 负责生成 SQL，我负责判断对错：自建 40 道评测题按结果集严格判分，9 道错题逐题归类（4 题漏指标条件、1 题去重口径错、4 题结果形式不同），据此决定下一步改哪里；纠错回边没被触发，就如实写明。",
     "tags": ["Python", "LangGraph", "FastAPI", "SSE", "MySQL", "Qdrant", "Elasticsearch", "sqlglot", "MCP"],
     "metric": {
@@ -17,8 +17,9 @@ const projects = [
       "unit": "结果正确率"
     },
     "source": "https://github.com/yang-cloud-0/nl2sql-shop-agent",
-    "commits": 22,
-    "revision": "fd0704e",
+    "development": "feat/metric-condition-check",
+    "commits": 27,
+    "revision": "1b309dc",
     "details": [
       {
         "label": "先检索后生成：",
@@ -35,6 +36,10 @@ const projects = [
       {
         "label": "评测：",
         "text": "自建 40 题评测集，qwen-plus 实测 SQL 可执行率 100%、结果正确率 75.0% / 77.5%（两版），本轮纠错未被触发。"
+      },
+      {
+        "label": "二次开发：",
+        "text": "校验指标条件时区分过滤、单独展示和否定条件。v2 的 40 条 SQL 离线回放拦下全部 4 道漏口径题，31 道正确题零误报。40 项测试通过，1 项外部依赖集成测试跳过。真实模型对照评测待完成。"
       }
     ]
   },
@@ -44,17 +49,18 @@ const projects = [
     "category": "ai",
     "categories": ["ai", "py"],
     "label": "核心项目 · 编码 Agent",
-    "description": "不用 Agent 框架，手写实现最小可用的终端编码 Agent：给一句任务，它自己读文件、写文件、搜代码、跑命令，一步步完成。学习型项目 v0.1。",
-    "insight": "天天用 Claude Code，就想弄清它内部怎么转：亲手实现“模型请求工具 → 执行 → 结果回到上下文”的循环，再给它加上步数上限、死循环检测和工作区边界。上下文压缩和评测集还没做，README 里如实列出。",
+    "description": "用 Python 手写终端编码 Agent 的工具循环。v0.2 开发分支增加上下文压缩、独立上下文的只读子 Agent，以及 10 道可自动判分的编码任务。",
+    "insight": "压缩旧工具输出时保留工具调用和结果的配对。子 Agent 的工具从注册入口限制为读文件和搜索。评测用未修改文件和参考解分别检查判分逻辑。",
     "tags": ["Python 标准库", "Function Calling", "ReAct", "pytest"],
     "metric": {
-      "context": "离线测试",
-      "value": "19",
-      "unit": "个 pytest 用例"
+      "context": "v0.2 开发分支",
+      "value": "10",
+      "unit": "道自动判分任务"
     },
     "source": "https://github.com/yang-cloud-0/mewcode",
-    "commits": 9,
-    "revision": "33e00e5",
+    "development": "feat/eval-compress-anthropic",
+    "commits": 14,
+    "revision": "85966d6",
     "details": [
       {
         "label": "",
@@ -66,7 +72,39 @@ const projects = [
       },
       {
         "label": "",
-        "text": "文件工具限制在工作区内，危险命令黑名单，非只读命令需人工确认；仓库含 19 个 pytest 用例。"
+        "text": "38 项离线测试通过。演示使用当前 Python 解释器并核对退出码与输出。真实模型评测待完成。"
+      }
+    ]
+  },
+  {
+    "id": "deepsearch",
+    "title": "深度研搜 · 多智能体报告",
+    "category": "ai",
+    "categories": ["ai", "py"],
+    "label": "课程项目二次开发",
+    "description": "基于 didilili 的深度研搜项目二次开发。主 Agent 调度网络、数据库和知识库助手，把证据整理为报告。",
+    "insight": "给数据库查询加只读约束、表名白名单和结果上限。用 20 道带标注的题和本地工具桩测路由，记录命中、覆盖、多派与漏派。",
+    "tags": ["Python", "LangGraph", "Deep Agents", "sqlglot"],
+    "metric": {
+      "context": "子智能体路由",
+      "value": "20",
+      "unit": "道评测题"
+    },
+    "source": "https://github.com/yang-cloud-0/deepsearch-agents",
+    "development": "feat/guardrails-eval",
+    "commitHistory": "https://github.com/yang-cloud-0/deepsearch-agents/compare/main...feat/guardrails-eval",
+    "upstreamPr": "https://github.com/didilili/deepsearch-agents/pull/3",
+    "commits": 6,
+    "commitLabel": "次二开提交",
+    "revision": "ee63a11",
+    "details": [
+      {
+        "label": "路由评测：",
+        "text": "每题有执行时限。报告记录错误类别和有效性。31 项离线测试通过，真实模型路由跑分待完成。"
+      },
+      {
+        "label": "开源贡献：",
+        "text": "向上游提交研究报告证据核查技能，为关键结论整理证据表，标明缺失出处与分歧。技能加载和只读权限已通过离线测试，PR 待审阅。"
       }
     ]
   },

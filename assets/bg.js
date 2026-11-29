@@ -618,43 +618,64 @@
   /* ================= 点击：扩散去噪成一句能力短语 ================= */
   var sampler = document.createElement('canvas'), sctx = sampler.getContext('2d');
   function textPoints(s) {
-    var fs = W < 420 ? Math.max(17, Math.min(22, (W - 30) / (s.length * 1.05))) : W < 780 ? 22 : 28;
-    sctx.font = '800 ' + fs + 'px "PingFang SC", "Microsoft YaHei", sans-serif';
+    var fs = W < 780 ? 22 : 28;
+    var family = ' "PingFang SC", "Microsoft YaHei", sans-serif';
+    sctx.font = '800 ' + fs + 'px' + family;
+    fs = Math.min(fs, Math.floor(fs * (W - 44) / sctx.measureText(s).width));
+    var font = '800 ' + fs + 'px' + family;
+    sctx.font = font;
     var w = Math.ceil(sctx.measureText(s).width) + 8, h = fs + 10;
     sampler.width = w; sampler.height = h;
-    sctx.font = '800 ' + fs + 'px "PingFang SC", "Microsoft YaHei", sans-serif'; sctx.textBaseline = 'middle'; sctx.fillStyle = '#000';
+    sctx.font = font; sctx.textBaseline = 'middle'; sctx.fillStyle = '#000';
     sctx.fillText(s, 4, h / 2);
     var data = sctx.getImageData(0, 0, w, h).data, out = [], step = 2;
     for (var y = 0; y < h; y += step) for (var x = 0; x < w; x += step) if (data[(y * w + x) * 4 + 3] > 140) out.push([x - w / 2, y - h / 2]);
     while (out.length > 520) out.splice(Math.floor(Math.random() * out.length), 1);
-    return { pts: out, w: w };
+    return { pts: out, w: w, h: h, font: font };
   }
   function gauss() { return (Math.random() + Math.random() + Math.random() - 1.5) * 1.4; }
   function spawnDenoise(x, y) {
     var phrase = nextClick(), tp = textPoints(phrase);
-    var cx = Math.max(tp.w / 2 + 10, Math.min(W - tp.w / 2 - 10, x)), cy = Math.max(70, y - 10);
+    var cx = Math.max(tp.w / 2 + 16, Math.min(W - tp.w / 2 - 16, x)), cy = Math.max(92, Math.min(H - 50, y - 10));
     var ps = tp.pts.map(function (p) { return { tx: cx + p[0], ty: cy + p[1], nx: cx + gauss() * 120, ny: cy + gauss() * 70, j: Math.random() * 6.283 }; });
-    dens.push({ ps: ps, born: performance.now(), hue: Math.random() * 360, cx: cx, cy: cy, w: tp.w });
-    if (dens.length > 2) dens.shift();
+    dens = [{ ps: ps, born: performance.now(), hue: Math.random() * 360, cx: cx, cy: cy, w: tp.w, h: tp.h, font: tp.font, phrase: phrase }];
   }
   function drawDenoise(now) {
     var dk = isDark();
     for (var i = dens.length - 1; i >= 0; i--) {
       var D = dens[i], el = (now - D.born) / 1000;
       if (el > 4.2) { dens.splice(i, 1); continue; }
-      var k = Math.min(1, el / 1.6), e = 1 - Math.pow(1 - k, 3);      // 去噪进度
+      var k = Math.min(1, el / 0.9), e = 1 - Math.pow(1 - k, 3);
       var alpha = el < 3.2 ? 1 : 1 - (el - 3.2);
       var resid = (1 - e) * 1;
-      for (var j = 0; j < D.ps.length; j++) {
+      var solid = Math.max(0, Math.min(1, (el - 0.55) / 0.35));
+      for (var j = 0; solid < 1 && j < D.ps.length; j++) {
         var p = D.ps[j], x = p.nx + (p.tx - p.nx) * e + Math.sin(now / 90 + p.j) * 6 * resid, y = p.ny + (p.ty - p.ny) * e + Math.cos(now / 110 + p.j) * 6 * resid;
         if (el > 3.2) y -= (el - 3.2) * 18;
-        ctx.fillStyle = hsl(D.hue + (p.tx - D.cx) * 0.6, 85, dk ? 70 : 46, alpha * (0.45 + 0.55 * e));
+        ctx.fillStyle = hsl(D.hue + (p.tx - D.cx) * 0.6, 85, dk ? 70 : 46, (1 - solid) * (0.45 + 0.55 * e));
         ctx.fillRect(x - 1, y - 1, 2.1, 2.1);
       }
-      var step = Math.round(1000 * (1 - e));
+      if (solid > 0) {
+        var cy = D.cy - Math.max(0, el - 3.2) * 12;
+        ctx.save();
+        ctx.globalAlpha = solid * alpha;
+        ctx.beginPath();
+        ctx.roundRect(D.cx - D.w / 2 - 8, cy - D.h / 2 - 4, D.w + 16, D.h + 8, 12);
+        ctx.fillStyle = dk ? '#162a29' : '#fffdf7';
+        ctx.fill();
+        ctx.strokeStyle = dk ? '#608d85' : '#a9c3b8';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.font = D.font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = dk ? '#e7fff4' : '#16352d';
+        ctx.fillText(D.phrase, D.cx, cy);
+        ctx.restore();
+      }
       ctx.font = '600 11px ui-monospace, Consolas, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-      ctx.fillStyle = hsl(D.hue, 60, dk ? 75 : 40, alpha * 0.85);
-      ctx.fillText(step > 0 ? 'denoising  t = ' + step + ' → 0' : 'x₀  ·  去噪完成', D.cx, D.cy + 26);
+      if (solid < 1) {
+        ctx.fillStyle = hsl(D.hue, 60, dk ? 75 : 30, (1 - solid) * 0.9);
+        ctx.fillText('去噪中 · ' + Math.round(e * 100) + '%', D.cx, D.cy + 26);
+      }
     }
   }
 
@@ -792,6 +813,7 @@
   }, { passive: true });
   document.addEventListener('pointerleave', function () { mouse.active = false; });
   window.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
     ripples.push({ x: e.clientX, y: e.clientY, rad: 6, a: 0.9 });
     var tgt = e.target;
     if (isBgEl(tgt) && !(tgt.closest && tgt.closest('dialog,.amb,.game-dock'))) spawnDenoise(e.clientX, e.clientY);
