@@ -1,64 +1,7 @@
 (() => {
-  /* 荣誉证书按行优先排布，论文示意图用独立网格保持图形和文字的比例。 */
+  /* 荣誉证书按行优先排布，重要证书在前。 */
   const grid = document.querySelector('.cert-grid');
-  const papers = document.querySelector('#papers');
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const PREFER = ['ReAct', 'RAG', 'Transformer', 'LoRA', 'CLIP', 'ViT', 'MoE', 'GPT-3', 'BERT', 'ResNet', 'DDPM', 'GAN'];
-  let raf = 0, last = '';
-
-  const order = () => {
-    const P = window.PaperViz; if (!P) return [];
-    const names = Array.from({ length: P.count }, (_, i) => P.info(i).name);
-    const first = PREFER.map(n => names.indexOf(n)).filter(i => i >= 0);
-    return first.concat(names.map((_, i) => i).filter(i => !first.includes(i)));
-  };
-
-  const paperCard = (i) => {
-    const info = window.PaperViz.info(i);
-    const card = document.createElement('article');
-    card.className = 'paper-card';
-    card.innerHTML = '<header><h4></h4><span></span></header><canvas width="360" height="230" aria-hidden="true"></canvas><p></p><footer></footer>';
-    card.querySelector('h4').textContent = info.name;
-    card.querySelector('header span').textContent = info.venue;
-    card.querySelector('p').textContent = info.gist;
-    card.dataset.paper = i;
-    const footer = card.querySelector('footer');
-    if (info.source) {
-      const link = document.createElement('a');
-      link.href = info.source;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.textContent = info.title;
-      footer.appendChild(link);
-    } else {
-      footer.textContent = info.title;
-    }
-    return card;
-  };
-
-  /* 每帧只画出现在视口附近的论文卡；整个栏目不在视口时停掉动画 */
-  const near = el => { const r = el.getBoundingClientRect(); return r.bottom > -80 && r.top < innerHeight + 80; };
-  const paint = (now) => {
-    raf = 0;
-    if (document.hidden || !near(papers)) return;
-    let visible = false;
-    const dpr = Math.min(2, devicePixelRatio || 1);
-    papers.querySelectorAll('.paper-card canvas').forEach(cv => {
-      const bounds = cv.getBoundingClientRect();
-      if (!bounds.width || bounds.bottom < -80 || bounds.top > innerHeight + 80) return;
-      visible = true;
-      const w = Math.round(bounds.width * dpr), h = Math.round(bounds.height * dpr);
-      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-      const c = cv.getContext('2d');
-      c.setTransform(1, 0, 0, 1, 0, 0);
-      c.clearRect(0, 0, w, h);
-      const scale = Math.min(w / 360, h / 230);
-      c.setTransform(scale, 0, 0, scale, (w - 360 * scale) / 2, (h - 230 * scale) / 2);
-      window.PaperViz.render(c, Number(cv.closest('.paper-card').dataset.paper), reduceMotion.matches ? 0 : now / 1000 * 0.55);
-    });
-    if (visible && !reduceMotion.matches) raf = requestAnimationFrame(paint);
-  };
-  const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  let last = '';
 
   const layout = (force) => {
     if (!grid) return;
@@ -81,19 +24,6 @@
     layout(true);
     addEventListener('load', () => layout(true));
     addEventListener('resize', () => { clearTimeout(layout.t); layout.t = setTimeout(() => layout(false), 150); });
-  }
-  if (papers && window.PaperViz) {
-    const queue = order();
-    document.querySelector('#paper-featured').append(...queue.slice(0, 4).map(paperCard));
-    document.querySelector('#paper-more').append(...queue.slice(4).map(paperCard));
-    papers.hidden = false;
-    papers.querySelector('details').addEventListener('toggle', kick);
-    reduceMotion.addEventListener('change', kick);
-    addEventListener('resize', kick);
-    document.addEventListener('visibilitychange', kick);
-    addEventListener('scroll', kick, { passive: true });
-    new MutationObserver(() => kick()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    kick();
   }
 
   const dlg = document.querySelector('.cert-view');

@@ -8,7 +8,7 @@
   'use strict';
   var reduce = matchMedia('(prefers-reduced-motion: reduce)');
   var canvas = document.getElementById('bgfx');
-  if (!canvas || !canvas.getContext) return;
+  if (!canvas || !canvas.getContext || reduce.matches) return;
   var ctx = canvas.getContext('2d');
   var dpr = Math.min(2, window.devicePixelRatio || 1);
   var W = 0, H = 0, pts = [], rain = [], ripples = [];
@@ -440,18 +440,8 @@
       ctx.fillStyle = C(0, 3); ctx.beginPath(); ctx.arc(cx, cy, 3, 0, 6.283); ctx.fill(); txt('点提示', 186, 60, 10, 1.4); txt('SA-1B · 逾 10 亿掩码', 300, 196, 9, 1.3);
     } },
   ];
-  /* 供其他模块（荣誉证书栏的论文速览卡片）复用这些示意图：临时把画笔换成目标画布 */
-  window.PaperViz = {
-    count: SPECS.length,
-    info: function (i) { var s = SPECS[i]; return { venue: s.venue, title: s.title, name: s.name, gist: s.gist, source: s.source }; },
-    render: function (c2, i, t) {
-      var main = ctx, sI = ink, sA = inkA, sH = hueS, dk = isDark();
-      ctx = c2; ink = dk ? '232,242,242' : '29,45,54'; inkA = 0.72; hueS = seasonHue() + 40;
-      try { SPECS[i].draw(t); } finally { ctx = main; ink = sI; inkA = sA; hueS = sH; }
-    }
-  };
-  var spec = { i: Math.floor(Math.random() * SPECS.length), start: 0, x: 0, y: 0, sc: 1, leaving: 0 };
-  var SPEC_MS = 10000, SPEC_FADE = 500, SPEC_W = 384, SPEC_H = 311;
+  var spec = { i: Math.floor(Math.random() * SPECS.length), start: 0, x: 0, y: 0, sc: 1, moved: 0, leaving: 0 };
+  var SPEC_MS = 7000, SPEC_FADE = 450, SPEC_W = 384, SPEC_H = 311;
   /* 判断屏幕上某点是不是“空背景”：透明底、没有直接文字的容器 */
   var bgCache = null;
   function isBgEl(el) {
@@ -477,26 +467,37 @@
     }
     return good / n;
   }
-  /* 每次换图都找当前屏幕上最空的一块地方放，尽量不压住正文 */
-  function placeSpec() {
-    var sc = W < 780 ? Math.min(0.78, (W - 24) / SPEC_W) : W < 1200 ? 0.85 : W < 1700 ? 0.96 : 1.08;
-    spec.sc = sc;
-    var w = SPEC_W * sc, h = SPEC_H * sc, best = -1, bx = 16, by = H - h - 20;
+  /* 在足够空的区域轮换位置，空间不够时优先保证正文可读。 */
+  function placeSpec(move) {
+    var preferred = W < 780 ? Math.min(0.72, (W - 24) / SPEC_W) : W < 1200 ? 0.82 : W < 1700 ? 0.92 : 1;
+    var candidates = [];
     bgCache = new Map();
-    var xs = W < 780 ? [12] : [16, W * 0.25 - w / 2, W * 0.5 - w / 2, W * 0.75 - w / 2, W - w - 16];
-    var ys = [80, H * 0.3, H * 0.5 - h / 2, H * 0.62, H - h - 20];
-    xs.forEach(function (x) { ys.forEach(function (y) {
-      x = Math.max(8, Math.min(W - w - 8, x)); y = Math.max(76, Math.min(H - h - 16, y));
-      var sc2 = emptiness(x, y, w, h);
-      if (sc2 > best) { best = sc2; bx = x; by = y; }
-    }); });
+    for (var sc of [preferred, preferred * 0.88]) {
+      var w = SPEC_W * sc, h = SPEC_H * sc;
+      if (W < w + 24 || H < h + 96) continue;
+      for (var col = 0; col <= 4; col++) for (var row = 0; row <= 3; row++) {
+        var x = 12 + (W - w - 24) * col / 4;
+        var y = 76 + (H - h - 92) * row / 3;
+        var clear = emptiness(x, y, w, h);
+        if (clear < 0.93) continue;
+        var distance = Math.hypot(x + w / 2 - spec.x - SPEC_W * spec.sc / 2,
+          y + h / 2 - spec.y - SPEC_H * spec.sc / 2);
+        candidates.push({ x: x, y: y, sc: sc, score: clear + sc * 0.12 + (move ? Math.min(distance / 500, 1) * 0.08 : 0) });
+      }
+    }
     bgCache = null;
-    spec.x = bx; spec.y = by; spec.ok = best >= 0.85;   // 找不到足够空的位置就先不显示，等滚动后再找
+    candidates.sort(function (a, b) { return b.score - a.score; });
+    var next = candidates[0];
+    spec.ok = Boolean(next);
+    if (next) { spec.x = next.x; spec.y = next.y; spec.sc = next.sc; }
   }
   var scrollT = 0;
   window.addEventListener('scroll', function () {
     clearTimeout(scrollT);
-    scrollT = setTimeout(function () { if (!spec.leaving) spec.leaving = performance.now(); }, 500);
+    scrollT = setTimeout(function () {
+      if (spec.ok && emptiness(spec.x, spec.y, SPEC_W * spec.sc, SPEC_H * spec.sc) >= 0.93) return;
+      if (!spec.leaving) spec.leaving = performance.now();
+    }, 200);
   }, { passive: true });
   function drawSpecSummary(text) {
     ctx.font = '600 12px system-ui, "Microsoft YaHei", sans-serif';
@@ -515,13 +516,21 @@
   function drawSpec(now) {
     if (!spec.start) spec.start = now;
     var el = now - spec.start;
-    if (el > SPEC_MS) { spec.i = (spec.i + 1) % SPECS.length; spec.start = now; el = 0; placeSpec(); }
+    if (el >= SPEC_MS) {
+      var advances = Math.floor(el / SPEC_MS);
+      spec.i = (spec.i + advances) % SPECS.length;
+      spec.start += advances * SPEC_MS;
+      el = now - spec.start;
+      spec.leaving = 0;
+      placeSpec(true);
+    }
     var fade = Math.min(1, el / SPEC_FADE, (SPEC_MS - el) / SPEC_FADE);
     if (spec.leaving) {   // 滚动后换个空位置：先淡出再淡入
-      var lv = 1 - (now - spec.leaving) / 450;
-      if (lv <= 0) { spec.leaving = 0; placeSpec(); spec.start = now - 200; return; }
+      var lv = 1 - (now - spec.leaving) / SPEC_FADE;
+      if (lv <= 0) { spec.leaving = 0; placeSpec(false); spec.moved = now; return; }
       fade = Math.min(fade, lv);
     }
+    if (spec.moved) fade = Math.min(fade, (now - spec.moved) / SPEC_FADE);
     if (fade <= 0 || !spec.ok) return;
     var dk = isDark(), sp = SPECS[spec.i], t = now / 1000;
     ink = dk ? '232,242,242' : '29,45,54'; inkA = 0.55; hueS = seasonHue() + 40;
@@ -885,7 +894,6 @@
     draw(now);
   }
 
-  if (reduce.matches) return;
   window.addEventListener('resize', resize, { passive: true });
   window.addEventListener('scroll', function () { scrollY = window.scrollY || 0; }, { passive: true });
   window.addEventListener('pointermove', function (e) {
