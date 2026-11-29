@@ -24,7 +24,7 @@
   setInterval(function(){if(root.dataset.timeLock)return;var s=slot();if(root.dataset.time!==s)root.dataset.time=s;},60000);
 })();
 </script>
-<link rel="stylesheet" href="assets/style.css?v=59">
+<link rel="stylesheet" href="assets/style.css?v=60">
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
@@ -32,7 +32,10 @@
 <a class="skip" href="#projects">跳到核心项目</a>
 <div id="progress" aria-hidden="true"></div>
 <nav aria-label="站内导航"><div class="wrap">
-  <a class="brand" href="#top"><span class="seal" aria-hidden="true">郭</span>郭朝阳</a>
+  <div class="nav-identity">
+    <a class="brand" href="#top"><img class="brand-avatar" src="assets/img/github-avatar.webp" width="34" height="34" alt="">郭朝阳</a>
+    <a class="nav-gitee" href="https://gitee.com/sky_gcy" target="_blank" rel="noopener">Gitee</a>
+  </div>
   <div class="links"><a href="#edge">AI 协作</a><a href="#projects">核心项目</a><a href="#practice">早期练习</a><a href="#games">游戏作品</a><a href="#about">教育技能</a><a href="#honors">荣誉证书</a><a href="#contact">联系</a></div>
   <button id="themeBtn" type="button" aria-label="深色模式" aria-pressed="false" title="切换深浅色">◐</button>
 </div></nav>
