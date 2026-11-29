@@ -581,3 +581,113 @@ html{background:radial-gradient(ellipse 92% 70% at 12% 0%,var(--sky-a,transparen
   transition:background 9s linear}
 #sky{display:none}
 @media (prefers-reduced-motion: reduce){html{transition:none}}
+
+/* ===================== v40：AI 能力区 / 多彩点缀 / 截图条 / 版式变化 ===================== */
+:root { --c1: #0f8a63; --c2: #2f6fd6; --c3: #8a4fd8; --c4: #d9822b; --c5: #d64f7a; --c6: #1aa3a8 }
+:root[data-theme="dark"] { --c1: #6fe0ad; --c2: #8ab8ff; --c3: #c9a2ff; --c4: #ffc27a; --c5: #ff9cbc; --c6: #7fe3e6 }
+.grad { background: linear-gradient(92deg, var(--c1), var(--c6) 55%, var(--c2)); -webkit-background-clip: text; background-clip: text; color: transparent }
+.grad2 { background: linear-gradient(92deg, var(--c3), var(--c5) 55%, var(--c4)); -webkit-background-clip: text; background-clip: text; color: transparent }
+main section > .wrap > h2, main .section-head h2 { position: relative; display: inline-block }
+main section > .wrap > h2::after, main .section-head h2::after { content: ""; position: absolute; left: 0; bottom: -6px; width: 56px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3), var(--c5)); background-size: 300% 100%; animation: hue-run 8s linear infinite }
+@keyframes hue-run { to { background-position: 300% 0 } }
+
+#edge { padding: 64px 0 46px; position: relative }
+.edge-head { max-width: 860px }
+.edge-kicker { margin: 0 0 10px; font: 700 13px/1 var(--mono); letter-spacing: .12em; color: var(--c3) }
+#edge h2 { font-size: clamp(30px, 4.2vw, 52px); line-height: 1.16 }
+#edge h2::after { display: none }
+.edge-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 26px; margin-top: 26px; align-items: stretch }
+.edge-term { display: flex; flex-direction: column; min-height: 300px; border-radius: 18px; background: var(--term); color: var(--term-ink); box-shadow: 0 24px 60px rgba(10, 30, 40, .22), inset 0 0 0 1px rgba(255,255,255,.06); overflow: hidden; position: relative }
+.edge-term::before { content: ""; position: absolute; inset: -1px; border-radius: 19px; padding: 1px; background: linear-gradient(130deg, var(--c1), var(--c2), var(--c3), var(--c5), var(--c4)); background-size: 300% 300%; animation: hue-run 10s linear infinite; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; opacity: .8 }
+.edge-term-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,.08); font: 12.5px var(--mono); color: var(--term-dim) }
+.edge-term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff6b6b }
+.edge-term-bar i:nth-child(2) { background: #ffc145 } .edge-term-bar i:nth-child(3) { background: #3fd68a }
+.edge-term-bar span { margin-left: 8px } .edge-term-bar b { margin-left: auto; color: #7fe3e6; font-weight: 600 }
+.edge-term-body { flex: 1; padding: 18px 20px 6px; font-size: 16.5px; line-height: 1.85 }
+.edge-line { margin: 0 0 6px; font: 13px var(--mono); color: var(--term-dim) }
+.edge-prompt { color: #c9a2ff } .edge-tag { color: #ffc27a; font-family: inherit }
+.edge-text { margin: 0; text-wrap: pretty }
+.edge-text .tk { animation: tk-in .35s ease-out both }
+@keyframes tk-in { from { opacity: 0; filter: blur(3px); color: #7fe3e6 } to { opacity: 1; filter: none } }
+.edge-caret { display: inline-block; width: .55em; height: 1.1em; margin-left: 2px; vertical-align: -.18em; background: #6fe0ad; animation: caret 1s steps(1) infinite }
+@keyframes caret { 50% { opacity: 0 } }
+.edge-cta { display: inline-block; margin-top: 12px; color: #8ab8ff; font-weight: 700; text-decoration: none; animation: tk-in .5s both }
+.edge-cta:hover { text-decoration: underline }
+.edge-term-foot { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-top: 1px solid rgba(255,255,255,.08); font: 12px var(--mono); color: var(--term-dim) }
+.edge-term-foot button { border: 1px solid rgba(255,255,255,.18); background: transparent; color: var(--term-ink); border-radius: 8px; padding: 5px 10px; font: inherit; cursor: pointer }
+.edge-term-foot button:hover { border-color: #6fe0ad; color: #6fe0ad }
+
+.edge-flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; position: relative }
+.edge-flow::before { content: ""; position: absolute; left: 27px; top: 22px; bottom: 22px; width: 2px; background: linear-gradient(var(--c1), var(--c2), var(--c3), var(--c5), var(--c4)); opacity: .45 }
+.edge-flow button { position: relative; width: 100%; display: grid; grid-template-columns: 56px 1fr; grid-template-rows: auto auto; align-items: center; text-align: left; padding: 12px 16px 12px 0; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(6px); color: var(--ink); cursor: pointer; transition: transform .25s, border-color .25s, box-shadow .25s }
+.edge-flow button em { grid-row: 1 / 3; justify-self: center; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font: 700 12px var(--mono); font-style: normal; background: var(--paper); border: 2px solid var(--fc, var(--c1)); color: var(--fc, var(--c1)); z-index: 1; transition: background .25s, color .25s }
+.edge-flow li:nth-child(1) { --fc: var(--c1) } .edge-flow li:nth-child(2) { --fc: var(--c2) } .edge-flow li:nth-child(3) { --fc: var(--c3) } .edge-flow li:nth-child(4) { --fc: var(--c5) } .edge-flow li:nth-child(5) { --fc: var(--c4) }
+.edge-flow strong { font-size: 16px } .edge-flow span { color: var(--ink-3); font-size: 13px }
+.edge-flow button:hover { transform: translateX(4px); border-color: var(--fc) }
+.edge-flow button.on { border-color: var(--fc); box-shadow: 0 10px 30px color-mix(in srgb, var(--fc) 26%, transparent); transform: translateX(8px) }
+.edge-flow button.on em, .edge-flow button.done em { background: var(--fc); color: var(--paper) }
+.edge-flow button.on em { animation: pulse-dot 1.4s ease-out infinite }
+@keyframes pulse-dot { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--fc) 55%, transparent) } 100% { box-shadow: 0 0 0 12px transparent } }
+
+.edge-ticker { margin-top: 30px; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent) }
+.edge-ticker-track { display: flex; gap: 12px; width: max-content; animation: ticker 42s linear infinite }
+.edge-ticker:hover .edge-ticker-track { animation-play-state: paused }
+.edge-ticker span { padding: 7px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 650; white-space: nowrap; border: 1px solid currentColor; background: color-mix(in srgb, currentColor 8%, transparent) }
+.edge-ticker .c0 { color: var(--c1) } .edge-ticker .c1 { color: var(--c2) } .edge-ticker .c2 { color: var(--c3) } .edge-ticker .c3 { color: var(--c4) } .edge-ticker .c4 { color: var(--c5) } .edge-ticker .c5 { color: var(--c6) }
+@keyframes ticker { to { transform: translateX(-50%) } }
+
+/* 光绳守夜人：手机框视频 + 横向截图条 */
+.lr-show { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; align-items: start; min-width: 0 }
+.phone { position: relative; margin: 0; padding: 8px; border-radius: 28px; background: linear-gradient(160deg, #20262f, #0c0f14); box-shadow: 0 24px 50px rgba(0,0,0,.28), inset 0 0 0 1px rgba(255,255,255,.08) }
+.phone video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 21px; background: #0b0f1c; object-fit: cover; cursor: pointer }
+.phone figcaption { margin: 8px 4px 2px; color: #b9c3d6; font-size: 11.5px; line-height: 1.45; text-align: center }
+.phone-play { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); padding: 9px 14px; border: 0; border-radius: 999px; background: rgba(255, 214, 130, .95); color: #2a1d05; font-weight: 800; font-size: 13px; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: opacity .3s }
+.phone-play.hide { opacity: 0; pointer-events: none }
+.phone:hover .phone-play.hide { opacity: .85; pointer-events: auto }
+.shots.strip { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: thin }
+.shots.strip button { position: relative; flex: 0 0 156px; aspect-ratio: 9 / 16; scroll-snap-align: start; border-radius: 14px }
+.shots.strip button span { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 8px 8px; background: linear-gradient(transparent, rgba(5, 8, 20, .82)); color: #fff; font-size: 12px; font-weight: 650; text-align: left }
+.shots.strip button:hover { box-shadow: 0 12px 28px rgba(0,0,0,.25) }
+
+/* 版式变化：项目改为左右交错的横排；工程实践加时间线 */
+@media (min-width: 981px) {
+  #cards.g2 { grid-template-columns: minmax(0, 1fr); gap: 18px }
+  #cards .project-card { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: stretch }
+  #cards .project-card:nth-child(even) { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr) }
+  #cards .project-card:nth-child(even) .project-metric { order: 2 }
+  #cards .project-metric { display: flex; flex-direction: column; justify-content: center; min-height: 100% }
+  .practice-grid { position: relative; padding-top: 22px }
+  .practice-grid::before { content: ""; position: absolute; top: 6px; left: 4%; right: 4%; height: 2px; background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3)); opacity: .5 }
+  .practice-card { position: relative }
+  .practice-card::before { content: ""; position: absolute; top: -22px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--paper); border: 3px solid var(--c2) }
+  .practice-card:nth-child(1)::before { border-color: var(--c1) } .practice-card:nth-child(3)::before { border-color: var(--c3) }
+}
+.project-card, .practice-card, .card { transition: transform .3s, box-shadow .3s, border-color .3s }
+.project-card:hover, .practice-card:hover { transform: translateY(-3px); box-shadow: 0 22px 50px rgba(20, 40, 60, .14) }
+.stats dd { background: linear-gradient(92deg, var(--c1), var(--c2), var(--c3)); -webkit-background-clip: text; background-clip: text; color: transparent }
+
+/* 滚动显现 */
+.rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease }
+.rv.in { opacity: 1; transform: none }
+
+@media (max-width: 980px) {
+  .edge-grid { grid-template-columns: minmax(0, 1fr) }
+  .lr-show { grid-template-columns: minmax(0, 1fr) }
+  .phone { max-width: 260px }
+}
+@media (max-width: 620px) {
+  #edge { padding: 40px 0 30px }
+  .edge-term-body { font-size: 15px; padding: 14px 14px 4px }
+  .shots.strip button { flex-basis: 132px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .edge-ticker-track, .edge-text .tk, .edge-caret, main section > .wrap > h2::after, .edge-term::before { animation: none }
+  .rv { opacity: 1; transform: none }
+}
+.insight { margin: 10px 0 12px; padding: 10px 12px; border-left: 3px solid var(--c3); border-radius: 0 10px 10px 0; background: color-mix(in srgb, var(--c3) 7%, transparent); color: var(--ink-2); font-size: 14px; line-height: 1.65 }
+.insight b { display: block; margin-bottom: 2px; color: var(--c3); font-size: 12.5px; letter-spacing: .04em }
+#lightrope .game { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) }
+@media (max-width: 980px) { #lightrope .game { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 620px) {
+  .edge-flow button:hover, .edge-flow button.on { transform: none }
+}

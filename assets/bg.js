@@ -8,7 +8,7 @@
   var dpr = Math.min(2, window.devicePixelRatio || 1);
   var W = 0, H = 0, pts = [], rain = [], ripples = [];
   var mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999, active: false };
-  var lastDraw = 0, raf = 0, scrollY = 0;
+  var lastDraw = 0, raf = 0, scrollY = 0, sparks = [], floats = [], streaks = [], nextStreak = 0, lastMove = 0;
 
   /* 文字雨文案：全部为真实技术动作与项目事实，无占位乱码 */
   var WORDS = [
@@ -39,7 +39,10 @@
     '日志表可追溯',
     '接口按角色校验'
   ];
+  /* AI 时代能力短语：更醒目，点击时从点击处浮起 */
+  var ABIL = ['需求拆成验收条目', '审读 AI 生成的代码', '用测试证明可用', '端到端交付上线', '手写 Agent 工具循环', '统一流式事件', '评测驱动迭代', 'README 可交接', '定位到表和接口', '并发一致性兜底'];
   var COLORS = ['18,96,69', '37,73,108', '75,57,107', '101,73,31'];
+  function hsl(h, s, l, a) { return 'hsla(' + (h % 360).toFixed(0) + ',' + s + '%,' + l + '%,' + a + ')'; }
 
   /* 随本地时段（html[data-time]）切换的色板：清晨暖、白天墨绿、黄昏橙、夜晚蓝 */
   function timeKey() {
@@ -99,7 +102,7 @@
 
   function buildRain() {
     rain = [];
-    if (W < 780) return;                 // 小屏不铺文字雨，保证性能与干净
+    if (W < 780) return;                 // 小屏不铺文字雨，避免压住正文
     var RCOL = rainColors();
     var sm = speedMul();
     var colW = W < 1100 ? 140 : 168;
@@ -107,14 +110,17 @@
     for (var i = 0; i < cols; i++) {
       var items = [];
       var y0 = Math.random() * (H + 200) - 100;   // 初始铺满整屏，避免开场空白
-      for (var k = 0; k < 6; k++) {
-        items.push({ t: WORDS[(i * 5 + k * 3) % WORDS.length], y: y0 + k * 38 });
+      var nk = W < 780 ? 3 : 6;
+      for (var k = 0; k < nk; k++) {
+        var ab = (i + k) % 4 === 1;
+        items.push({ t: ab ? ABIL[(i * 3 + k) % ABIL.length] : WORDS[(i * 5 + k * 3) % WORDS.length], y: y0 + k * (W < 780 ? 90 : 40), ab: ab });
       }
       rain.push({
         x: i * colW + 14 + Math.random() * 18,
         items: items,
         speed: (0.35 + Math.random() * 0.55) * sm,
-        color: RCOL[i % RCOL.length]
+        color: RCOL[i % RCOL.length],
+        hue: (i * 57) % 360
       });
     }
   }
@@ -155,13 +161,44 @@
     ctx.fillStyle = gg;
     ctx.fillRect(0, 0, W, H);
 
+    /* ---- 极光色块：三团色光缓慢漂移，色相随时间连续变化 ---- */
+    var dk = isDark(), base = { dawn: 20, day: 150, dusk: 15, night: 225 }[gk] || 150;
+    for (var bI = 0; bI < 3; bI++) {
+      var hu = base + bI * 70 + t * 4;
+      var bx = W * (0.5 + 0.42 * Math.sin(t * (0.021 + bI * 0.007) + bI * 2.1));
+      var by = H * (0.5 + 0.38 * Math.cos(t * (0.017 + bI * 0.005) + bI * 1.3));
+      var br = Math.max(W, H) * (0.34 + 0.06 * Math.sin(t * 0.05 + bI));
+      var bg2 = ctx.createRadialGradient(bx, by, 0, bx, by, br);
+      bg2.addColorStop(0, hsl(hu, dk ? 70 : 75, dk ? 55 : 62, dk ? 0.09 : 0.075));
+      bg2.addColorStop(1, hsl(hu, 70, 60, 0));
+      ctx.fillStyle = bg2;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    /* ---- 空闲时的流星：一段时间不操作就偶尔划过 ---- */
+    if (now > nextStreak) {
+      nextStreak = now + 3500 + Math.random() * 5000;
+      if (now - lastMove > 1500) streaks.push({ x: Math.random() * W * 0.8, y: Math.random() * H * 0.4, vx: 7 + Math.random() * 4, vy: 2.5 + Math.random() * 2, a: 1, hu: base + Math.random() * 120 });
+    }
+    for (var sI = streaks.length - 1; sI >= 0; sI--) {
+      var st = streaks[sI];
+      st.x += st.vx; st.y += st.vy; st.a -= 0.012;
+      if (st.a <= 0 || st.x > W + 60) { streaks.splice(sI, 1); continue; }
+      var lg = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 16, st.y - st.vy * 16);
+      lg.addColorStop(0, hsl(st.hu, 85, dk ? 75 : 55, st.a * 0.7));
+      lg.addColorStop(1, hsl(st.hu, 85, 60, 0));
+      ctx.strokeStyle = lg; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(st.x, st.y); ctx.lineTo(st.x - st.vx * 16, st.y - st.vy * 16); ctx.stroke();
+    }
+
     if (mouse.active) {
       mouse.x += (mouse.tx - mouse.x) * 0.14;
       mouse.y += (mouse.ty - mouse.y) * 0.14;
     }
 
     /* ---- 文字雨：整列缓慢下落，鼠标附近提亮 ---- */
-    ctx.font = '12px ui-monospace, "Cascadia Code", Consolas, monospace';
+    var FONT = '13px ui-monospace, "Cascadia Code", Consolas, monospace';
+    var FONTB = '600 14px "PingFang SC", "Microsoft YaHei", sans-serif';
     ctx.textBaseline = 'top';
     var offset = scrollY * 0.04;
     for (var c = 0; c < rain.length; c++) {
@@ -173,9 +210,17 @@
         if (yy < -24 || yy > H + 24) return;
         var d = mouse.active ? Math.hypot(col.x - mouse.x, yy - mouse.y) : 1e9;
         var hot = d < 250 ? (1 - d / 250) : 0;
-        var a = (timeKey() === 'night' ? 0.165 : timeKey() === 'dusk' ? 0.15 : 0.13) + hot * 0.2;
-        ctx.fillStyle = 'rgba(' + col.color + ',' + a.toFixed(3) + ')';
-        ctx.fillText(item.t, col.x, yy);
+        var a = (timeKey() === 'night' ? 0.19 : timeKey() === 'dusk' ? 0.175 : 0.155) + hot * 0.35;
+        var dxm = 0;
+        if (hot > 0) dxm = (col.x - mouse.x) * hot * 0.12;   // 靠近鼠标时轻轻让开
+        if (item.ab) {
+          ctx.font = FONTB;
+          ctx.fillStyle = hsl(col.hue + t * 8, dk ? 75 : 65, dk ? 72 : 40, Math.min(0.62, a * 1.55));
+        } else {
+          ctx.font = FONT;
+          ctx.fillStyle = 'rgba(' + col.color + ',' + a.toFixed(3) + ')';
+        }
+        ctx.fillText(item.t, col.x + dxm, yy);
       });
     }
 
@@ -247,6 +292,27 @@
       ctx.arc(rp.x, rp.y, rp.rad, 0, Math.PI * 2);
       ctx.stroke();
     }
+
+    /* ---- 彩色火花（点击迸发 + 鼠标拖尾） ---- */
+    for (var q = sparks.length - 1; q >= 0; q--) {
+      var sp = sparks[q];
+      sp.x += sp.vx; sp.y += sp.vy; sp.vx *= 0.96; sp.vy = sp.vy * 0.96 + 0.03; sp.a -= sp.fade;
+      if (sp.a <= 0) { sparks.splice(q, 1); continue; }
+      ctx.fillStyle = hsl(sp.hu, 85, dk ? 70 : 52, sp.a);
+      ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    /* ---- 点击浮起的能力短语 ---- */
+    ctx.textAlign = 'center';
+    for (var fI = floats.length - 1; fI >= 0; fI--) {
+      var fl = floats[fI];
+      fl.y -= 0.7; fl.a -= 0.009;
+      if (fl.a <= 0) { floats.splice(fI, 1); continue; }
+      ctx.font = '700 15px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillStyle = hsl(fl.hu, 80, dk ? 75 : 40, Math.min(1, fl.a * 1.4));
+      ctx.fillText(fl.t, fl.x, fl.y);
+    }
+    ctx.textAlign = 'start';
   }
 
   var lastTime = timeKey();
@@ -269,11 +335,24 @@
   window.addEventListener('pointermove', function (e) {
     if (e.pointerType === 'touch') return;
     mouse.tx = e.clientX; mouse.ty = e.clientY;
+    lastMove = performance.now();
     if (!mouse.active) { mouse.active = true; mouse.x = e.clientX; mouse.y = e.clientY; }
+    if (sparks.length < 160 && Math.random() < 0.35) sparks.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6, r: 1.2 + Math.random() * 1.4, a: 0.55, fade: 0.014, hu: (performance.now() / 30) % 360 });
   }, { passive: true });
   window.addEventListener('pointerleave', function () { mouse.active = false; });
   window.addEventListener('pointerdown', function (e) {
     ripples.push({ x: e.clientX, y: e.clientY, rad: 6, a: 0.9 });
+    lastMove = performance.now();
+    var h0 = Math.random() * 360;
+    for (var n = 0; n < 26; n++) {
+      var ang = Math.PI * 2 * n / 26, v = 2 + Math.random() * 3.5;
+      sparks.push({ x: e.clientX, y: e.clientY, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, r: 1.4 + Math.random() * 2, a: 0.95, fade: 0.02, hu: h0 + n * 9 });
+    }
+    var tgt = e.target;
+    if (!(tgt.closest && tgt.closest('a,button,input,textarea,select,summary,dialog,video,label'))) {
+      floats.push({ t: ABIL[Math.floor(Math.random() * ABIL.length)], x: e.clientX, y: e.clientY - 14, a: 1, hu: h0 });
+      if (floats.length > 6) floats.shift();
+    }
     mouse.active = true;
     mouse.tx = e.clientX; mouse.ty = e.clientY;
     if (!raf) raf = requestAnimationFrame(loop);

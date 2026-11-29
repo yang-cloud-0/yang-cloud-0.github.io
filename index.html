@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="郭朝阳 · Java 后端 / AI Agent 实习">
 <meta property="og:description" content="Java 后端、前后端分离与 AI Agent 项目作品集，提供交互演示与源码。">
-<meta property="og:image" content="https://yang-cloud-0.github.io/assets/img/lr-1.jpg">
+<meta property="og:image" content="https://yang-cloud-0.github.io/assets/img/lr31-01.jpg">
 <link rel="icon" href="assets/img/lr-icon.png">
 <script>
 (function(){
@@ -24,7 +24,7 @@
   setInterval(function(){var s=slot();if(root.dataset.time!==s)root.dataset.time=s;},60000);
 })();
 </script>
-<link rel="stylesheet" href="assets/style.css?v=32">
+<link rel="stylesheet" href="assets/style.css?v=40">
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
@@ -33,7 +33,7 @@
 <div id="progress" aria-hidden="true"></div>
 <nav aria-label="站内导航"><div class="wrap">
   <a class="brand" href="#top"><span class="seal" aria-hidden="true">郭</span>郭朝阳</a>
-  <div class="links"><a href="#practice">工程实践</a><a href="#projects">AI 与后端</a><a href="#games">游戏作品</a><a href="#about">教育技能</a><a href="#contact">联系</a></div>
+  <div class="links"><a href="#edge">AI 能力</a><a href="#practice">工程实践</a><a href="#projects">AI 与后端</a><a href="#games">游戏作品</a><a href="#about">教育技能</a><a href="#contact">联系</a></div>
   <button id="themeBtn" type="button" aria-label="深色模式" aria-pressed="false" title="切换深浅色">◐</button>
 </div></nav>
 
@@ -130,6 +130,29 @@
 </header>
 
 <main>
+<section id="edge" aria-labelledby="edge-title"><div class="wrap">
+  <div class="edge-head">
+    <p class="edge-kicker">AI 时代的稀缺能力</p>
+    <h2 id="edge-title"><span class="grad">AI 写得越快，</span><br>越需要有人<span class="grad2">判断它写得对不对</span></h2>
+    <p class="sub">生成代码已经不稀缺。稀缺的是把需求拆清楚、读懂 AI 的产出、用测试和数据证明它真的可用，再一路交付上线。下面每一条都对应这个页面里能点开验证的项目。</p>
+  </div>
+  <div class="edge-grid">
+    <div class="edge-term" aria-label="流式输出演示">
+      <div class="edge-term-bar"><i></i><i></i><i></i><span>stream · ability.md</span><b id="edge-tps">0 tok/s</b></div>
+      <div class="edge-term-body" id="edge-stream" aria-live="off"></div>
+      <div class="edge-term-foot"><span id="edge-tok">0 tokens</span><button type="button" id="edge-next">下一条 ↻</button></div>
+    </div>
+    <ol class="edge-flow" id="edge-flow" aria-label="AI 协作开发流程，点击每一步查看对应证据">
+      <li><button type="button" data-step="0"><em>01</em><strong>拆需求</strong><span>拆成可验收的条目</span></button></li>
+      <li><button type="button" data-step="1"><em>02</em><strong>让 AI 写</strong><span>Claude Code · Codex</span></button></li>
+      <li><button type="button" data-step="2"><em>03</em><strong>读代码</strong><span>定位到表和接口</span></button></li>
+      <li><button type="button" data-step="3"><em>04</em><strong>跑测试</strong><span>用数据说话</span></button></li>
+      <li><button type="button" data-step="4"><em>05</em><strong>交付上线</strong><span>部署 · 发布 · 交接</span></button></li>
+    </ol>
+  </div>
+  <div class="edge-ticker" aria-hidden="true"><div class="edge-ticker-track" id="edge-ticker"></div></div>
+</div></section>
+
 <section id="practice"><div class="wrap">
   <div class="section-head">
     <div><h2>工程实践</h2><p class="sub">用 Spring Boot、MyBatis 和 MySQL 写业务接口，用 Vue 3 实现页面交互。</p></div>
@@ -267,6 +290,7 @@
           <div class="card-top"><span class="cat" :class="project.category">{{ project.label }}</span><a class="project-commits" :href="project.source + '/commits'" target="_blank" rel="noopener">{{ project.commits }}</a></div>
           <h3>{{ project.title }}</h3>
           <p class="one">{{ project.description }}</p>
+          <p v-if="project.insight" class="insight"><b>AI 协作中我做的判断</b>{{ project.insight }}</p>
           <div class="tags">
             <span v-for="tag in project.tags.slice(0, 4)" :key="tag" class="tag">{{ tag }}</span>
           </div>
@@ -316,16 +340,23 @@
           <span>2026-11-10 ~ 11-28</span>
         </div>
       </div>
-      <div class="shots portrait">
-        <button type="button" aria-label="放大截图：水墨画圈封印"><img src="assets/img/lr-1.jpg" alt="水墨画圈封印" loading="lazy"></button>
-        <button type="button" aria-label="放大截图：冰蓝主题夜魇首领"><img src="assets/img/lr-2.jpg" alt="冰蓝主题夜魇首领" loading="lazy"></button>
-        <button type="button" aria-label="放大截图：墨斗格斗红招"><img src="assets/img/lr-5.jpg" alt="墨斗格斗红招" loading="lazy"></button>
-        <button type="button" aria-label="放大截图：雨夜弹反"><img src="assets/img/lr-6.jpg" alt="雨夜弹反" loading="lazy"></button>
-        <button type="button" aria-label="放大截图：心情主题选择"><img src="assets/img/lr-3.jpg" alt="心情主题选择" loading="lazy"></button>
-        <button type="button" aria-label="放大截图：主菜单"><img src="assets/img/lr-4.jpg" alt="主菜单" loading="lazy"></button>
-        <button type="button" aria-label="放大截图：祝福共鸣选卡"><img src="assets/img/lr-7.jpg" alt="祝福共鸣选卡" loading="lazy"></button>
-        <button type="button" aria-label="放大截图：AI 代守与两倍速"><img src="assets/img/lr-8.jpg" alt="AI 代守与两倍速" loading="lazy"></button>
-        <button type="button" aria-label="放大截图：段位与排行"><img src="assets/img/lr-9.jpg" alt="段位与排行" loading="lazy"></button>
+      <div class="lr-show">
+        <figure class="phone">
+          <video id="lr-video" src="assets/img/lr31-video.mp4" poster="assets/img/lr31-poster.jpg" muted loop playsinline preload="none" aria-label="光绳守夜人 v0.3.1 实机录屏，60 秒"></video>
+          <button type="button" class="phone-play" id="lr-play" aria-label="播放实机录屏">▶ 实机录屏 60s</button>
+          <figcaption>v0.3.1 实机录屏 · 守夜 / 长夜 / 行灯 / 破阵 / 每日 / 墨斗</figcaption>
+        </figure>
+        <div class="shots strip" aria-label="光绳守夜人截图，可横向滚动">
+          <button type="button" aria-label="放大截图：主菜单"><img src="assets/img/lr31-01.jpg" alt="主菜单" loading="lazy" width="720" height="1280"><span>主菜单</span></button>
+          <button type="button" aria-label="放大截图：新暗影与金色精英"><img src="assets/img/lr31-02.jpg" alt="新暗影与金色精英" loading="lazy" width="720" height="1280"><span>新暗影与金色精英</span></button>
+          <button type="button" aria-label="放大截图：激活共鸣祝福卡"><img src="assets/img/lr31-03.jpg" alt="激活共鸣祝福卡" loading="lazy" width="720" height="1280"><span>激活共鸣祝福卡</span></button>
+          <button type="button" aria-label="放大截图：首领夜魇 · 狂"><img src="assets/img/lr31-04.jpg" alt="首领夜魇 · 狂" loading="lazy" width="720" height="1280"><span>首领夜魇 · 狂</span></button>
+          <button type="button" aria-label="放大截图：两倍速与 AI 代守"><img src="assets/img/lr31-05.jpg" alt="两倍速与 AI 代守" loading="lazy" width="720" height="1280"><span>两倍速与 AI 代守</span></button>
+          <button type="button" aria-label="放大截图：结算评级与段位"><img src="assets/img/lr31-06.jpg" alt="结算评级与段位" loading="lazy" width="720" height="1280"><span>结算评级与段位</span></button>
+          <button type="button" aria-label="放大截图：图鉴 · 祝福共鸣"><img src="assets/img/lr31-08.jpg" alt="图鉴 · 祝福共鸣" loading="lazy" width="720" height="1280"><span>图鉴 · 祝福共鸣</span></button>
+          <button type="button" aria-label="放大截图：墨斗单挑弹反"><img src="assets/img/lr31-09.jpg" alt="墨斗单挑弹反" loading="lazy" width="720" height="1280"><span>墨斗单挑弹反</span></button>
+          <button type="button" aria-label="放大截图：心情主题选择"><img src="assets/img/lr31-10.jpg" alt="心情主题选择" loading="lazy" width="720" height="1280"><span>心情主题选择</span></button>
+        </div>
       </div>
     </div>
   </article>
@@ -390,8 +421,8 @@
   <button type="button" class="game-trigger" aria-expanded="false" aria-controls="game-preview">游戏展示</button>
   <a class="hero-art" id="game-preview" href="#lightrope" hidden>
     <div class="hero-images" aria-hidden="true">
-      <img src="assets/img/lr-1.jpg" alt="" width="480" height="853">
-      <img src="assets/img/lr-2.jpg" alt="" width="480" height="853">
+      <img src="assets/img/lr31-02.jpg" alt="" width="720" height="1280">
+      <img src="assets/img/lr31-04.jpg" alt="" width="720" height="1280">
     </div>
     <div class="hero-caption">
       <div><strong>光绳守夜人</strong><span>水墨 Roguelike · 实机画面</span></div>
@@ -411,9 +442,10 @@
   <div class="dbody" id="demoBody"></div>
 </dialog>
 <script src="assets/vendor/vue.global.prod.js" defer></script>
-<script src="assets/projects.js" defer></script>
+<script src="assets/projects.js?v=40" defer></script>
 <script src="assets/practice.js?v=5" defer></script>
-<script src="assets/bg.js?v=32" defer></script>
-<script src="assets/app.js?v=32" defer></script>
+<script src="assets/bg.js?v=40" defer></script>
+<script src="assets/edge.js?v=40" defer></script>
+<script src="assets/app.js?v=40" defer></script>
 </body>
 </html>

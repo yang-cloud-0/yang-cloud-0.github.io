@@ -9,6 +9,7 @@ const projects = [
     "categories": ["ai", "py"],
     "label": "AI Agent",
     "description": "用自然语言问电商经营数据（如“华南大区 10 月的 GMV 是多少”），Agent 先召回元数据再生成 SQL、执行，并通过 SSE 推送每一步进度。",
+    "insight": "AI 负责生成 SQL，我负责判断对错：自建 40 道评测题，逐题执行并比对结果，用正确率决定下一步改哪里。",
     "tags": ["Python", "LangGraph", "FastAPI", "SSE", "MySQL", "Qdrant", "Elasticsearch", "sqlglot", "MCP"],
     "metric": {
       "context": "40 题评测 · v2",
@@ -44,6 +45,7 @@ const projects = [
     "categories": ["ai", "py"],
     "label": "AI Agent",
     "description": "不用 Agent 框架，手写实现最小可用的终端编码 Agent：给一句任务，它自己读文件、写文件、搜代码、跑命令，一步步完成。学习型项目 v0.1。",
+    "insight": "不把 Agent 当黑盒：亲手实现“模型请求工具 → 执行 → 结果回到上下文”的循环，清楚每一步发生了什么。",
     "tags": ["Python 标准库", "Function Calling", "ReAct", "pytest"],
     "metric": {
       "context": "离线测试",
@@ -75,6 +77,7 @@ const projects = [
     "categories": ["ai", "py"],
     "label": "Python",
     "description": "在终端里和大模型对话。用 typing.Protocol 定义统一的 Provider 接口，把 OpenAI 与 Anthropic 两种完全不同的流式协议翻译成 3 种统一事件，界面只认这 3 种。",
+    "insight": "把两家模型厂商的协议差异收在一层接口里，换模型不用改界面代码。",
     "tags": ["Python", "httpx 流式", "SSE 解析", "Textual", "pytest"],
     "metric": {
       "context": "双协议流式解析",
@@ -106,6 +109,7 @@ const projects = [
     "categories": ["java", "ai"],
     "label": "Java 后端",
     "description": "员工提交 IT 工单，大模型判断分类、优先级并推荐处理坐席，坐席在网页工作台实时看到新单并领取；超过 SLA 的工单自动升级。",
+    "insight": "大模型只给分派建议，一致性由代码兜底：请求 ID 幂等、Redisson 锁加乐观锁、死信队列做 SLA 升级，32 个测试用例全部通过。",
     "tags": ["Java 17", "Spring Boot 3.4", "Spring Security + JWT", "MyBatis-Plus", "MySQL", "Redis / Redisson", "RabbitMQ", "Spring AI", "Vue 3", "Testcontainers"],
     "metric": {
       "context": "实测通过",
