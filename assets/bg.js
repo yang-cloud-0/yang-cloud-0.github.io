@@ -42,6 +42,9 @@
   /* AI 时代能力短语：更醒目，点击时从点击处浮起 */
   var ABIL = ['需求拆成验收条目', '审读 AI 生成的代码', '用测试证明可用', '端到端交付上线', '手写 Agent 工具循环', '统一流式事件', '评测驱动迭代', 'README 可交接', '定位到表和接口', '并发一致性兜底'];
   var COLORS = ['18,96,69', '37,73,108', '75,57,107', '101,73,31'];
+  /* 鼠标划过时浮现的 AI 模型、框架与概念 */
+  var AI_TERMS = ['Transformer', 'Self-Attention', 'GPT', 'Claude', 'Gemini', 'LLaMA', 'Qwen', 'DeepSeek', 'MoE', 'RAG', 'Embedding', 'LoRA', 'RLHF', 'Diffusion', 'CNN', 'RNN', 'ResNet', 'ViT', 'BERT', 'PyTorch', 'TensorFlow', 'LangChain', 'LangGraph', 'MCP', 'Function Calling', 'Agent', 'Tokenizer', 'KV Cache', 'Softmax', 'Backprop'];
+  var terms = [], lastTerm = 0, termIdx = Math.floor(Math.random() * 30), net = null;
   function hsl(h, s, l, a) { return 'hsla(' + (h % 360).toFixed(0) + ',' + s + '%,' + l + '%,' + a + ')'; }
 
   /* 随本地时段（html[data-time]）切换的色板：清晨暖、白天墨绿、黄昏橙、夜晚蓝 */
@@ -105,18 +108,19 @@
     if (W < 780) return;                 // 小屏不铺文字雨，避免压住正文
     var RCOL = rainColors();
     var sm = speedMul();
-    var colW = W < 1100 ? 140 : 168;
+    var colW = W < 1100 ? 190 : 230;
     var cols = Math.floor(W / colW);
     for (var i = 0; i < cols; i++) {
       var items = [];
       var y0 = Math.random() * (H + 200) - 100;   // 初始铺满整屏，避免开场空白
-      var nk = W < 780 ? 3 : 6;
-      for (var k = 0; k < nk; k++) {
+      var yy0 = y0;
+      for (var k = 0; k < 4; k++) {
         var ab = (i + k) % 4 === 1;
-        items.push({ t: ab ? ABIL[(i * 3 + k) % ABIL.length] : WORDS[(i * 5 + k * 3) % WORDS.length], y: y0 + k * (W < 780 ? 90 : 40), ab: ab });
+        items.push({ t: ab ? ABIL[(i * 3 + k) % ABIL.length] : WORDS[(i * 5 + k * 3) % WORDS.length], y: yy0, ab: ab });
+        yy0 += 120 + Math.random() * 220;     // 间距随机拉开，避免扎堆
       }
       rain.push({
-        x: i * colW + 14 + Math.random() * 18,
+        x: i * colW + 10 + Math.random() * (colW * 0.45),
         items: items,
         speed: (0.35 + Math.random() * 0.55) * sm,
         color: RCOL[i % RCOL.length],
@@ -163,6 +167,8 @@
 
     /* ---- 极光色块：三团色光缓慢漂移，色相随时间连续变化 ---- */
     var dk = isDark(), base = { dawn: 20, day: 150, dusk: 15, night: 225 }[gk] || 150;
+    var sea = document.documentElement.dataset.season;
+    if (sea === 'summer') base = 185; else if (sea === 'winter') base = 22; else if (sea === 'spring') base = 330;
     for (var bI = 0; bI < 3; bI++) {
       var hu = base + bI * 70 + t * 4;
       var bx = W * (0.5 + 0.42 * Math.sin(t * (0.021 + bI * 0.007) + bI * 2.1));
@@ -205,7 +211,7 @@
       var col = rain[c];
       col.items.forEach(function (item) {
         item.y += col.speed;
-        if (item.y > H + 40) item.y = -60;
+        if (item.y > H + 40) item.y = -60 - Math.random() * 260;
         var yy = item.y - offset;
         if (yy < -24 || yy > H + 24) return;
         var d = mouse.active ? Math.hypot(col.x - mouse.x, yy - mouse.y) : 1e9;
@@ -293,7 +299,58 @@
       ctx.stroke();
     }
 
-    /* ---- 彩色火花（点击迸发 + 鼠标拖尾） ---- */
+    /* ---- 鼠标附近的小型神经网络：3-4-3-2 层，信号沿连线流动 ---- */
+    var idle = now - lastMove;
+    if (mouse.active && idle < 2200) {
+      var fadeN = Math.max(0, Math.min(1, 1 - (idle - 1200) / 1000));
+      if (!net) net = { L: [3, 4, 3, 2] };
+      var L = net.L, gapX = 34, spanY = 30, cxN = mouse.x + 26, cyN = mouse.y + 18;
+      var nodes = [];
+      for (var li = 0; li < L.length; li++) {
+        var col2 = [];
+        for (var ni = 0; ni < L[li]; ni++) col2.push({ x: cxN + li * gapX, y: cyN + (ni - (L[li] - 1) / 2) * spanY * 0.9 + Math.sin(t * 2 + li + ni) * 2 });
+        nodes.push(col2);
+      }
+      var hueN = (t * 40) % 360;
+      ctx.lineWidth = 0.8;
+      for (var l2 = 0; l2 < nodes.length - 1; l2++) {
+        for (var u = 0; u < nodes[l2].length; u++) {
+          for (var w = 0; w < nodes[l2 + 1].length; w++) {
+            var A = nodes[l2][u], B = nodes[l2 + 1][w];
+            ctx.strokeStyle = hsl(hueN + l2 * 50, 80, dk ? 70 : 48, 0.22 * fadeN);
+            ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
+            var ph = (t * 1.6 + u * 0.37 + w * 0.61 + l2 * 0.5) % 1;
+            ctx.fillStyle = hsl(hueN + l2 * 50 + 30, 90, dk ? 75 : 50, 0.8 * fadeN);
+            ctx.beginPath(); ctx.arc(A.x + (B.x - A.x) * ph, A.y + (B.y - A.y) * ph, 1.4, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      }
+      for (var l3 = 0; l3 < nodes.length; l3++) {
+        for (var v2 = 0; v2 < nodes[l3].length; v2++) {
+          var N = nodes[l3][v2];
+          ctx.fillStyle = isDark() ? 'rgba(17,26,22,' + fadeN + ')' : 'rgba(255,255,255,' + fadeN + ')';
+          ctx.strokeStyle = hsl(hueN + l3 * 50, 80, dk ? 70 : 45, 0.85 * fadeN);
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(N.x, N.y, 3.6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
+      }
+      ctx.lineWidth = 0.8;
+    }
+
+    /* ---- 浮现的 AI 名词：沿鼠标轨迹冒出，慢慢上飘淡出 ---- */
+    ctx.textAlign = 'center';
+    for (var tI = terms.length - 1; tI >= 0; tI--) {
+      var tm = terms[tI];
+      tm.x += tm.vx; tm.y += tm.vy; tm.a -= 0.008;
+      if (tm.a <= 0) { terms.splice(tI, 1); continue; }
+      var sc2 = Math.min(1, (1 - tm.a) * 6);
+      ctx.font = '600 ' + (11 + sc2 * 2).toFixed(1) + 'px ui-monospace, "Cascadia Code", Consolas, monospace';
+      ctx.fillStyle = hsl(tm.hu, 85, dk ? 74 : 42, Math.min(0.9, tm.a));
+      ctx.fillText(tm.t, tm.x, tm.y);
+    }
+    ctx.textAlign = 'start';
+
+    /* ---- 彩色火花（点击迸发） ---- */
     for (var q = sparks.length - 1; q >= 0; q--) {
       var sp = sparks[q];
       sp.x += sp.vx; sp.y += sp.vy; sp.vx *= 0.96; sp.vy = sp.vy * 0.96 + 0.03; sp.a -= sp.fade;
@@ -337,7 +394,12 @@
     mouse.tx = e.clientX; mouse.ty = e.clientY;
     lastMove = performance.now();
     if (!mouse.active) { mouse.active = true; mouse.x = e.clientX; mouse.y = e.clientY; }
-    if (sparks.length < 160 && Math.random() < 0.35) sparks.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6, r: 1.2 + Math.random() * 1.4, a: 0.55, fade: 0.014, hu: (performance.now() / 30) % 360 });
+    var nowT = performance.now(), dm = Math.hypot(e.movementX || 0, e.movementY || 0);
+    if (nowT - lastTerm > 260 && dm > 2 && terms.length < 9) {
+      lastTerm = nowT;
+      var ang2 = Math.random() * Math.PI * 2;
+      terms.push({ t: AI_TERMS[termIdx++ % AI_TERMS.length], x: e.clientX - 30 + Math.cos(ang2) * 20, y: e.clientY - 16, vx: Math.cos(ang2) * 0.25, vy: -0.35 - Math.random() * 0.3, a: 1, hu: (nowT / 25) % 360 });
+    }
   }, { passive: true });
   window.addEventListener('pointerleave', function () { mouse.active = false; });
   window.addEventListener('pointerdown', function (e) {
