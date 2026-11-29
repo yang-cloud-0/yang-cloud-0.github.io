@@ -868,3 +868,20 @@ html[data-time="night"] .amb-ico { background: linear-gradient(135deg, #5b4f8f, 
   .act-trigger { top: auto; bottom: 90px }
   .act-panel { left: 8px; right: 8px; width: auto; top: 60px; bottom: 12px }
 }
+
+/* 荣誉证书 */
+.sec-lead { color: var(--ink-2); max-width: 760px; margin: -4px 0 18px; line-height: 1.7 }
+.cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px }
+.cert { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 10px 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); cursor: zoom-in; font: inherit; position: relative; transition: transform .2s, box-shadow .2s }
+.cert:hover { transform: translateY(-3px); box-shadow: 0 10px 26px #0000001a }
+.cert img { width: 100%; height: 160px; object-fit: cover; object-position: center top; border-radius: 9px; background: #f3f1ea; margin-bottom: 6px }
+.cert b { font-size: 15px; line-height: 1.4 }
+.cert small { color: var(--ink-2); font-size: 12.5px; line-height: 1.5 }
+.cert em { font-style: normal; color: var(--ink-3); font-size: 12px; margin-top: auto; padding-top: 4px }
+.cert-tag { position: absolute; top: 16px; left: 16px; padding: 2px 8px; border-radius: 99px; background: #16261fcc; color: #fff; font-size: 11.5px }
+.cert-view { border: 0; padding: 14px; border-radius: 14px; max-width: min(92vw, 1000px); max-height: 92vh; background: var(--paper); color: var(--ink) }
+.cert-view::backdrop { background: #0b1410cc }
+.cert-view img { display: block; max-width: 100%; max-height: 78vh; margin: 0 auto; border-radius: 8px }
+.cert-view p { margin: 10px 4px 0; text-align: center; color: var(--ink-2) }
+.cert-close { position: absolute; top: 6px; right: 10px; border: 0; background: none; font-size: 26px; line-height: 1; cursor: pointer; color: var(--ink) }
+@media (max-width: 560px) { .cert-grid { grid-template-columns: 1fr 1fr; gap: 10px } .cert img { height: 110px } .cert b { font-size: 13.5px } .cert small { display: none } }
