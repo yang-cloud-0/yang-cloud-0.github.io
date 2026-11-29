@@ -3,6 +3,42 @@
 
 const projects = [
   {
+    "id": "deepsearch",
+    "title": "深度研搜 · 多智能体报告",
+    "category": "ai",
+    "categories": ["ai", "py"],
+    "label": "课程项目二次开发",
+    "description": "基于 didilili 的深度研搜项目二次开发。主 Agent 调度网络、数据库和知识库助手，把证据整理为报告。",
+    "insight": "给数据库查询加只读约束、表名白名单和结果上限。用 20 道带标注的题和本地工具桩测路由，记录命中、覆盖、多派与漏派。",
+    "tags": ["Python", "LangGraph", "Deep Agents", "sqlglot"],
+    "metric": {
+      "context": "子智能体路由",
+      "value": "20",
+      "unit": "道评测题"
+    },
+    "source": "https://github.com/yang-cloud-0/deepsearch-agents",
+    "development": "feat/guardrails-eval",
+    "commitHistory": "https://github.com/yang-cloud-0/deepsearch-agents/compare/main...feat/guardrails-eval",
+    "contributions": [
+      { "number": 3, "label": "研究报告证据核查技能", "url": "https://github.com/didilili/deepsearch-agents/pull/3" },
+      { "number": 4, "label": "PDF 导出保留来源链接", "url": "https://github.com/didilili/deepsearch-agents/pull/4" }
+    ],
+    "commits": 7,
+    "commitLabel": "次二开提交",
+    "revision": "c3dae4f",
+    "evidence": { "label": "路由评测记录", "url": "https://github.com/yang-cloud-0/deepsearch-agents/blob/c3dae4f8540c7808bbf0df05e36f000bcf61da75/docs/%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91%E8%AF%B4%E6%98%8E.md" },
+    "details": [
+      {
+        "label": "路由评测：",
+        "text": "每题有执行时限。报告记录错误类别和有效性。31 项离线测试通过，真实模型路由跑分待完成。"
+      },
+      {
+        "label": "开源贡献：",
+        "text": "向上游提交证据核查技能与 PDF 导出改进。证据表标明来源、缺失和分歧，导出后可点击网页出处。技能加载、只读权限和 PDF 链接均有离线回归测试。"
+      }
+    ]
+  },
+  {
     "id": "nl2sql",
     "title": "电商经营数据问数 Agent（NL2SQL）",
     "category": "ai",
@@ -41,108 +77,6 @@ const projects = [
       {
         "label": "二次开发：",
         "text": "校验指标条件时区分过滤、单独展示和否定条件。v2 的 40 条 SQL 离线回放拦下全部 4 道漏口径题，31 道正确题零误报。40 项测试通过，1 项外部依赖集成测试跳过。真实模型对照评测待完成。"
-      }
-    ]
-  },
-  {
-    "id": "mewcode",
-    "title": "MewCode · 手写类 Claude Code 终端编码 Agent",
-    "category": "ai",
-    "categories": ["ai", "py"],
-    "label": "核心项目 · 编码 Agent",
-    "description": "用 Python 手写终端编码 Agent 的工具循环。v0.2 开发分支增加上下文压缩、独立上下文的只读子 Agent，以及 10 道可自动判分的编码任务。",
-    "insight": "压缩旧工具输出时保留工具调用和结果的配对。子 Agent 的工具从注册入口限制为读文件和搜索。评测用未修改文件和参考解分别检查判分逻辑。",
-    "tags": ["Python 标准库", "Function Calling", "ReAct", "pytest"],
-    "metric": {
-      "context": "v0.2 开发分支",
-      "value": "10",
-      "unit": "道自动判分任务"
-    },
-    "source": "https://github.com/yang-cloud-0/mewcode",
-    "development": "feat/eval-compress-anthropic",
-    "commits": 15,
-    "revision": "05eaa67",
-    "evidence": { "label": "题集和判分", "url": "https://github.com/yang-cloud-0/mewcode/blob/05eaa67433c860239969c1a051348c77bdd9268a/README.md#任务评测集v02" },
-    "details": [
-      {
-        "label": "",
-        "text": "ReAct 式主循环；流式响应中把按 index 分组的 tool_calls 碎片拼回完整调用。"
-      },
-      {
-        "label": "",
-        "text": "工具出错回传结构化错误让模型自行重试；最大步数和重复调用检测防止死循环。"
-      },
-      {
-        "label": "",
-        "text": "38 项离线测试通过。演示使用当前 Python 解释器并核对退出码与输出。真实模型评测待完成。"
-      }
-    ]
-  },
-  {
-    "id": "deepsearch",
-    "title": "深度研搜 · 多智能体报告",
-    "category": "ai",
-    "categories": ["ai", "py"],
-    "label": "课程项目二次开发",
-    "description": "基于 didilili 的深度研搜项目二次开发。主 Agent 调度网络、数据库和知识库助手，把证据整理为报告。",
-    "insight": "给数据库查询加只读约束、表名白名单和结果上限。用 20 道带标注的题和本地工具桩测路由，记录命中、覆盖、多派与漏派。",
-    "tags": ["Python", "LangGraph", "Deep Agents", "sqlglot"],
-    "metric": {
-      "context": "子智能体路由",
-      "value": "20",
-      "unit": "道评测题"
-    },
-    "source": "https://github.com/yang-cloud-0/deepsearch-agents",
-    "development": "feat/guardrails-eval",
-    "commitHistory": "https://github.com/yang-cloud-0/deepsearch-agents/compare/main...feat/guardrails-eval",
-    "contributions": [
-      { "label": "证据核查 PR", "url": "https://github.com/didilili/deepsearch-agents/pull/3" },
-      { "label": "PDF 来源链接 PR", "url": "https://github.com/didilili/deepsearch-agents/pull/4" }
-    ],
-    "commits": 7,
-    "commitLabel": "次二开提交",
-    "revision": "c3dae4f",
-    "evidence": { "label": "路由评测记录", "url": "https://github.com/yang-cloud-0/deepsearch-agents/blob/c3dae4f8540c7808bbf0df05e36f000bcf61da75/docs/%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91%E8%AF%B4%E6%98%8E.md" },
-    "details": [
-      {
-        "label": "路由评测：",
-        "text": "每题有执行时限。报告记录错误类别和有效性。31 项离线测试通过，真实模型路由跑分待完成。"
-      },
-      {
-        "label": "开源贡献：",
-        "text": "向上游提交证据核查技能与 PDF 导出改进。证据表标明来源、缺失和分歧，导出后可点击网页出处。技能加载、只读权限和 PDF 链接均有离线回归测试。"
-      }
-    ]
-  },
-  {
-    "id": "termchat",
-    "title": "termchat · 多协议 LLM 终端对话助手",
-    "category": "py",
-    "categories": ["ai", "py"],
-    "label": "编码 Agent 配套 · 协议层",
-    "description": "在终端里和大模型对话。用 typing.Protocol 定义统一的 Provider 接口，把 OpenAI 与 Anthropic 两种完全不同的流式协议翻译成 3 种统一事件，界面只认这 3 种。",
-    "insight": "把两家模型厂商的协议差异收在一层接口里，换模型不用改界面代码。",
-    "tags": ["Python", "httpx 流式", "SSE 解析", "Textual", "pytest"],
-    "metric": {
-      "context": "双协议流式解析",
-      "value": "3",
-      "unit": "类统一事件"
-    },
-    "source": "https://github.com/yang-cloud-0/llm-terminal-chat",
-    "commits": 9,
-    "revision": "da26a44",
-    "details": [
-      {
-        "label": "",
-        "text": "接入 OpenAI 兼容协议（自定义 base_url）和 Anthropic 协议，分别丢弃 reasoning_content / thinking 增量。"
-      },
-      {
-        "label": "",
-        "text": "鉴权、限流、模型不存在、网络四类错误分类提示，出错不中断会话；/use 切换模型时保留历史。"
-      },
-      {
-        "label": "",
-        "text": "19 个测试用例，不需要网络和密钥。范围说明：这是对话助手，没有实现工具调用循环。"
       }
     ]
   },
@@ -186,6 +120,72 @@ const projects = [
         "text": "Testcontainers 起真实 MySQL / Redis / RabbitMQ，14 个测试类、32 个用例全部通过（另 1 个对比实验类默认排除）（JDK 17 + Docker 实测）。"
       }
     ]
+  },
+  {
+    "id": "mewcode",
+    "title": "MewCode · 手写类 Claude Code 终端编码 Agent",
+    "category": "ai",
+    "categories": ["ai", "py"],
+    "label": "核心项目 · 编码 Agent",
+    "description": "用 Python 手写终端编码 Agent 的工具循环。v0.2 开发分支增加上下文压缩、独立上下文的只读子 Agent，以及 10 道可自动判分的编码任务。",
+    "insight": "压缩旧工具输出时保留工具调用和结果的配对。子 Agent 的工具从注册入口限制为读文件和搜索。评测用未修改文件和参考解分别检查判分逻辑。",
+    "tags": ["Python 标准库", "Function Calling", "ReAct", "pytest"],
+    "metric": {
+      "context": "v0.2 开发分支",
+      "value": "10",
+      "unit": "道自动判分任务"
+    },
+    "source": "https://github.com/yang-cloud-0/mewcode",
+    "development": "feat/eval-compress-anthropic",
+    "commits": 15,
+    "revision": "05eaa67",
+    "evidence": { "label": "题集和判分", "url": "https://github.com/yang-cloud-0/mewcode/blob/05eaa67433c860239969c1a051348c77bdd9268a/README.md#任务评测集v02" },
+    "details": [
+      {
+        "label": "",
+        "text": "ReAct 式主循环；流式响应中把按 index 分组的 tool_calls 碎片拼回完整调用。"
+      },
+      {
+        "label": "",
+        "text": "工具出错回传结构化错误让模型自行重试；最大步数和重复调用检测防止死循环。"
+      },
+      {
+        "label": "",
+        "text": "38 项离线测试通过。演示使用当前 Python 解释器并核对退出码与输出。真实模型评测待完成。"
+      }
+    ]
+  },
+  {
+    "id": "termchat",
+    "title": "termchat · 多协议 LLM 终端对话助手",
+    "category": "py",
+    "categories": ["ai", "py"],
+    "label": "编码 Agent 配套 · 协议层",
+    "description": "在终端里和大模型对话。用 typing.Protocol 定义统一的 Provider 接口，把 OpenAI 与 Anthropic 两种完全不同的流式协议翻译成 3 种统一事件，界面只认这 3 种。",
+    "insight": "把两家模型厂商的协议差异收在一层接口里，换模型不用改界面代码。",
+    "tags": ["Python", "httpx 流式", "SSE 解析", "Textual", "pytest"],
+    "metric": {
+      "context": "双协议流式解析",
+      "value": "3",
+      "unit": "类统一事件"
+    },
+    "source": "https://github.com/yang-cloud-0/llm-terminal-chat",
+    "commits": 9,
+    "revision": "da26a44",
+    "details": [
+      {
+        "label": "",
+        "text": "接入 OpenAI 兼容协议（自定义 base_url）和 Anthropic 协议，分别丢弃 reasoning_content / thinking 增量。"
+      },
+      {
+        "label": "",
+        "text": "鉴权、限流、模型不存在、网络四类错误分类提示，出错不中断会话；/use 切换模型时保留历史。"
+      },
+      {
+        "label": "",
+        "text": "19 个测试用例，不需要网络和密钥。范围说明：这是对话助手，没有实现工具调用循环。"
+      }
+    ]
   }
 ];
 
@@ -198,7 +198,7 @@ const filters = [
 
 Vue.createApp({
   data() {
-    return { projects: [...projects].sort((a, b) => b.commits - a.commits), filters, active: 'all' };
+    return { projects, filters, active: 'all' };
   },
   methods: {
     matches(project) {

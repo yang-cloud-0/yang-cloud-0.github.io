@@ -277,6 +277,21 @@ h2 { margin: 0 0 10px; font-size: clamp(27px, 3.4vw, 40px); line-height: 1.22; f
 .project-card { padding: 0 }
 .project-content { padding: 17px 20px 14px }
 .project-commits { font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums }
+.project-contributions {
+  margin-bottom: 14px; padding: 12px 14px;
+  border: 1px solid var(--line); border-inline-start: 4px solid var(--accent);
+  border-radius: 10px; background: var(--accent-soft);
+}
+.project-contributions h4 { margin: 0 0 8px; color: var(--accent); font-size: 14px }
+.project-pr-links { display: flex; flex-wrap: wrap; gap: 8px 12px }
+.project-pr-links a {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 40px; max-width: 100%;
+  padding: 6px 10px; border: 1px solid var(--line); border-radius: 7px;
+  background: var(--paper); color: var(--accent); font-size: 14px; font-weight: 700;
+  text-underline-offset: 3px;
+}
+.project-pr-links a:hover, .project-pr-links a:focus-visible { border-color: var(--accent) }
+.project-pr-links a span { font-family: var(--mono) }
 .project-metric {
   position: relative; overflow: hidden; z-index: 0;
   padding: 17px 20px;

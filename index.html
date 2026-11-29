@@ -24,7 +24,7 @@
   setInterval(function(){if(root.dataset.timeLock)return;var s=slot();if(root.dataset.time!==s)root.dataset.time=s;},60000);
 })();
 </script>
-<link rel="stylesheet" href="assets/style.css?v=56">
+<link rel="stylesheet" href="assets/style.css?v=57">
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
@@ -156,7 +156,7 @@
 <section id="projects"><div class="wrap">
   <div id="project-showcase" v-cloak>
     <div class="section-head">
-      <div><h2>核心项目</h2><p class="sub">按提交次数从多到少排列，点击提交次数可查看仓库记录。</p></div>
+      <div><h2>核心项目</h2><p class="sub">点击提交次数可查看仓库记录。</p></div>
       <div class="filters" role="group" aria-label="按技术方向筛选项目">
         <button v-for="filter in filters" :key="filter.id" type="button" :aria-pressed="active === filter.id" @click="active = filter.id">{{ filter.label }}</button>
       </div>
@@ -196,6 +196,14 @@
           <div class="card-top"><span class="cat" :class="project.category">{{ project.label }}</span><a class="project-commits" :href="project.commitHistory || project.source + '/commits' + (project.development ? '/' + project.development : '')" target="_blank" rel="noopener">{{ project.commits }} {{ project.commitLabel || '次提交' }}</a></div>
           <h3>{{ project.title }}</h3>
           <p class="one">{{ project.description }}</p>
+          <div v-if="project.contributions?.length" class="project-contributions">
+            <h4>上游 Pull Request</h4>
+            <div class="project-pr-links">
+              <a v-for="contribution in project.contributions" :key="contribution.url" :href="contribution.url" target="_blank" rel="noopener">
+                <span>#{{ contribution.number }}</span>{{ contribution.label }}
+              </a>
+            </div>
+          </div>
           <p v-if="project.insight" class="insight"><b>AI 协作中我做的判断</b>{{ project.insight }}</p>
           <div class="tags">
             <span v-for="tag in project.tags.slice(0, 4)" :key="tag" class="tag">{{ tag }}</span>
@@ -205,7 +213,6 @@
             <a class="btn" :href="project.source" target="_blank" rel="noopener">源码</a>
             <a v-if="project.development" class="btn" :href="project.source + '/tree/' + project.development" target="_blank" rel="noopener">开发分支</a>
             <a v-if="project.evidence" class="btn" :href="project.evidence.url" target="_blank" rel="noopener">{{ project.evidence.label }}</a>
-            <a v-for="contribution in project.contributions" :key="contribution.url" class="btn" :href="contribution.url" target="_blank" rel="noopener">{{ contribution.label }}</a>
           </div>
           <details class="project-details">
             <summary>技术细节</summary>
@@ -478,7 +485,7 @@
   <div class="dbody" id="demoBody"></div>
 </dialog>
 <script src="assets/vendor/vue.global.prod.js" defer></script>
-<script src="assets/projects.js?v=44" defer></script>
+<script src="assets/projects.js?v=45" defer></script>
 <script src="assets/practice.js?v=5" defer></script>
 <script src="assets/bg.js?v=48" defer></script>
 <script src="assets/edge.js?v=49" defer></script>
