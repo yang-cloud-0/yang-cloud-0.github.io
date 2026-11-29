@@ -11,7 +11,7 @@
   if (!canvas || !canvas.getContext || reduce.matches) return;
   var ctx = canvas.getContext('2d');
   var dpr = Math.min(2, window.devicePixelRatio || 1);
-  var W = 0, H = 0, pts = [], rain = [], ripples = [], dens = [];
+  var W = 0, H = 0, pts = [], rain = [], ripples = [];
   var mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999, active: false };
   var lastDraw = 0, raf = 0, scrollY = 0, streaks = [], nextStreak = 0, lastMove = 0;
   var root = document.documentElement;
@@ -617,6 +617,7 @@
 
   /* ================= 点击：扩散去噪成一句能力短语 ================= */
   var sampler = document.createElement('canvas'), sctx = sampler.getContext('2d');
+  var denoise = null, SAMPLE_SCALE = 2, SAMPLE_STEP = 3;
   function textPoints(s) {
     var fs = W < 780 ? 22 : 28;
     var family = ' "PingFang SC", "Microsoft YaHei", sans-serif';
@@ -624,58 +625,94 @@
     fs = Math.min(fs, Math.floor(fs * (W - 44) / sctx.measureText(s).width));
     var font = '800 ' + fs + 'px' + family;
     sctx.font = font;
-    var w = Math.ceil(sctx.measureText(s).width) + 8, h = fs + 10;
-    sampler.width = w; sampler.height = h;
+    var w = Math.ceil(sctx.measureText(s).width) + 12, h = fs + 12;
+    sampler.width = w * SAMPLE_SCALE; sampler.height = h * SAMPLE_SCALE;
+    sctx.scale(SAMPLE_SCALE, SAMPLE_SCALE);
     sctx.font = font; sctx.textBaseline = 'middle'; sctx.fillStyle = '#000';
-    sctx.fillText(s, 4, h / 2);
-    var data = sctx.getImageData(0, 0, w, h).data, out = [], step = 2;
-    for (var y = 0; y < h; y += step) for (var x = 0; x < w; x += step) if (data[(y * w + x) * 4 + 3] > 140) out.push([x - w / 2, y - h / 2]);
-    while (out.length > 520) out.splice(Math.floor(Math.random() * out.length), 1);
-    return { pts: out, w: w, h: h, font: font };
+    sctx.fillText(s, 6, h / 2);
+    var pixels = sctx.getImageData(0, 0, sampler.width, sampler.height).data;
+    var points = [];
+    for (var y = 0; y + SAMPLE_STEP <= sampler.height; y += SAMPLE_STEP) {
+      for (var x = 0; x + SAMPLE_STEP <= sampler.width; x += SAMPLE_STEP) {
+        var coverage = 0;
+        for (var row = 0; row < SAMPLE_STEP; row++) {
+          for (var col = 0; col < SAMPLE_STEP; col++) {
+            coverage += pixels[((y + row) * sampler.width + x + col) * 4 + 3];
+          }
+        }
+        if (coverage >= 0.34 * 255 * SAMPLE_STEP * SAMPLE_STEP) {
+          points.push([(x + SAMPLE_STEP / 2) / SAMPLE_SCALE, (y + SAMPLE_STEP / 2) / SAMPLE_SCALE]);
+        }
+      }
+    }
+    return { points: points, w: w, h: h };
   }
   function gauss() { return (Math.random() + Math.random() + Math.random() - 1.5) * 1.4; }
   function spawnDenoise(x, y) {
-    var phrase = nextClick(), tp = textPoints(phrase);
+    var tp = textPoints(nextClick()), movingCount = Math.min(tp.points.length, 900);
     var cx = Math.max(tp.w / 2 + 16, Math.min(W - tp.w / 2 - 16, x)), cy = Math.max(92, Math.min(H - 50, y - 10));
-    var ps = tp.pts.map(function (p) { return { tx: cx + p[0], ty: cy + p[1], nx: cx + gauss() * 120, ny: cy + gauss() * 70, j: Math.random() * 6.283 }; });
-    dens = [{ ps: ps, born: performance.now(), hue: Math.random() * 360, cx: cx, cy: cy, w: tp.w, h: tp.h, font: tp.font, phrase: phrase }];
+    var initialY = cy, left = cx - tp.w / 2;
+    var best = emptiness(left, cy - tp.h / 2, tp.w, tp.h);
+    if (best < 1) {
+      [-36, 36, -72, 72].forEach(function (offset) {
+        var nearbyY = initialY + offset;
+        if (nearbyY < 92 || nearbyY > H - 50) return;
+        var score = emptiness(left, nearbyY - tp.h / 2, tp.w, tp.h) - Math.abs(offset) / 600;
+        if (score > best) { cy = nearbyY; best = score; }
+      });
+    }
+    var moving = Array.from({ length: movingCount }, function (_, i) {
+      var point = tp.points[Math.floor(i * tp.points.length / movingCount)];
+      return { x: point[0], y: point[1], nx: cx + gauss() * 120, ny: initialY + gauss() * 70, j: Math.random() * 6.283 };
+    });
+    denoise = { moving: moving, mask: tp, born: performance.now(), hue: Math.random() * 360, cx: cx, cy: cy };
+  }
+  function particleColor(D, x, dk, opacity) {
+    return hsl(D.hue + (x / D.mask.w) * 230, 87, dk ? 68 : 35, opacity);
+  }
+  function renderParticleMask(D, dk) {
+    var mask = D.mask, layer = document.createElement('canvas');
+    layer.width = mask.w * SAMPLE_SCALE; layer.height = mask.h * SAMPLE_SCALE;
+    var paint = layer.getContext('2d');
+    paint.scale(SAMPLE_SCALE, SAMPLE_SCALE);
+    // 用同一份粒子蒙版加一圈浅色或深色边缘，避免笔画淹没在背景里。
+    paint.fillStyle = dk ? 'rgba(4, 14, 28, .55)' : 'rgba(255, 254, 248, .64)';
+    mask.points.forEach(function (p) { paint.fillRect(p[0] - 1.25, p[1] - 1.25, 2.5, 2.5); });
+    mask.points.forEach(function (p) {
+      paint.fillStyle = particleColor(D, p[0], dk, 1);
+      paint.fillRect(p[0] - 0.6, p[1] - 0.6, 1.2, 1.2);
+    });
+    return layer;
   }
   function drawDenoise(now) {
-    var dk = isDark();
-    for (var i = dens.length - 1; i >= 0; i--) {
-      var D = dens[i], el = (now - D.born) / 1000;
-      if (el > 4.2) { dens.splice(i, 1); continue; }
-      var k = Math.min(1, el / 0.9), e = 1 - Math.pow(1 - k, 3);
-      var alpha = el < 3.2 ? 1 : 1 - (el - 3.2);
-      var resid = (1 - e) * 1;
-      var solid = Math.max(0, Math.min(1, (el - 0.55) / 0.35));
-      for (var j = 0; solid < 1 && j < D.ps.length; j++) {
-        var p = D.ps[j], x = p.nx + (p.tx - p.nx) * e + Math.sin(now / 90 + p.j) * 6 * resid, y = p.ny + (p.ty - p.ny) * e + Math.cos(now / 110 + p.j) * 6 * resid;
-        if (el > 3.2) y -= (el - 3.2) * 18;
-        ctx.fillStyle = hsl(D.hue + (p.tx - D.cx) * 0.6, 85, dk ? 70 : 46, (1 - solid) * (0.45 + 0.55 * e));
-        ctx.fillRect(x - 1, y - 1, 2.1, 2.1);
-      }
-      if (solid > 0) {
-        var cy = D.cy - Math.max(0, el - 3.2) * 12;
-        ctx.save();
-        ctx.globalAlpha = solid * alpha;
-        ctx.beginPath();
-        ctx.roundRect(D.cx - D.w / 2 - 8, cy - D.h / 2 - 4, D.w + 16, D.h + 8, 12);
-        ctx.fillStyle = dk ? '#162a29' : '#fffdf7';
-        ctx.fill();
-        ctx.strokeStyle = dk ? '#608d85' : '#a9c3b8';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        ctx.font = D.font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillStyle = dk ? '#e7fff4' : '#16352d';
-        ctx.fillText(D.phrase, D.cx, cy);
-        ctx.restore();
+    var D = denoise;
+    if (!D) return;
+    var el = Math.max(0, (now - D.born) / 1000), dk = isDark();
+    if (el >= 4.2) { denoise = null; return; }
+    var progress = Math.min(1, el / 0.95), eased = 1 - Math.pow(1 - progress, 3);
+    var settled = Math.min(1, Math.max(0, (progress - 0.7) / 0.3));
+    var left = D.cx - D.mask.w / 2, top = D.cy - D.mask.h / 2;
+
+    if (progress < 1) {
+      var drift = 6 * (1 - eased);
+      for (var i = 0; i < D.moving.length; i++) {
+        var p = D.moving[i];
+        var x = p.nx + (left + p.x - p.nx) * eased + Math.sin(now / 90 + p.j) * drift;
+        var y = p.ny + (top + p.y - p.ny) * eased + Math.cos(now / 110 + p.j) * drift;
+        ctx.fillStyle = particleColor(D, p.x, dk, (1 - settled) * (0.45 + 0.55 * eased));
+        ctx.fillRect(x - 0.8, y - 0.8, 1.6, 1.6);
       }
       ctx.font = '600 11px ui-monospace, Consolas, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-      if (solid < 1) {
-        ctx.fillStyle = hsl(D.hue, 60, dk ? 75 : 30, (1 - solid) * 0.9);
-        ctx.fillText('去噪中 · ' + Math.round(e * 100) + '%', D.cx, D.cy + 26);
-      }
+      ctx.fillStyle = hsl(D.hue, 60, dk ? 75 : 30, (1 - settled) * 0.9);
+      ctx.fillText('去噪中 · ' + Math.round(progress * 100) + '%', D.cx, D.cy + 26);
+    }
+    if (settled > 0) {
+      if (!D.layer || D.dark !== dk) { D.layer = renderParticleMask(D, dk); D.dark = dk; }
+      var fade = Math.max(0, el - 3.2);
+      ctx.save();
+      ctx.globalAlpha = settled * (1 - fade);
+      ctx.drawImage(D.layer, left, top - fade * 12, D.mask.w, D.mask.h);
+      ctx.restore();
     }
   }
 
