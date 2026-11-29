@@ -24,7 +24,7 @@
   setInterval(function(){if(root.dataset.timeLock)return;var s=slot();if(root.dataset.time!==s)root.dataset.time=s;},60000);
 })();
 </script>
-<link rel="stylesheet" href="assets/style.css?v=50">
+<link rel="stylesheet" href="assets/style.css?v=54">
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
@@ -169,11 +169,21 @@
             <span class="request-points" aria-hidden="true"><i v-for="request in 10" :key="request"></i></span>
             <span aria-hidden="true">→</span><b aria-hidden="true">入库 1 条</b>
           </div>
-          <div v-else-if="project.id === 'nl2sql'" class="metric-preview score-preview">
-            <span>结果正确 · 31 / 40</span><span class="score-track" aria-hidden="true"><i></i></span>
+          <div v-else-if="project.id === 'nl2sql'" class="metric-preview waffle-preview" aria-label="40 道评测题：31 题正确，9 题错误按原因分类">
+            <span class="waffle" aria-hidden="true"><i v-for="n in 40" :key="n" :style="{ '--d': n * 18 + 'ms' }" :class="n <= 31 ? 'ok' : n <= 35 ? 'miss' : n <= 36 ? 'dup' : 'shape'"></i></span>
+            <span class="waffle-legend">
+              <span><i class="ok"></i>正确 31</span><span><i class="miss"></i>漏指标条件 4</span><span><i class="dup"></i>去重口径 1</span><span><i class="shape"></i>结果形式 4</span>
+            </span>
+            <span class="waffle-note">改造 7 离线回放：漏口径的 4 题全部拦下，正确的 31 题 0 误报</span>
           </div>
-          <div v-else-if="project.id === 'mewcode'" class="metric-preview flow-preview">
-            <b>模型</b><span aria-hidden="true">→</span><b>工具</b><span aria-hidden="true">→</span><b>结果</b>
+          <div v-else-if="project.id === 'mewcode'" class="metric-preview trace-preview" aria-label="一次工具循环示例：读文件、改代码、跑测试">
+            <span class="trace" aria-hidden="true">
+              <span style="--d:0s"><em>模型</em> 先看看代码</span>
+              <span style="--d:.5s"><b>read_file</b> stats.py</span>
+              <span style="--d:1s"><b>edit_file</b> 修 mean() 除零</span>
+              <span style="--d:1.5s"><b>run_shell</b> pytest <i>✓ passed</i></span>
+              <span style="--d:2s"><em>模型</em> 已修复，给出结论</span>
+            </span>
           </div>
           <div v-else class="metric-preview flow-preview">
             <span>OpenAI / Anthropic</span><span aria-hidden="true">→</span><b>统一事件</b>
@@ -392,7 +402,7 @@
   <div class="edu"><div><b>宁夏大学</b> · 计算机技术 · 硕士</div><span>2025.09 – 2028.06</span></div>
   <div class="edu"><div><b>江苏大学京江学院</b> · 软件工程 · 本科</div><span>2019.09 – 2023.06</span></div>
   <div class="chips"><span class="chip">软件设计师（中级）</span><span class="chip">CET-6</span></div>
-  <div class="skills">
+  <div class="skills skills-4">
     <div class="skill"><b>Agent 与大模型应用</b>LangGraph（条件边、并行召回、checkpointer、interrupt）；Function Calling 工具循环；RAG 元数据召回；MCP Server；OpenAI / Anthropic 流式协议；评测集设计与错因分析。</div>
     <div class="skill"><b>AI 协作开发</b>Claude Code、Codex 为主力开发方式：拆任务、写 CLAUDE.md 规则、审读 AI 改动、用测试和评测验收。</div>
     <div class="skill"><b>Python 与后端</b>FastAPI、SSE、Pydantic、pytest；MySQL；项目中用过 Spring Boot、Redis、RabbitMQ（见工单平台）。</div>
@@ -404,11 +414,11 @@
   <h2>荣誉证书</h2>
   <p class="sec-lead">本科连续三年获校级奖学金并两次获评三好学生；研一获 2025 级最高等级的硕士二等学业奖学金（综合排名年级第 4），并获蓝桥杯省赛二等奖与 ICICML 最佳海报奖。点开可看证书原件，身份证号等个人信息已打码。</p>
   <div class="cert-grid">
-    <button class="cert" type="button" data-src="assets/img/certs/icicml-2026.jpg"><img src="assets/img/certs/icicml-2026.jpg" alt="ICICML 2026 最佳海报展示奖证书" loading="lazy" width="707" height="596"><span class="cert-tag">研究生</span><b>ICICML 2026 最佳海报展示奖</b><small>Excellent Poster Presentation，论文《Partial Large-Kernel Features and Coordinate-Guided Dynamic Sampling for Thangka Object Detection》</small><em>2026.11 · 长沙</em></button>
+    <button class="cert" type="button" data-src="assets/img/certs/icicml-2026.jpg"><img src="assets/img/certs/icicml-2026.jpg" alt="ICICML 2026 最佳海报展示奖证书" loading="lazy" width="372" height="562"><span class="cert-tag">研究生</span><b>ICICML 2026 最佳海报展示奖</b><small>Excellent Poster Presentation，论文《Partial Large-Kernel Features and Coordinate-Guided Dynamic Sampling for Thangka Object Detection》</small><em>2026.11 · 长沙</em></button>
     <button class="cert" type="button" data-src="assets/img/certs/lanqiao-2026.jpg"><img src="assets/img/certs/lanqiao-2026.jpg" alt="第十七届蓝桥杯 Python 研究生组 宁夏赛区二等奖证书" loading="lazy" width="635" height="908"><span class="cert-tag">研究生</span><b>第十七届蓝桥杯 Python 研究生组 宁夏赛区二等奖</b><small>全国大学生软件和信息技术大赛 · 软件赛</small><em>2026.05</em></button>
     <button class="cert" type="button" data-src="assets/img/certs/nxu-scholarship-2025.jpg"><img src="assets/img/certs/nxu-scholarship-2025.jpg" alt="硕士二等学业奖学金证书" loading="lazy" width="409" height="602"><span class="cert-tag">研究生</span><b>硕士二等学业奖学金</b><small>研一（2025 级）所获最高等级奖学金，入学年级综合排名第 4</small><em>2025.12 · 宁夏大学</em></button>
-    <button class="cert" type="button" data-src="assets/img/certs/challenge-cup-2026.jpg"><img src="assets/img/certs/challenge-cup-2026.jpg" alt="宁夏大学“挑战杯”创业计划竞赛 优秀奖证书" loading="lazy" width="996" height="671"><span class="cert-tag">研究生</span><b>宁夏大学“挑战杯”创业计划竞赛 优秀奖</b><small>团队项目《医用甲壳质缝合线创业计划》，4 名成员之一</small><em>2026.06</em></button>
     <button class="cert" type="button" data-src="assets/img/certs/ruankao-2024.jpg"><img src="assets/img/certs/ruankao-2024.jpg" alt="软件设计师（中级）证书" loading="lazy" width="984" height="687"><span class="cert-tag">证书</span><b>软件设计师（中级）</b><small>计算机技术与软件专业技术资格，人社部、工信部联合颁发</small><em>2024.05</em></button>
+    <button class="cert" type="button" data-src="assets/img/certs/challenge-cup-2026.jpg"><img src="assets/img/certs/challenge-cup-2026.jpg" alt="宁夏大学“挑战杯”创业计划竞赛 优秀奖证书" loading="lazy" width="996" height="671"><span class="cert-tag">研究生</span><b>宁夏大学“挑战杯”创业计划竞赛 优秀奖</b><small>团队项目《医用甲壳质缝合线创业计划》，4 名成员之一</small><em>2026.06</em></button>
     <button class="cert" type="button" data-src="assets/img/certs/ujs-2022-scholarship-1.jpg"><img src="assets/img/certs/ujs-2022-scholarship-1.jpg" alt="学习优秀奖学金 一等奖证书" loading="lazy" width="995" height="696"><span class="cert-tag">本科</span><b>学习优秀奖学金 一等奖</b><small>2021–2022 学年</small><em>2022.10 · 江苏大学</em></button>
     <button class="cert" type="button" data-src="assets/img/certs/ujs-2022-sanhao.jpg"><img src="assets/img/certs/ujs-2022-sanhao.jpg" alt="三好学生证书" loading="lazy" width="1024" height="699"><span class="cert-tag">本科</span><b>三好学生</b><small>2021–2022 学年</small><em>2022.10 · 江苏大学</em></button>
     <button class="cert" type="button" data-src="assets/img/certs/ujs-2021-scholarship-2.jpg"><img src="assets/img/certs/ujs-2021-scholarship-2.jpg" alt="学习优秀奖学金 二等奖证书" loading="lazy" width="1030" height="717"><span class="cert-tag">本科</span><b>学习优秀奖学金 二等奖</b><small>2020–2021 学年</small><em>2021.10 · 江苏大学</em></button>
@@ -464,11 +474,11 @@
 <script src="assets/vendor/vue.global.prod.js" defer></script>
 <script src="assets/projects.js?v=41" defer></script>
 <script src="assets/practice.js?v=5" defer></script>
-<script src="assets/bg.js?v=46" defer></script>
+<script src="assets/bg.js?v=47" defer></script>
 <script src="assets/edge.js?v=48" defer></script>
 <script src="assets/ambient.js?v=44" defer></script>
 <script src="assets/app.js?v=44" defer></script>
-<script src="assets/activity.js?v=1" defer></script>
-<script src="assets/honors.js?v=1" defer></script>
+<script src="assets/activity.js?v=3" defer></script>
+<script src="assets/honors.js?v=4" defer></script>
 </body>
 </html>

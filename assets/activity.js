@@ -1,7 +1,7 @@
 /* 侧边栏“近期提交”时间线：读取 demo/activity.json（由 scripts/gen_activity.py 从 git log 生成） */
 (function () {
   'use strict';
-  var KEY_OPEN_DAYS = 3;
+  var KEY_OPEN_DAYS = 3, HOME = '个人主页';   // 主页本身的改版记录放在最后一个标签，默认不混进项目时间线
   var btn, panel, list, chips, summary, data = null, active = 'all';
 
   function el(tag, attrs, html) {
@@ -19,10 +19,10 @@
   }
 
   function build() {
-    btn = el('button', { type: 'button', class: 'act-trigger', 'aria-expanded': 'false', 'aria-controls': 'act-panel' }, '近期提交');
-    panel = el('aside', { id: 'act-panel', class: 'act-panel', 'aria-label': '近期提交时间线', hidden: '' });
+    btn = el('button', { type: 'button', class: 'act-trigger', 'aria-expanded': 'false', 'aria-controls': 'act-panel' }, 'GitHub 近期提交');
+    panel = el('aside', { id: 'act-panel', class: 'act-panel', 'aria-label': 'GitHub 近期提交时间线', hidden: '' });
     panel.innerHTML =
-      '<div class="act-head"><div><h2>近期提交</h2><p class="act-sum" id="act-sum">加载中…</p></div>' +
+      '<div class="act-head"><div><h2>GitHub 近期提交</h2><p class="act-sum" id="act-sum">加载中…</p></div>' +
       '<button type="button" class="x act-close" aria-label="关闭">×</button></div>' +
       '<div class="act-chips" id="act-chips" role="group" aria-label="按项目筛选"></div>' +
       '<div class="act-list" id="act-list"></div>' +
@@ -41,22 +41,40 @@
     panel.hidden = !open;
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     btn.classList.toggle('on', open);
-    if (open && !data) load();
+    if (open) load();
   }
 
+  /* 加载提速：① 本地缓存（localStorage）里有就立刻显示；② 页面空闲时提前下载，点开时多半已就绪；
+     ③ 后台再拉一次最新数据，生成时间变了才重绘 */
+  var CACHE = 'act-cache-v1', pending = null;
+  function show(d) {
+    if (data && data.generated === d.generated) return;
+    data = d;
+    if (panel && !panel.hidden) { renderChips(); render(); }
+  }
+  function fetchData() {
+    if (pending) return pending;
+    pending = fetch('demo/activity.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { try { localStorage.setItem(CACHE, JSON.stringify(d)); } catch (e) {} show(d); return d; })
+      .catch(function () { if (!data) summary.textContent = '时间线加载失败，可直接查看 GitHub 主页。'; });
+    return pending;
+  }
+  function fromCache() {
+    try { var c = localStorage.getItem(CACHE); if (c) data = JSON.parse(c); } catch (e) {}
+  }
   function load() {
-    fetch('demo/activity.json?v=1', { cache: 'no-cache' })
-      .then(function (r) { return r.json(); })
-      .then(function (d) { data = d; renderChips(); render(); })
-      .catch(function () { summary.textContent = '时间线加载失败，可直接查看 GitHub 主页。'; });
+    if (data) { renderChips(); render(); }
+    fetchData();
   }
 
   function renderChips() {
     var counts = {};
     data.items.forEach(function (i) { counts[i.repo] = (counts[i.repo] || 0) + 1; });
-    var names = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    var names = Object.keys(counts).sort(function (a, b) { return (a === HOME) - (b === HOME) || counts[b] - counts[a]; });
+    var main = data.items.filter(function (i) { return i.repo !== HOME; }).length;
     chips.innerHTML = '';
-    [['all', '全部', data.items.length]].concat(names.map(function (n) { return [n, n, counts[n]]; })).forEach(function (c) {
+    [['all', '全部项目', main]].concat(names.map(function (n) { return [n, n, counts[n]]; })).forEach(function (c) {
       var b = el('button', { type: 'button', 'aria-pressed': c[0] === active ? 'true' : 'false' }, esc(c[1]) + ' <b>' + c[2] + '</b>');
       b.addEventListener('click', function () { active = c[0]; renderChips(); render(); });
       chips.appendChild(b);
@@ -64,7 +82,7 @@
   }
 
   function render() {
-    var items = data.items.filter(function (i) { return active === 'all' || i.repo === active; });
+    var items = data.items.filter(function (i) { return active === 'all' ? i.repo !== HOME : i.repo === active; });
     var days = {}, order = [];
     items.forEach(function (i) {
       var t = local(i.date);
@@ -93,8 +111,13 @@
       list.appendChild(det);
     });
     panel.querySelector('#act-note').innerHTML =
-      '数据来自各仓库的真实 git 提交记录，生成于 ' + esc(data.generated) + '。大部分代码借助 Claude Code / Codex 完成，提交前逐项审读并测试。早期手敲练手见 <a href="https://gitee.com/sky_gcy" target="_blank" rel="noopener">Gitee</a>。';
+      '「全部项目」只统计作品项目的提交，主页自身的改版记录见最后一个标签。数据来自各仓库的真实 git 提交记录，生成于 ' + esc(data.generated) + '。大部分代码借助 Claude Code / Codex 完成，提交前逐项审读并测试。早期手敲练手见 <a href="https://gitee.com/sky_gcy" target="_blank" rel="noopener">Gitee</a>。';
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  function init() {
+    build(); fromCache();
+    var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1500); };
+    if (document.readyState === 'complete') idle(fetchData); else addEventListener('load', function () { idle(fetchData); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

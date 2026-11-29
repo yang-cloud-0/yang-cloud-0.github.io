@@ -406,6 +406,16 @@
       ctx.fillStyle = C(0, 3); ctx.beginPath(); ctx.arc(cx, cy, 3, 0, 6.283); ctx.fill(); txt('点提示', 186, 60, 10, 1.4); txt('SA-1B · 10 亿掩码', 300, 196, 9, 1.3);
     } },
   ];
+  /* 供其他模块（荣誉证书栏的论文速览卡片）复用这些示意图：临时把画笔换成目标画布 */
+  window.PaperViz = {
+    count: SPECS.length,
+    info: function (i) { var s = SPECS[i]; return { venue: s.venue, title: s.title, name: s.name, gist: s.gist }; },
+    render: function (c2, i, t) {
+      var main = ctx, sI = ink, sA = inkA, sH = hueS, dk = isDark();
+      ctx = c2; ink = dk ? '226,236,232' : '24,38,46'; inkA = dk ? 0.62 : 0.5; hueS = seasonHue() + 40;
+      try { SPECS[i].draw(t); } finally { ctx = main; ink = sI; inkA = sA; hueS = sH; }
+    }
+  };
   var spec = { i: Math.floor(Math.random() * SPECS.length), start: 0, x: 0, y: 0, sc: 1, leaving: 0 };
   var SPEC_MS = 9000, SPEC_FADE = 500;
   /* 判断屏幕上某点是不是“空背景”：透明底、没有直接文字的容器 */
