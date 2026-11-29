@@ -8,7 +8,7 @@
   'use strict';
   var reduce = matchMedia('(prefers-reduced-motion: reduce)');
   var canvas = document.getElementById('bgfx');
-  if (!canvas || !canvas.getContext || reduce.matches) return;
+  if (!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext('2d');
   var dpr = Math.min(2, window.devicePixelRatio || 1);
   var W = 0, H = 0, pts = [], rain = [], ripples = [];
@@ -76,7 +76,7 @@
   function speedMul() { var k = timeKey(); return k === 'night' ? 0.82 : k === 'dawn' ? 0.9 : k === 'dusk' ? 0.94 : 1.06; }
   function seasonHue() {
     var sea = root.dataset.season, base = { dawn: 20, day: 150, dusk: 15, night: 225 }[timeKey()] || 150;
-    return sea === 'summer' ? 185 : sea === 'winter' ? 22 : sea === 'spring' ? 330 : sea === 'autumn' ? 30 : base;
+    return sea === 'summer' ? 185 : sea === 'winter' ? 215 : sea === 'spring' ? 330 : sea === 'autumn' ? 30 : base;
   }
 
   function buildDots() {
@@ -123,59 +123,76 @@
   function C(dh, a) { return hsl(hueS + dh, 75, isDark() ? 70 : 42, inkA * a * 1.6); }
   function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
   function box(x, y, w, h, label, dh, fill) {
-    rr(x, y, w, h, 5);
-    if (fill) { ctx.fillStyle = C(dh || 0, 0.35); ctx.fill(); }
-    ctx.strokeStyle = C(dh || 0, 1); ctx.lineWidth = 1.2; ctx.stroke();
-    if (label) { ctx.fillStyle = S(1.6); ctx.font = '600 10.5px ui-monospace, Consolas, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, x + w / 2, y + h / 2 + 0.5); }
+    rr(x, y, w, h, 7);
+    if (fill) { ctx.fillStyle = C(dh || 0, 0.23); ctx.fill(); }
+    ctx.strokeStyle = C(dh || 0, 0.85); ctx.lineWidth = 1.2; ctx.stroke();
+    if (label) { ctx.fillStyle = S(1.6); ctx.font = '700 11.5px system-ui, "Microsoft YaHei", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, x + w / 2, y + h / 2 + 0.5, w - 8); }
   }
-  function txt(s, x, y, size, a, align) { ctx.fillStyle = S(a || 1.4); ctx.font = (size || 10) + 'px ui-monospace, Consolas, monospace'; ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); }
+  function txt(s, x, y, size, a, align) { ctx.fillStyle = S(a || 1.4); ctx.font = '600 ' + (size || 10) + 'px system-ui, "Microsoft YaHei", sans-serif'; ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); }
+  function stage(x, y, w, h, title, note, hue) {
+    box(x, y, w, h, '', hue, true);
+    txt(title, x + w / 2, y + h * (note ? 0.34 : 0.5), 14, 1.45);
+    if (note) txt(note, x + w / 2, y + h * 0.73, 11, 0.95);
+  }
+  function arrowHead(x, y, angle) {
+    ctx.beginPath(); ctx.moveTo(x, y);
+    ctx.lineTo(x - 7 * Math.cos(angle - 0.47), y - 7 * Math.sin(angle - 0.47));
+    ctx.lineTo(x - 7 * Math.cos(angle + 0.47), y - 7 * Math.sin(angle + 0.47));
+    ctx.closePath(); ctx.fillStyle = S(1.1); ctx.fill();
+  }
   function arrow(x1, y1, x2, y2, t, dh) {
-    ctx.strokeStyle = S(1.1); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-    var a = Math.atan2(y2 - y1, x2 - x1);
-    ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - 6 * Math.cos(a - 0.45), y2 - 6 * Math.sin(a - 0.45)); ctx.lineTo(x2 - 6 * Math.cos(a + 0.45), y2 - 6 * Math.sin(a + 0.45)); ctx.closePath(); ctx.fillStyle = S(1.1); ctx.fill();
+    ctx.strokeStyle = S(1.1); ctx.lineWidth = 1.25; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    arrowHead(x2, y2, Math.atan2(y2 - y1, x2 - x1));
     if (t != null) { var p = (t % 1 + 1) % 1; ctx.fillStyle = C(dh || 40, 2.4); ctx.beginPath(); ctx.arc(x1 + (x2 - x1) * p, y1 + (y2 - y1) * p, 2.4, 0, 6.283); ctx.fill(); }
   }
   function curve(x1, y1, cx, cy, x2, y2, t, dh) {
-    ctx.strokeStyle = S(1.1); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(cx, cy, x2, y2); ctx.stroke();
-    if (t != null) { var p = (t % 1 + 1) % 1, q = 1 - p; ctx.fillStyle = C(dh || 40, 2.4); ctx.beginPath(); ctx.arc(q * q * x1 + 2 * q * p * cx + p * p * x2, q * q * y1 + 2 * q * p * cy + p * p * y2, 2.4, 0, 6.283); ctx.fill(); }
+    ctx.strokeStyle = S(1.1); ctx.lineWidth = 1.25; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(cx, cy, x2, y2); ctx.stroke();
+    if (t != null) { arrowHead(x2, y2, Math.atan2(y2 - cy, x2 - cx)); var p = (t % 1 + 1) % 1, q = 1 - p; ctx.fillStyle = C(dh || 40, 2.4); ctx.beginPath(); ctx.arc(q * q * x1 + 2 * q * p * cx + p * p * x2, q * q * y1 + 2 * q * p * cy + p * p * y2, 2.4, 0, 6.283); ctx.fill(); }
   }
   function noisy(seed, i) { var v = Math.sin(seed * 12.9898 + i * 78.233) * 43758.5453; return v - Math.floor(v); }
 
   var SPECS = [
-    { venue: 'NeurIPS 2017', title: 'Attention Is All You Need', name: 'Transformer', gist: '每个词直接看全句，按相关度加权汇总', draw: function (t) {
-      [[30, 'Encoder'], [200, 'Decoder']].forEach(function (c, ci) {
-        var x = c[0], top = ci ? 22 : 62;
-        rr(x - 8, top - 8, 146, 200 - top + 8, 10); ctx.strokeStyle = S(0.7); ctx.setLineDash([4, 4]); ctx.stroke(); ctx.setLineDash([]);
-        txt(c[1] + ' × N', x + 65, 218, 10, 1.2);
-        var rows = ci ? ['Linear + Softmax', 'Feed Forward', 'Cross-Attention', 'Masked Self-Attn'] : ['Feed Forward', 'Add & Norm', 'Multi-Head Attn'];
-        rows.forEach(function (r, i) { box(x, top + i * 38, 130, 26, r, ci * 60 + i * 25, i === rows.length - 1); });
-        for (var i = rows.length - 1; i > 0; i--) arrow(x + 65, top + i * 38, x + 65, top + i * 38 - 12, t * 1.2 - i * 0.2, ci * 60);
-        arrow(x + 65, 200, x + 65, top + (rows.length - 1) * 38 + 26, t * 1.2, ci * 60);
+    { venue: 'NeurIPS 2017', title: 'Attention Is All You Need', name: 'Transformer', source: 'https://arxiv.org/abs/1706.03762', gist: '编码器用双向自注意力编码源序列；解码器屏蔽未来位置，再用交叉注意力读取编码结果。', draw: function (t) {
+      txt('源序列嵌入＋位置', 76, 10, 13); txt('右移目标嵌入＋位置', 282, 10, 13);
+      [[4, 151, 116], [204, 152, 169]].forEach(function (group) {
+        rr(group[0], 31, group[1], group[2], 10);
+        ctx.strokeStyle = S(0.66); ctx.setLineDash([3, 3]); ctx.stroke(); ctx.setLineDash([]);
       });
-      curve(160, 75, 180, 120, 200, 98, t * 0.9, 120);
-      txt('Q K V', 180, 136, 9, 1.2);
+      txt('编码器 × N', 79, 43, 12); txt('解码器 × N', 280, 43, 12);
+      stage(12, 55, 135, 33, '多头自注意力', '残差＋层归一化', 0);
+      stage(12, 105, 135, 33, '前馈网络', '残差＋层归一化', 0);
+      stage(212, 55, 136, 33, '掩码自注意力', '残差＋层归一化', 115);
+      stage(212, 105, 136, 33, '交叉注意力', '残差＋层归一化', 115);
+      stage(212, 155, 136, 33, '前馈网络', '残差＋层归一化', 115);
+      arrow(80, 18, 80, 30, t, 0); arrow(280, 18, 280, 30, t, 115);
+      arrow(80, 88, 80, 105, t + 0.2, 0);
+      arrow(280, 88, 280, 105, t + 0.2, 115); txt('Q', 293, 96, 11);
+      arrow(147, 121, 212, 121, t + 0.4, 40); txt('K, V', 178, 110, 11);
+      arrow(280, 138, 280, 155, t + 0.6, 115);
+      arrow(280, 188, 280, 207, null); box(210, 207, 140, 21, '线性层＋Softmax', 168, true);
     } },
-    { venue: 'CVPR 2016', title: 'Deep Residual Learning', name: 'ResNet', gist: '只学残差 F(x)，原输入 x 直接抄近路加回去', draw: function (t) {
+    { venue: 'CVPR 2016', title: 'Deep Residual Learning for Image Recognition', name: 'ResNet', source: 'https://arxiv.org/abs/1512.03385', gist: '残差分支学习 F(x)，尺寸相同时让输入 x 沿恒等捷径相加。', draw: function (t) {
       box(120, 20, 120, 26, 'weight layer', 0, true); txt('ReLU', 180, 64, 10, 1.4);
       box(120, 82, 120, 26, 'weight layer', 30, true);
       ctx.strokeStyle = C(80, 1); ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(180, 146, 12, 0, 6.283); ctx.stroke(); txt('+', 180, 146, 16, 2);
       arrow(180, 2, 180, 20, t, 0); arrow(180, 46, 180, 56, null); arrow(180, 70, 180, 82, null); arrow(180, 108, 180, 134, t + 0.5, 30); arrow(180, 158, 180, 196, t, 80);
       ctx.strokeStyle = C(80, 1.4); ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(180, 8); ctx.lineTo(300, 8); ctx.lineTo(300, 146); ctx.lineTo(194, 146); ctx.stroke();
+      arrowHead(194, 146, Math.PI);
       var p = (t * 0.8) % 1, L = 120 + 138 + 106, d = p * L, px, py;
       if (d < 120) { px = 180 + d; py = 8; } else if (d < 258) { px = 300; py = 8 + d - 120; } else { px = 300 - (d - 258); py = 146; }
       ctx.fillStyle = C(80, 2.6); ctx.beginPath(); ctx.arc(px, py, 2.6, 0, 6.283); ctx.fill();
       txt('identity x', 330, 80, 10, 1.4); txt('F(x)', 92, 64, 11, 1.4); txt('F(x) + x', 236, 176, 11, 1.6);
     } },
-    { venue: 'NeurIPS 2014', title: 'Generative Adversarial Nets', name: 'GAN', gist: '生成器造假、判别器打假，两边对抗着一起变强', draw: function (t) {
+    { venue: 'NeurIPS 2014', title: 'Generative Adversarial Nets', name: 'GAN', source: 'https://arxiv.org/abs/1406.2661', gist: '判别器学习区分真实与生成样本，生成器利用反馈学习生成更像真实数据的样本。', draw: function (t) {
       txt('z ~ noise', 34, 60, 10, 1.4);
       for (var i = 0; i < 16; i++) { ctx.fillStyle = C(i * 9, 1.4); ctx.fillRect(14 + (i % 4) * 10, 76 + Math.floor(i / 4) * 10, 8 * noisy(i, Math.floor(t * 3)), 8); }
-      box(80, 82, 70, 34, 'G', 0, true); arrow(56, 99, 80, 99, t, 0); arrow(150, 99, 196, 99, t + 0.3, 40); txt('G(z)', 173, 88, 9, 1.3);
-      txt('real x', 172, 166, 10, 1.4); arrow(196, 160, 222, 120, t + 0.6, 200);
-      box(222, 82, 70, 34, 'D', 60, true); arrow(292, 99, 316, 99, t, 60);
-      var real = Math.sin(t * 2) > 0; txt(real ? 'real?' : 'fake?', 338, 99, 11, 2);
+      box(80, 82, 70, 34, 'G', 0, true); arrow(56, 99, 80, 99, t, 0); arrow(150, 99, 222, 99, t + 0.3, 40); txt('G(z)', 183, 88, 9, 1.3);
+      txt('真实样本 x', 168, 166, 10, 1.4); arrow(195, 160, 237, 116, t + 0.6, 200);
+      box(222, 82, 70, 34, 'D', 60, true); arrow(292, 99, 315, 99, t, 60);
+      txt('真伪评分', 332, 77, 10, 1.5);
       curve(257, 116, 190, 200, 115, 116, t * 0.7, 300); txt('梯度回传', 186, 202, 10, 1.3);
     } },
-    { venue: 'NeurIPS 2020', title: 'Denoising Diffusion Probabilistic Models', name: 'DDPM', gist: '先一步步加噪成纯噪声，再学会一步步去噪还原', draw: function (t) {
+    { venue: 'NeurIPS 2020', title: 'Denoising Diffusion Probabilistic Models', name: 'DDPM', source: 'https://arxiv.org/abs/2006.11239', gist: '训练时给样本逐步加噪以学习逆过程，生成时从高斯噪声逐步去噪得到新样本。', draw: function (t) {
       for (var s = 0; s < 5; s++) {
         var x = 14 + s * 70, y = 70, lvl = s / 4;
         rr(x, y, 54, 54, 6); ctx.strokeStyle = S(1); ctx.lineWidth = 1; ctx.stroke();
@@ -189,15 +206,17 @@
       }
       txt('q(x_t | x_{t-1})  加噪 →', 180, 26, 10, 1.4); txt('← 去噪  p_θ(x_{t-1} | x_t)', 180, 178, 10, 1.6);
     } },
-    { venue: 'ICLR 2021', title: 'An Image is Worth 16x16 Words', name: 'ViT', gist: '把图片切成小块当“词”，直接送进 Transformer', draw: function (t) {
-      for (var i = 0; i < 9; i++) { var x = 14 + (i % 3) * 22, y = 50 + Math.floor(i / 3) * 22; ctx.fillStyle = C(i * 30, 0.8); ctx.fillRect(x, y, 20, 20); }
-      txt('patches', 47, 130, 10, 1.3); arrow(84, 83, 106, 83, t, 0);
-      for (var j = 0; j < 10; j++) { var tx = 110 + j * 22; rr(tx, 72, 18, 22, 3); ctx.fillStyle = j ? C(j * 30, 0.8) : C(180, 1.4); ctx.fill(); txt(j ? '' + j : '*', tx + 9, 83, 9, 1.6); arrow(tx + 9, 72, tx + 9, 56, t - j * 0.08, j * 30); }
-      txt('[CLS] + 位置编码', 210, 110, 10, 1.3);
-      box(106, 22, 230, 30, 'Transformer Encoder', 60, true);
-      arrow(121, 22, 121, 8, null); box(140, -6, 90, 20, 'MLP Head → 类别', 120, false);
+    { venue: 'ICLR 2021', title: 'An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale', name: 'ViT', source: 'https://arxiv.org/abs/2010.11929', gist: '图像块经线性投影成序列，加入分类标记和位置嵌入，再用 Transformer 编码。', draw: function (t) {
+      for (var i = 0; i < 9; i++) { var x = 18 + (i % 3) * 19, y = 17 + Math.floor(i / 3) * 19; ctx.fillStyle = C(i * 30, 0.65); ctx.fillRect(x, y, 17, 17); }
+      txt('切分图像块', 46, 86, 12);
+      arrow(80, 44, 120, 44, t, 0);
+      stage(120, 19, 224, 50, '图像块线性投影', '前置 [CLS]，加入位置嵌入', 0);
+      arrow(232, 69, 232, 104, t + 0.25, 60);
+      stage(120, 104, 224, 43, 'Transformer 编码器', '', 60);
+      arrow(232, 147, 232, 172, t + 0.5, 120);
+      stage(120, 172, 224, 44, '分类头', '读取编码后的 [CLS] 表征', 120);
     } },
-    { venue: 'ICML 2021', title: 'Learning Transferable Visual Models (CLIP)', name: 'CLIP', gist: '图和文字各自编码，配对的那一格相似度最高', draw: function (t) {
+    { venue: 'ICML 2021', title: 'Learning Transferable Visual Models From Natural Language Supervision', name: 'CLIP', source: 'https://arxiv.org/abs/2103.00020', gist: '分别编码图像和文本，用对比损失提高配对相似度并区分批内错配。', draw: function (t) {
       box(110, 4, 120, 24, 'Text Encoder', 0, true);
       box(4, 70, 80, 24, 'Image Enc.', 140, true);
       var hot = Math.floor(t * 1.2) % 4;
@@ -211,40 +230,48 @@
       }
       txt('对角线 = 正确配对', 300, 110, 10, 1.4); txt('对比学习', 300, 128, 10, 1.2);
     } },
-    { venue: 'ICLR 2022', title: 'LoRA: Low-Rank Adaptation', name: 'LoRA', gist: '原权重冻住不动，只训练旁边两块很小的矩阵', draw: function (t) {
-      box(40, 40, 120, 110, '', 0, false); txt('W  (冻结)', 100, 88, 12, 1.6); txt('d × d', 100, 108, 10, 1.2);
-      ctx.fillStyle = S(0.5); ctx.font = '13px sans-serif'; ctx.fillText('❄', 100, 60);
-      ctx.beginPath(); ctx.moveTo(200, 150); ctx.lineTo(300, 150); ctx.lineTo(270, 112); ctx.lineTo(230, 112); ctx.closePath(); ctx.fillStyle = C(80, 0.6); ctx.fill(); ctx.strokeStyle = C(80, 1.2); ctx.stroke(); txt('A  (r)', 250, 134, 10, 1.6);
-      ctx.beginPath(); ctx.moveTo(230, 82); ctx.lineTo(270, 82); ctx.lineTo(300, 44); ctx.lineTo(200, 44); ctx.closePath(); ctx.fillStyle = C(140, 0.6); ctx.fill(); ctx.strokeStyle = C(140, 1.2); ctx.stroke(); txt('B', 250, 62, 10, 1.6);
-      arrow(250, 112, 250, 84, t, 80);
-      arrow(100, 200, 100, 150, t, 0); arrow(170, 200, 250, 152, t + 0.2, 80); txt('x', 136, 210, 12, 1.6);
-      arrow(100, 40, 160, 10, t + 0.4, 0); arrow(250, 44, 196, 10, t + 0.6, 140); txt('h = Wx + BAx', 178, 4, 11, 1.8);
+    { venue: 'ICLR 2022', title: 'LoRA: Low-Rank Adaptation of Large Language Models', name: 'LoRA', source: 'https://arxiv.org/abs/2106.09685', gist: '冻结预训练权重 W₀，只训练低秩矩阵 A、B，缩放后把 BA 的增量加到原权重。', draw: function (t) {
+      txt('输入 x', 180, 11, 15, 1.55);
+      curve(168, 23, 89, 25, 89, 55, t, 115);
+      curve(192, 23, 272, 25, 272, 55, t, 30);
+      stage(19, 55, 140, 42, 'W₀ · 冻结', 'd_out × d_in', 115);
+      stage(202, 55, 140, 42, 'A · 降到秩 r', 'r × d_in', 30);
+      stage(202, 116, 140, 42, 'B · 投影回输出维', 'd_out × r', 30);
+      arrow(272, 97, 272, 116, t + 0.2, 30);
+      curve(89, 97, 89, 177, 166, 177, t + 0.3, 115);
+      curve(272, 158, 270, 177, 194, 177, t + 0.5, 30);
+      txt('× α/r', 276, 174, 11, 1.2, 'left');
+      ctx.beginPath(); ctx.arc(180, 177, 13, 0, 6.283); ctx.strokeStyle = S(1.1); ctx.stroke();
+      txt('+', 180, 177, 17, 1.55);
+      arrow(180, 190, 180, 204, null);
+      txt('h = W₀x + (α/r)BAx', 180, 218, 16, 1.55);
     } },
-    { venue: 'NeurIPS 2020', title: 'Retrieval-Augmented Generation', name: 'RAG', gist: '先去资料库检索相关段落，再带着证据生成答案', draw: function (t) {
-      box(4, 90, 60, 28, 'Query', 0, true); arrow(64, 104, 96, 104, t, 0);
-      box(96, 90, 76, 28, 'Retriever', 40, true);
-      ctx.strokeStyle = C(80, 1); ctx.beginPath(); ctx.ellipse(134, 168, 32, 8, 0, 0, 6.283); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(102, 168); ctx.lineTo(102, 196); ctx.ellipse(134, 196, 32, 8, 0, Math.PI, 0, true); ctx.lineTo(166, 168); ctx.stroke(); txt('向量索引', 134, 186, 9, 1.3);
-      arrow(134, 158, 134, 118, t + 0.3, 80);
-      for (var i = 0; i < 3; i++) { rr(196 + i * 5, 72 + i * 8, 46, 32, 3); ctx.fillStyle = C(i * 20 + 100, 0.5); ctx.fill(); ctx.strokeStyle = S(1); ctx.stroke(); }
-      txt('top-k', 228, 128, 10, 1.3); arrow(172, 104, 196, 96, t + 0.5, 40);
-      box(266, 82, 84, 30, 'Generator', 160, true); arrow(252, 96, 266, 96, t + 0.7, 160);
-      arrow(308, 82, 308, 40, t + 0.9, 200); txt('有出处的答案', 308, 28, 10, 1.6);
+    { venue: 'NeurIPS 2020', title: 'Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks', name: 'RAG', source: 'https://arxiv.org/abs/2005.11401', gist: '从外部索引检索候选段落，生成器结合问题与段落生成，再按检索概率聚合。', draw: function (t) {
+      stage(10, 14, 112, 36, '输入 x', '', 0);
+      stage(10, 82, 112, 40, '检索器', '查询向量匹配', 30);
+      stage(10, 154, 112, 36, '稠密向量索引', '', 30);
+      stage(145, 82, 124, 40, 'Top-k 段落 z', '及检索概率 p(z|x)', 75);
+      stage(207, 145, 144, 43, '生成器', '以 x、z 为条件', 135);
+      arrow(66, 50, 66, 82, t, 0); arrow(66, 154, 66, 122, t + 0.2, 30);
+      arrow(122, 102, 145, 102, t + 0.4, 75);
+      curve(122, 32, 334, 12, 334, 145, t + 0.2, 0);
+      curve(207, 122, 207, 135, 241, 145, t + 0.6, 75);
+      arrow(279, 188, 279, 208, t + 0.8, 135);
+      txt('按检索概率聚合输出', 272, 220, 13, 1.45);
     } },
-    { venue: 'ICLR 2023', title: 'ReAct: Reasoning + Acting', name: 'ReAct', gist: '想一步、调一次工具、看结果，再接着想', draw: function (t) {
-      ctx.strokeStyle = S(0.8); ctx.setLineDash([3, 5]); ctx.beginPath(); ctx.arc(180, 110, 78, 0, 6.283); ctx.stroke(); ctx.setLineDash([]);
-      box(140, 94, 80, 32, 'LLM', 0, true);
-      var nodes = [['Thought', 0], ['Action', 120], ['Observation', 240]];
-      nodes.forEach(function (n, i) {
-        var a = -Math.PI / 2 + i * 2.094, x = 180 + Math.cos(a) * 78, y = 110 + Math.sin(a) * 78;
-        var on = Math.floor(t * 0.9) % 3 === i;
-        box(x - 44, y - 13, 88, 26, n[0], n[1], on);
-      });
-      var p = (t * 0.3) % 1, aa = -Math.PI / 2 + p * 6.283;
-      ctx.fillStyle = C(60, 3); ctx.beginPath(); ctx.arc(180 + Math.cos(aa) * 78, 110 + Math.sin(aa) * 78, 3, 0, 6.283); ctx.fill();
-      txt('循环直到给出答案', 180, 216, 10, 1.4);
+    { venue: 'ICLR 2023', title: 'ReAct: Synergizing Reasoning and Acting in Language Models', name: 'ReAct', source: 'https://arxiv.org/abs/2210.03629', gist: '交替执行推理与行动，把工具或环境返回的观察加入上下文，再据此决定下一步。', draw: function (t) {
+      txt('任务＋当前上下文', 180, 18, 14, 1.45);
+      arrow(180, 30, 180, 49, t, 0);
+      stage(112, 49, 136, 45, '推理', 'Thought · 分析与规划', 0);
+      stage(212, 123, 136, 47, '行动', 'Action · 工具或环境', 115);
+      stage(12, 123, 136, 47, '观察', 'Observation · 返回结果', 65);
+      curve(224, 94, 273, 100, 280, 123, t + 0.2, 115);
+      arrow(212, 146, 148, 146, t + 0.4, 65);
+      curve(78, 123, 70, 100, 132, 94, t + 0.6, 0);
+      curve(280, 170, 270, 195, 221, 198, t + 0.8, 115);
+      txt('完成 · 返回答案', 172, 198, 13, 1.45);
     } },
-    { venue: 'ICLR 2017', title: 'Sparsely-Gated Mixture-of-Experts', name: 'MoE', gist: '路由器只挑几个专家干活，参数多但算得省', draw: function (t) {
+    { venue: 'ICLR 2017', title: 'Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer', name: 'MoE', source: 'https://arxiv.org/abs/1701.06538', gist: '门控网络为每个输入选少数专家，按门控权重合并它们的输出。', draw: function (t) {
       box(140, 190, 80, 24, 'token', 0, true); arrow(180, 190, 180, 162, t, 0);
       box(130, 136, 100, 26, 'Router', 40, true);
       var pick = Math.floor(t * 1.1) % 4;
@@ -253,9 +280,9 @@
         box(x, 60, 70, 34, 'Expert ' + (i + 1), i * 40 + 80, on);
         if (on) { arrow(180, 136, x + 35, 94, t + i * 0.1, i * 40 + 80); arrow(x + 35, 60, 180, 22, t + 0.5, i * 40 + 80); }
       }
-      box(130, -4, 100, 24, '加权合并', 200, false); txt('top-2', 268, 128, 10, 1.4);
+      box(130, 2, 100, 20, '门控加权合并', 200, false); txt('top-2 示意', 268, 128, 10, 1.4);
     } },
-    { venue: 'NeurIPS 2012', title: 'ImageNet Classification with Deep CNNs', name: 'AlexNet', gist: '卷积层一层层提特征，越深越抽象', draw: function (t) {
+    { venue: 'NeurIPS 2012', title: 'ImageNet Classification with Deep Convolutional Neural Networks', name: 'AlexNet', source: 'https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html', gist: '用多层卷积提取图像特征，再通过全连接层预测 ImageNet 的 1000 个类别。', draw: function (t) {
       var specs = [[10, 96, 22], [60, 76, 34], [112, 58, 44], [160, 44, 50], [204, 34, 54]];
       specs.forEach(function (s, i) {
         var x = s[0], h = s[1], d = s[2] * 0.4, y = 110 - h / 2;
@@ -269,7 +296,7 @@
       arrow(250, 110, 268, 110, t - 0.7, 180);
       txt('conv', 120, 190, 10, 1.3); txt('FC → 1000 类', 296, 170, 10, 1.4);
     } },
-    { venue: 'NAACL 2019', title: 'BERT: Pre-training of Deep Bidirectional Transformers', name: 'BERT', gist: '随机遮住一些词，让模型看左右两边把它猜出来', draw: function (t) {
+    { venue: 'NAACL 2019', title: 'BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding', name: 'BERT', source: 'https://arxiv.org/abs/1810.04805', gist: '掩码语言模型用双向上下文预测被选中的原始 token，这里画出替换为 [MASK] 的一例。', draw: function (t) {
       var toks = ['[CLS]', '我', '读', '[MASK]', '再', '提交'], hot = 3;
       toks.forEach(function (w, i) {
         var x = 6 + i * 58; rr(x, 168, 52, 24, 4); ctx.fillStyle = i === hot ? C(40, 1.6) : S(0.3); ctx.fill(); txt(w, x + 26, 180, 10, 1.6);
@@ -279,7 +306,7 @@
       for (var a = 0; a < 6; a++) for (var b = 0; b < 6; b++) if (a !== b && (a + b + Math.floor(t * 2)) % 5 === 0) curve(32 + a * 58, 132, (32 + a * 58 + 32 + b * 58) / 2, 150, 32 + b * 58, 132, null);
       arrow(209, 80, 209, 44, t, 40); box(160, 14, 98, 28, '预测：代码', 40, true);
     } },
-    { venue: 'NeurIPS 2020', title: 'Language Models are Few-Shot Learners', name: 'GPT-3', gist: '提示里放几个例子，模型就能照着做新任务，不用重新训练', draw: function (t) {
+    { venue: 'NeurIPS 2020', title: 'Language Models are Few-Shot Learners', name: 'GPT-3', source: 'https://arxiv.org/abs/2005.14165', gist: '把少量任务示例放入提示，模型在推理时利用上下文，权重无需更新。', draw: function (t) {
       rr(4, 10, 196, 190, 8); ctx.strokeStyle = S(1); ctx.lineWidth = 1; ctx.stroke(); txt('Prompt', 34, 26, 10, 1.6);
       var rows = [['苹果 →', 'apple'], ['猫 →', 'cat'], ['书 →', 'book'], ['代码 →', '?']];
       rows.forEach(function (r, i) {
@@ -290,7 +317,7 @@
       arrow(200, 104, 236, 104, t, 0); box(236, 84, 70, 40, 'GPT', 60, true); arrow(306, 104, 346, 104, t + 0.4, 60);
       txt('in-context learning', 280, 160, 10, 1.4); txt('175B 参数', 271, 66, 10, 1.3);
     } },
-    { venue: 'NeurIPS 2022', title: 'Training LMs to Follow Instructions (InstructGPT)', name: 'RLHF', gist: '先示范怎么答，再让人给回答排序训练奖励，最后用强化学习对齐', draw: function (t) {
+    { venue: 'NeurIPS 2022', title: 'Training Language Models to Follow Instructions with Human Feedback', name: 'InstructGPT', source: 'https://arxiv.org/abs/2203.02155', gist: '用示范做监督微调，用人工排序训练奖励模型，再通过 PPO 按奖励优化策略。', draw: function (t) {
       var step = Math.floor(t * 0.8) % 3;
       box(4, 20, 104, 60, '', 0, step === 0); txt('① SFT', 56, 38, 11, 1.8); txt('人写示范答案', 56, 60, 9, 1.4);
       box(128, 20, 104, 60, '', 60, step === 1); txt('② 奖励模型', 180, 38, 11, 1.8); txt('A > C > B 排序', 180, 60, 9, 1.4);
@@ -301,40 +328,45 @@
       curve(286, 154, 248, 184, 210, 154, t * 1.2 + 0.5, 60); txt('奖励分', 248, 186, 9, 1.3);
       txt('对齐人类偏好', 70, 150, 11, 1.5);
     } },
-    { venue: 'NeurIPS 2022', title: 'Chain-of-Thought Prompting', name: 'CoT', gist: '让模型先把中间推理一步步写出来，再给答案', draw: function (t) {
-      box(4, 90, 70, 30, '问题', 0, true);
+    { venue: 'NeurIPS 2022', title: 'Chain-of-Thought Prompting Elicits Reasoning in Large Language Models', name: 'CoT', source: 'https://arxiv.org/abs/2201.11903', gist: '在提示中给出带中间推理的示例，引导模型先生成推理步骤，再给出答案。', draw: function (t) {
+      box(4, 90, 70, 30, '新问题', 0, true);
+      txt('提示示例：问题 → 推理过程 → 答案', 156, 19, 12, 1.4);
       var n = Math.floor(t * 1.5) % 5;
       ['步骤 1', '步骤 2', '步骤 3'].forEach(function (s, i) { box(98 + i * 70, 50 + i * 30, 60, 26, s, 40 + i * 30, i < n); });
       arrow(74, 100, 98, 66, t, 40); arrow(158, 66, 168, 92, t + 0.3, 70); arrow(228, 96, 238, 122, t + 0.6, 100);
-      box(284, 150, 70, 30, '答案 ✓', 160, n >= 4); arrow(298, 140, 314, 150, t + 0.9, 160);
-      ctx.strokeStyle = S(0.6); ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(40, 120); ctx.quadraticCurveTo(120, 210, 284, 172); ctx.stroke(); ctx.setLineDash([]);
-      txt('直接回答（容易错）', 140, 196, 9, 1.2);
+      box(284, 150, 70, 30, '答案', 160, n >= 4); arrow(298, 136, 314, 150, t + 0.9, 160);
+      txt('模型在作答时生成推理步骤', 180, 202, 11, 1.2);
     } },
-    { venue: 'MICCAI 2015', title: 'U-Net: Convolutional Networks for Segmentation', name: 'U-Net', gist: '先下采样看全局，再上采样还原细节，同层用跳连补回位置信息', draw: function (t) {
-      var L = [[10, 20, 60], [60, 60, 44], [110, 100, 30], [160, 140, 20]];
-      L.forEach(function (l, i) {
-        box(l[0], l[1], 26, l[2], '', i * 30, true);
-        box(330 - l[0] - 26 + 10, l[1], 26, l[2], '', 200 - i * 30, true);
-        if (i < 3) { arrow(l[0] + 13, l[1] + l[2], L[i + 1][0] + 13, L[i + 1][1], t - i * 0.2, i * 30); arrow(330 - L[i + 1][0] - 3, L[i + 1][1], 330 - l[0] - 3, l[1] + l[2], t + i * 0.2, 200 - i * 30); }
-        if (i < 3) { ctx.strokeStyle = C(120, 1.2); ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(l[0] + 26, l[1] + l[2] / 2); ctx.lineTo(330 - l[0] - 16, l[1] + l[2] / 2); ctx.stroke(); ctx.setLineDash([]); }
+    { venue: 'MICCAI 2015', title: 'U-Net: Convolutional Networks for Biomedical Image Segmentation', name: 'U-Net', source: 'https://arxiv.org/abs/1505.04597', gist: '下采样提取上下文，上采样逐级恢复分辨率，同时拼接同尺度的编码特征。', draw: function (t) {
+      txt('下采样', 52, 19, 13); txt('上采样', 309, 19, 13);
+      var levels = [[18, 42], [63, 90], [108, 138]];
+      levels.forEach(function (level, i) {
+        var x = level[0], y = level[1], right = 320 - x;
+        box(x, y, 40, 27, '', 0, true); box(right, y, 40, 27, '', 135, true);
+        ctx.setLineDash([4, 4]); arrow(x + 40, y + 13, right, y + 13, null); ctx.setLineDash([]);
+        var nextX = i < 2 ? levels[i + 1][0] + 20 : 180;
+        var nextY = i < 2 ? levels[i + 1][1] : 190;
+        arrow(x + 20, y + 27, nextX, nextY, t - i * 0.2, 0);
+        arrow(360 - nextX, nextY, right + 20, y + 27, t + i * 0.2, 135);
       });
-      txt('skip connection', 175, 48, 9, 1.4); txt('下采样', 50, 196, 10, 1.4); txt('上采样', 300, 196, 10, 1.4);
+      box(146, 190, 68, 28, '瓶颈层', 60, true);
+      txt('同尺度特征裁剪后拼接', 180, 42, 11, 1.4);
     } },
-    { venue: 'NeurIPS 2022', title: 'FlashAttention: IO-Aware Exact Attention', name: 'FlashAttention', gist: '把注意力分块搬到片上 SRAM 里算完再写回，少读写显存', draw: function (t) {
+    { venue: 'NeurIPS 2022', title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness', name: 'FlashAttention', source: 'https://arxiv.org/abs/2205.14135', gist: '分块读入 Q、K、V，在线归一化 softmax，减少显存往返且不近似注意力。', draw: function (t) {
       box(4, 20, 120, 170, '', 0, false); txt('HBM 显存', 64, 34, 10, 1.6);
       for (var i = 0; i < 16; i++) { var x = 16 + (i % 4) * 25, y = 50 + Math.floor(i / 4) * 32; rr(x, y, 21, 26, 3); ctx.fillStyle = i === Math.floor(t * 2) % 16 ? C(60, 3) : C(i * 10, 0.6); ctx.fill(); }
-      box(220, 60, 130, 90, '', 120, true); txt('SRAM（片上）', 285, 76, 10, 1.6); txt('QKᵀ → softmax → ·V', 285, 104, 9, 1.6); txt('分块在线计算', 285, 126, 9, 1.4);
+      box(220, 60, 130, 90, '', 120, true); txt('SRAM（片上）', 285, 76, 11, 1.6); txt('QKᵀ / √dₖ', 285, 100, 11, 1.6); txt('在线 softmax 后聚合 V', 285, 124, 10, 1.4);
       arrow(124, 90, 220, 90, t, 60); arrow(220, 124, 124, 124, t + 0.5, 120);
       txt('读一块', 172, 80, 9, 1.3); txt('写结果', 172, 138, 9, 1.3); txt('结果精确，不是近似', 285, 176, 10, 1.4);
     } },
-    { venue: 'ICLR 2015', title: 'Adam: A Method for Stochastic Optimization', name: 'Adam', gist: '一阶动量定方向、二阶动量调步长，每个参数自适应学习率', draw: function (t) {
+    { venue: 'ICLR 2015', title: 'Adam: A Method for Stochastic Optimization', name: 'Adam', source: 'https://arxiv.org/abs/1412.6980', gist: '估计并校正梯度的一阶矩和二阶原点矩，为每个参数自适应地调整更新。', draw: function (t) {
       for (var k = 1; k < 6; k++) { ctx.strokeStyle = C(k * 20, 0.9); ctx.beginPath(); ctx.ellipse(110, 110, k * 20, k * 10, -0.4, 0, 6.283); ctx.stroke(); }
       var px = 200, py = 40, steps = Math.floor(t * 6) % 22;
       ctx.fillStyle = C(60, 2.6);
       for (var s = 0; s < steps; s++) { var nx = px + (110 - px) * 0.18, ny = py + (110 - py) * 0.18 + (s < 6 ? (s % 2 ? 6 : -6) * (1 - s / 6) : 0); ctx.strokeStyle = C(60, 1.6); ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(nx, ny); ctx.stroke(); px = nx; py = ny; ctx.beginPath(); ctx.arc(px, py, 2, 0, 6.283); ctx.fill(); }
       txt('m = β₁m + (1−β₁)g', 290, 60, 10, 1.6); txt('v = β₂v + (1−β₂)g²', 290, 84, 10, 1.6); txt('θ −= η·m̂ / (√v̂ + ε)', 290, 116, 10, 1.9);
     } },
-    { venue: 'COLM 2024', title: 'Mamba: Selective State Spaces', name: 'Mamba', gist: '状态空间递推，参数随输入变化，长序列也是线性复杂度', draw: function (t) {
+    { venue: 'COLM 2024', title: 'Mamba: Linear-Time Sequence Modeling with Selective State Spaces', name: 'Mamba', source: 'https://arxiv.org/abs/2312.00752', gist: '让 Δ、B、C 随输入变化，选择要保留或读取的信息，序列计算量随长度线性增长。', draw: function (t) {
       for (var i = 0; i < 5; i++) {
         var x = 20 + i * 68, on = Math.floor(t * 1.5) % 5 === i;
         box(x, 80, 48, 34, 'h' + (i + 1), i * 30, on);
@@ -344,20 +376,20 @@
       }
       txt('h_t = Ā h_{t−1} + B̄ x_t     Δ、B、C 由输入决定', 180, 146, 9, 1.5);
     } },
-    { venue: 'NeurIPS 2014', title: 'Sequence to Sequence Learning', name: 'Seq2Seq', gist: '编码器把整句压成一个向量，解码器再一个词一个词生成', draw: function (t) {
-      ['我', '写', '代码'].forEach(function (w, i) { var x = 6 + i * 52; box(x, 90, 40, 30, 'RNN', 0, true); txt(w, x + 20, 150, 11, 1.6); arrow(x + 20, 140, x + 20, 120, t - i * 0.2, 0); if (i < 2) arrow(x + 40, 105, x + 52, 105, t - i * 0.2, 0); });
+    { venue: 'NeurIPS 2014', title: 'Sequence to Sequence Learning with Neural Networks', name: 'Seq2Seq', source: 'https://arxiv.org/abs/1409.3215', gist: '一个 LSTM 把输入序列编码成固定长度向量，另一个 LSTM 逐步生成输出序列。', draw: function (t) {
+      ['我', '写', '代码'].forEach(function (w, i) { var x = 6 + i * 52; box(x, 90, 40, 30, 'LSTM', 0, true); txt(w, x + 20, 150, 11, 1.6); arrow(x + 20, 140, x + 20, 120, t - i * 0.2, 0); if (i < 2) arrow(x + 40, 105, x + 52, 105, t - i * 0.2, 0); });
       ctx.fillStyle = C(80, 2.2); ctx.beginPath(); ctx.arc(176, 105, 9, 0, 6.283); ctx.fill(); txt('c', 176, 84, 10, 1.6);
       arrow(146, 105, 166, 105, t, 80); arrow(186, 105, 206, 105, t + 0.4, 80);
-      ['I', 'write', 'code'].forEach(function (w, i) { var x = 206 + i * 52; box(x, 90, 40, 30, 'RNN', 140, true); txt(w, x + 20, 60, 11, 1.6); arrow(x + 20, 90, x + 20, 70, t - i * 0.2 + 0.6, 140); if (i < 2) arrow(x + 40, 105, x + 52, 105, t + i * 0.2, 140); });
+      ['I', 'write', 'code'].forEach(function (w, i) { var x = 206 + i * 52; box(x, 90, 40, 30, 'LSTM', 140, true); txt(w, x + 20, 60, 11, 1.6); arrow(x + 20, 90, x + 20, 70, t - i * 0.2 + 0.6, 140); if (i < 2) arrow(x + 40, 105, x + 52, 105, t + i * 0.2, 140); });
       txt('编码器', 74, 182, 10, 1.3); txt('解码器', 284, 182, 10, 1.3);
     } },
-    { venue: 'ICLR 2013 Workshop', title: 'Efficient Estimation of Word Representations (word2vec)', name: 'Word2Vec', gist: '词变成向量，语义关系变成向量加减', draw: function (t) {
+    { venue: 'ICLR 2013 Workshop', title: 'Efficient Estimation of Word Representations in Vector Space', name: 'Word2Vec', source: 'https://arxiv.org/abs/1301.3781', gist: '从词的上下文学习向量表示，部分语义类比可以用向量运算表示。', draw: function (t) {
       var O = [40, 190], P = { 国王: [150, 60], 男人: [120, 150], 女人: [230, 160], 女王: [260, 70] };
       Object.keys(P).forEach(function (k, i) { var p = P[k]; arrow(O[0], O[1], p[0], p[1], t + i * 0.25, i * 50); txt(k, p[0] + 10, p[1] - 10, 11, 1.8); });
       ctx.strokeStyle = C(160, 1.6); ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(120, 150); ctx.lineTo(230, 160); ctx.moveTo(150, 60); ctx.lineTo(260, 70); ctx.stroke(); ctx.setLineDash([]);
       txt('国王 − 男人 + 女人 ≈ 女王', 200, 16, 11, 2);
     } },
-    { venue: 'ICML 2015', title: 'Batch Normalization', name: 'BatchNorm', gist: '每层输出先按批次归一化再缩放平移，训练更稳更快', draw: function (t) {
+    { venue: 'ICML 2015', title: 'Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift', name: 'BatchNorm', source: 'https://arxiv.org/abs/1502.03167', gist: '训练时按小批量标准化特征，再应用可学习的缩放与平移。', draw: function (t) {
       for (var i = 0; i < 24; i++) { var v = noisy(i, 3) * 2 - 1, sh = Math.sin(t * 2 + i) * 4; ctx.fillStyle = C(i * 8, 1.2); ctx.fillRect(14 + i * 5, 140 - (v * 50 + 40) + sh, 4, 4); }
       txt('分布乱飘', 74, 190, 10, 1.4);
       arrow(140, 110, 196, 110, t, 60); box(150, 76, 40, 26, 'BN', 60, true);
@@ -365,7 +397,7 @@
       for (var x = 0; x <= 120; x += 3) { var z = (x - 60) / 20, y = 150 - 70 * Math.exp(-z * z / 2); x ? ctx.lineTo(210 + x, y) : ctx.moveTo(210 + x, y); }
       ctx.stroke(); txt('μ = 0, σ = 1 → γx̂ + β', 270, 176, 10, 1.6);
     } },
-    { venue: 'CVPR 2016', title: 'You Only Look Once', name: 'YOLO', gist: '整张图只看一遍，网格直接回归框和类别，实时检测', draw: function (t) {
+    { venue: 'CVPR 2016', title: 'You Only Look Once: Unified, Real-Time Object Detection', name: 'YOLO', source: 'https://arxiv.org/abs/1506.02640', gist: '一次网络前向，为各网格预测边界框、置信度和条件类别概率。', draw: function (t) {
       rr(10, 10, 200, 190, 4); ctx.strokeStyle = S(1.2); ctx.stroke();
       ctx.strokeStyle = S(0.5); for (var i = 1; i < 7; i++) { ctx.beginPath(); ctx.moveTo(10 + i * 200 / 7, 10); ctx.lineTo(10 + i * 200 / 7, 200); ctx.moveTo(10, 10 + i * 190 / 7); ctx.lineTo(210, 10 + i * 190 / 7); ctx.stroke(); }
       var cell = Math.floor(t * 1.5) % 3, bx = [[40, 40, 70, 90], [120, 90, 70, 80], [60, 130, 90, 55]][cell];
@@ -373,15 +405,17 @@
       txt(['人 0.92', '狗 0.88', '车 0.81'][cell], bx[0] + 30, bx[1] - 8, 10, 2.2);
       txt('S×S 网格', 280, 40, 11, 1.6); txt('每格预测 B 个框', 280, 70, 10, 1.4); txt('(x, y, w, h, conf)', 280, 92, 10, 1.4); txt('+ 类别概率', 280, 114, 10, 1.4); txt('一次前向 → 实时', 280, 160, 11, 1.8);
     } },
-    { venue: 'CVPR 2022', title: 'High-Resolution Image Synthesis with Latent Diffusion', name: 'Stable Diffusion', gist: '先压到小的潜空间里做扩散，再解码回大图，省算力', draw: function (t) {
-      box(4, 80, 50, 50, '图像', 0, true); arrow(54, 105, 80, 105, t, 0); box(80, 90, 44, 30, 'VAE', 40, true); arrow(124, 105, 146, 105, t + 0.2, 40);
-      rr(146, 50, 110, 110, 8); ctx.strokeStyle = C(80, 1.2); ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]); txt('潜空间 z', 201, 64, 10, 1.6);
-      box(166, 84, 70, 30, 'U-Net 去噪', 80, true);
-      curve(236, 99, 252, 120, 236, 130, t * 1.4, 80); curve(166, 130, 150, 120, 166, 99, t * 1.4 + 0.5, 80); txt('×T 步', 201, 140, 9, 1.3);
-      arrow(201, 20, 201, 84, t + 0.4, 160); txt('文字提示（交叉注意力）', 201, 10, 10, 1.6);
-      arrow(256, 105, 280, 105, t + 0.6, 120); box(280, 90, 34, 30, 'Dec', 120, true); arrow(314, 105, 330, 105, t + 0.8, 120); txt('大图', 344, 105, 10, 1.6);
+    { venue: 'CVPR 2022', title: 'High-Resolution Image Synthesis with Latent Diffusion Models', name: '潜空间扩散', source: 'https://arxiv.org/abs/2112.10752', gist: '在压缩潜空间训练扩散模型。文生图时从潜变量噪声开始去噪，再解码为像素。', draw: function (t) {
+      stage(116, 10, 128, 38, '文本提示', '编码为条件', 125);
+      stage(8, 91, 94, 44, '潜空间噪声', 'z_T', 0);
+      stage(116, 91, 128, 44, 'U-Net 去噪', '重复 T 步，得到 z₀', 50);
+      stage(258, 91, 94, 44, 'VAE 解码', '潜变量 → 像素', 100);
+      arrow(180, 48, 180, 91, t, 125); txt('交叉注意力', 192, 69, 10, 1.25, 'left');
+      arrow(102, 113, 116, 113, t + 0.2, 0); arrow(244, 113, 258, 113, t + 0.6, 100);
+      arrow(305, 135, 305, 172, t + 0.8, 100); stage(258, 172, 94, 36, '生成图像', '', 100);
+      txt('文生图推理流程', 118, 198, 13, 1.25);
     } },
-    { venue: 'NeurIPS 2023', title: 'Direct Preference Optimization', name: 'DPO', gist: '不训练奖励模型，直接用“好答案 vs 差答案”对比来调模型', draw: function (t) {
+    { venue: 'NeurIPS 2023', title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model', name: 'DPO', source: 'https://arxiv.org/abs/2305.18290', gist: '用偏好样本对优化策略，提高优选答案相对参考策略的对数概率优势。', draw: function (t) {
       box(4, 30, 90, 30, '提示 x', 0, true);
       box(130, 6, 110, 30, '偏好 y_w  ✓', 120, true); box(130, 56, 110, 30, '不偏好 y_l  ✗', 330, false);
       arrow(94, 40, 130, 22, t, 120); arrow(94, 50, 130, 70, t + 0.3, 330);
@@ -389,35 +423,35 @@
       txt('拉高 y_w、压低 y_l 的相对概率', 185, 186, 10, 1.6); txt('参考模型 π_ref 防止跑偏', 185, 206, 9, 1.3);
       ctx.strokeStyle = S(0.6); ctx.setLineDash([4, 4]); ctx.strokeRect(278, 120, 76, 52); ctx.setLineDash([]); txt('无需 RM', 316, 140, 10, 1.4); txt('无需 PPO', 316, 158, 10, 1.4);
     } },
-    { venue: 'NeurIPS 2023', title: 'Toolformer: LMs Can Teach Themselves to Use Tools', name: 'Toolformer', gist: '模型自己学会在文本里插入 API 调用，拿到结果再继续写', draw: function (t) {
+    { venue: 'NeurIPS 2023', title: 'Toolformer: Language Models Can Teach Themselves to Use Tools', name: 'Toolformer', source: 'https://arxiv.org/abs/2302.04761', gist: '训练时筛选有助于预测后文的 API 调用，推理时把工具结果插回序列后继续生成。', draw: function (t) {
       var parts = ['总价是', '[Calc(39×2)', '→ 78]', '元'], xs = [8, 70, 182, 248];
       parts.forEach(function (p, i) { rr(xs[i] - 4, 40, i === 1 ? 110 : i === 2 ? 60 : 56, 28, 4); ctx.fillStyle = i === 1 || i === 2 ? C(i * 60, 1.4) : S(0.3); ctx.fill(); txt(p, xs[i] + (i === 1 ? 51 : i === 2 ? 26 : 24), 54, 11, 1.8); });
       box(90, 130, 80, 30, 'Calculator', 60, true); box(190, 130, 70, 30, 'Search', 100, false); box(280, 130, 70, 30, 'QA', 140, false);
       arrow(125, 68, 130, 130, t, 60); arrow(150, 130, 200, 68, t + 0.5, 120);
       txt('只保留让后文更好预测的调用', 180, 196, 10, 1.6);
     } },
-    { venue: 'ICCV 2023', title: 'Segment Anything', name: 'SAM', gist: '给一个点或一个框当提示，就能切出任意物体', draw: function (t) {
+    { venue: 'ICCV 2023', title: 'Segment Anything', name: 'SAM', source: 'https://arxiv.org/abs/2304.02643', gist: '分别编码图像和点、框等提示，掩码解码器结合两者预测分割掩码。', draw: function (t) {
       box(4, 70, 80, 30, 'Image Enc.', 0, true); box(4, 130, 80, 30, 'Prompt Enc.', 60, true);
       arrow(84, 85, 140, 105, t, 0); arrow(84, 145, 140, 115, t + 0.3, 60);
       box(140, 92, 80, 34, 'Mask Dec.', 120, true); arrow(220, 109, 244, 109, t + 0.6, 120);
       rr(244, 40, 110, 140, 6); ctx.strokeStyle = S(1); ctx.stroke();
       var k = Math.floor(t) % 3, cx = [280, 320, 300][k], cy = [90, 140, 110][k];
       ctx.fillStyle = C(k * 80 + 40, 1.6); ctx.beginPath(); ctx.ellipse(cx, cy, 26, 18 + k * 4, 0.3, 0, 6.283); ctx.fill();
-      ctx.fillStyle = C(0, 3); ctx.beginPath(); ctx.arc(cx, cy, 3, 0, 6.283); ctx.fill(); txt('点提示', 186, 60, 10, 1.4); txt('SA-1B · 10 亿掩码', 300, 196, 9, 1.3);
+      ctx.fillStyle = C(0, 3); ctx.beginPath(); ctx.arc(cx, cy, 3, 0, 6.283); ctx.fill(); txt('点提示', 186, 60, 10, 1.4); txt('SA-1B · 逾 10 亿掩码', 300, 196, 9, 1.3);
     } },
   ];
   /* 供其他模块（荣誉证书栏的论文速览卡片）复用这些示意图：临时把画笔换成目标画布 */
   window.PaperViz = {
     count: SPECS.length,
-    info: function (i) { var s = SPECS[i]; return { venue: s.venue, title: s.title, name: s.name, gist: s.gist }; },
+    info: function (i) { var s = SPECS[i]; return { venue: s.venue, title: s.title, name: s.name, gist: s.gist, source: s.source }; },
     render: function (c2, i, t) {
       var main = ctx, sI = ink, sA = inkA, sH = hueS, dk = isDark();
-      ctx = c2; ink = dk ? '226,236,232' : '24,38,46'; inkA = dk ? 0.62 : 0.5; hueS = seasonHue() + 40;
+      ctx = c2; ink = dk ? '232,242,242' : '29,45,54'; inkA = 0.72; hueS = seasonHue() + 40;
       try { SPECS[i].draw(t); } finally { ctx = main; ink = sI; inkA = sA; hueS = sH; }
     }
   };
   var spec = { i: Math.floor(Math.random() * SPECS.length), start: 0, x: 0, y: 0, sc: 1, leaving: 0 };
-  var SPEC_MS = 9000, SPEC_FADE = 500;
+  var SPEC_MS = 10000, SPEC_FADE = 500, SPEC_W = 384, SPEC_H = 311;
   /* 判断屏幕上某点是不是“空背景”：透明底、没有直接文字的容器 */
   var bgCache = null;
   function isBgEl(el) {
@@ -445,25 +479,39 @@
   }
   /* 每次换图都找当前屏幕上最空的一块地方放，尽量不压住正文 */
   function placeSpec() {
-    var sc = W < 780 ? Math.min(0.78, (W - 24) / 390) : W < 1200 ? 0.85 : W < 1700 ? 0.92 : 1.05;
+    var sc = W < 780 ? Math.min(0.78, (W - 24) / SPEC_W) : W < 1200 ? 0.85 : W < 1700 ? 0.96 : 1.08;
     spec.sc = sc;
-    var w = 380 * sc, h = 280 * sc, best = -1, bx = 16, by = H - h - 20;
+    var w = SPEC_W * sc, h = SPEC_H * sc, best = -1, bx = 16, by = H - h - 20;
     bgCache = new Map();
     var xs = W < 780 ? [12] : [16, W * 0.25 - w / 2, W * 0.5 - w / 2, W * 0.75 - w / 2, W - w - 16];
     var ys = [80, H * 0.3, H * 0.5 - h / 2, H * 0.62, H - h - 20];
     xs.forEach(function (x) { ys.forEach(function (y) {
       x = Math.max(8, Math.min(W - w - 8, x)); y = Math.max(76, Math.min(H - h - 16, y));
-      var sc2 = emptiness(x, y, w, h) + Math.random() * 0.04;
+      var sc2 = emptiness(x, y, w, h);
       if (sc2 > best) { best = sc2; bx = x; by = y; }
     }); });
     bgCache = null;
-    spec.x = bx; spec.y = by; spec.ok = best >= 0.7;   // 找不到足够空的位置就先不显示，等滚动后再找
+    spec.x = bx; spec.y = by; spec.ok = best >= 0.85;   // 找不到足够空的位置就先不显示，等滚动后再找
   }
   var scrollT = 0;
   window.addEventListener('scroll', function () {
     clearTimeout(scrollT);
     scrollT = setTimeout(function () { if (!spec.leaving) spec.leaving = performance.now(); }, 500);
   }, { passive: true });
+  function drawSpecSummary(text) {
+    ctx.font = '600 12px system-ui, "Microsoft YaHei", sans-serif';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = S(1.55);
+    var line = '', y = 41;
+    for (var char of text) {
+      if (ctx.measureText(line + char).width > SPEC_W - 32) {
+        ctx.fillText(line, 16, y);
+        y += 16;
+        line = '';
+      }
+      line += char;
+    }
+    ctx.fillText(line, 16, y);
+  }
   function drawSpec(now) {
     if (!spec.start) spec.start = now;
     var el = now - spec.start;
@@ -475,24 +523,23 @@
       fade = Math.min(fade, lv);
     }
     if (fade <= 0 || !spec.ok) return;
-    if (W < 780) fade *= 0.75;
     var dk = isDark(), sp = SPECS[spec.i], t = now / 1000;
-    ink = dk ? '226,236,232' : '24,38,46'; inkA = (dk ? 0.24 : 0.2) * fade; hueS = seasonHue() + 40;
-    var wob = Math.sin(t * 0.3) * 4;
+    ink = dk ? '232,242,242' : '29,45,54'; inkA = 0.55; hueS = seasonHue() + 40;
     ctx.save();
-    ctx.translate(spec.x, spec.y + wob); ctx.scale(spec.sc, spec.sc);
-    /* 标题：会议 + 论文名 + 一句话核心理解 */
-    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    ctx.font = '700 11px ui-monospace, Consolas, monospace'; ctx.fillStyle = C(0, 2.2); ctx.fillText(sp.venue + '  ·  ' + sp.name, 0, 0);
-    ctx.font = '600 14px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = S(2.4); ctx.fillText(sp.title, 0, 20);
-    ctx.font = '12.5px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = S(2); ctx.fillText('核心：' + sp.gist, 0, 39);
-    ctx.translate(10, 56);
+    ctx.translate(spec.x, spec.y); ctx.scale(spec.sc, spec.sc); ctx.globalAlpha = 0.82 * fade;
+    rr(0, 0, SPEC_W, SPEC_H, 15);
+    ctx.fillStyle = dk ? '#142127' : '#f9fcfd'; ctx.fill();
+    ctx.strokeStyle = S(0.38); ctx.lineWidth = 1; ctx.stroke();
+    txt(sp.name, 16, 21, 16, 1.8, 'left');
+    txt(sp.venue, SPEC_W - 16, 21, 11, 1.2, 'right');
+    drawSpecSummary(sp.gist);
+    ctx.translate(12, 69);
     sp.draw(t * 0.55);
+    ctx.fillStyle = C(0, 0.78); ctx.fillRect(4, 233, (SPEC_W - 32) * el / SPEC_MS, 2);
     ctx.restore();
-    /* 进度点 */
-    ctx.save(); ctx.translate(spec.x, spec.y + wob + 270 * spec.sc);
-    for (var d = 0; d < SPECS.length; d++) { ctx.fillStyle = d === spec.i ? C(0, 2.4) : S(0.8); ctx.beginPath(); ctx.arc(4 + d * 10, 0, d === spec.i ? 3 : 2, 0, 6.283); ctx.fill(); }
-    ctx.restore();
+  }
+  function isOverSpec(x, y) {
+    return spec.ok && x >= spec.x && y >= spec.y && x <= spec.x + SPEC_W * spec.sc && y <= spec.y + SPEC_H * spec.sc;
   }
 
   /* ================= 鼠标透镜的几种模式 ================= */
@@ -749,10 +796,8 @@
       ctx.beginPath(); ctx.moveTo(st.x, st.y); ctx.lineTo(st.x - st.vx * 16, st.y - st.vy * 16); ctx.stroke();
     }
 
-    drawSpec(now);
-
     if (mouse.active) { mouse.x += (mouse.tx - mouse.x) * 0.16; mouse.y += (mouse.ty - mouse.y) * 0.16; }
-    var idle = now - lastMove, lens = mouse.active && mouse.bg ? Math.max(0, Math.min(1, 1 - (idle - 1600) / 900)) : 0;
+    var idle = now - lastMove, lens = mouse.active && mouse.bg && !isOverSpec(mouse.x, mouse.y) ? Math.max(0, Math.min(1, 1 - (idle - 1600) / 900)) : 0;
 
     /* 点阵：鼠标附近变成指向鼠标的小箭头（梯度场） */
     var R = 150;
@@ -808,6 +853,8 @@
       }
     }
 
+    drawSpec(now);
+
     /* 鼠标透镜：每 7 秒或每次重新移动时换一种 AI 核心概念的可视化 */
     if (lens) {
       if (!modeStart) modeStart = now;
@@ -838,6 +885,7 @@
     draw(now);
   }
 
+  if (reduce.matches) return;
   window.addEventListener('resize', resize, { passive: true });
   window.addEventListener('scroll', function () { scrollY = window.scrollY || 0; }, { passive: true });
   window.addEventListener('pointermove', function (e) {

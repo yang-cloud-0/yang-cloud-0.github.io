@@ -21,7 +21,8 @@ const projects = [
     "commitHistory": "https://github.com/yang-cloud-0/deepsearch-agents/compare/main...feat/guardrails-eval",
     "contributions": [
       { "number": 3, "label": "研究报告证据核查技能", "url": "https://github.com/didilili/deepsearch-agents/pull/3" },
-      { "number": 4, "label": "PDF 导出保留来源链接", "url": "https://github.com/didilili/deepsearch-agents/pull/4" }
+      { "number": 4, "label": "PDF 导出保留来源链接", "url": "https://github.com/didilili/deepsearch-agents/pull/4" },
+      { "number": 5, "label": "RAGFlow 临时会话清理", "url": "https://github.com/didilili/deepsearch-agents/pull/5" }
     ],
     "commits": 7,
     "commitLabel": "次二开提交",
@@ -34,7 +35,7 @@ const projects = [
       },
       {
         "label": "开源贡献：",
-        "text": "向上游提交证据核查技能与 PDF 导出改进。证据表标明来源、缺失和分歧，导出后可点击网页出处。技能加载、只读权限和 PDF 链接均有离线回归测试。"
+        "text": "向上游提交证据核查技能、PDF 来源链接和 RAGFlow 会话清理。RAGFlow 修复覆盖断线、HTTP 503 和清理失败等 6 个离线回归用例。"
       }
     ]
   },

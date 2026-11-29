@@ -9,10 +9,10 @@
 
   /* ---------------- 状态 ---------------- */
   var SEASONS = [
-    { id: 'spring', name: '春', desc: '花瓣 · 粉绿' },
-    { id: 'summer', name: '夏', desc: '冰晶 · 冰蓝' },
-    { id: 'autumn', name: '秋', desc: '落叶 · 琥珀' },
-    { id: 'winter', name: '冬', desc: '暖光 · 余烬' }
+    { id: 'spring', name: '春', desc: '粉绿花瓣', icon: '✿' },
+    { id: 'summer', name: '夏', desc: '冰蓝微光', icon: '◇' },
+    { id: 'autumn', name: '秋', desc: '琥珀落叶', icon: '❧' },
+    { id: 'winter', name: '冬', desc: '霜蓝星光', icon: '❄︎' }
   ];
   var TIMES = [
     { id: 'dawn', name: '清晨', desc: '朝霞' },
@@ -25,7 +25,7 @@
     { id: 'rain', name: '雨' }, { id: 'snow', name: '雪' }, { id: 'storm', name: '雷雨' }, { id: 'fog', name: '雾' }
   ];
   var W_NAME = { clear: '晴', cloudy: '多云', fog: '雾', rain: '雨', snow: '雪', storm: '雷雨' };
-  var W_ICON = { clear: '☀', cloudy: '☁', fog: '〰', rain: '☂', snow: '❄', storm: '⚡' };
+  var W_ICON = { auto: '↻', clear: '☀︎', cloudy: '☁︎', fog: '≋', rain: '☂︎', snow: '❄︎', storm: 'ϟ' };
   function autoSeason(m) { return m >= 2 && m <= 4 ? 'spring' : m >= 5 && m <= 7 ? 'summer' : m >= 8 && m <= 9 ? 'autumn' : 'winter'; }
   function autoTime(h) { return h >= 5 && h < 8 ? 'dawn' : h >= 8 && h < 17 ? 'day' : h >= 17 && h < 20 ? 'dusk' : 'night'; }
   var st = { season: null, time: null, weather: 'auto', hour: null };   // null = 自动
@@ -60,13 +60,13 @@
       '<span class="amb-txt"><b class="amb-time">--:--</b><span class="amb-wx">定位中</span></span><span class="amb-ico" aria-hidden="true">☀</span>' +
     '</button>' +
     '<div class="amb-panel" id="amb-panel" role="dialog" aria-label="氛围控制台" hidden>' +
-      '<div class="amb-head"><b>氛围控制台</b><span>拖动弧线上的太阳调时间，下面选季节、天气和声音</span></div>' +
+      '<div class="amb-head"><b>氛围控制台</b><span>拖动光标调节时间，点选下方的季节、天气和声音</span></div>' +
       '<div class="amb-dial"><svg viewBox="0 0 240 92" role="slider" tabindex="0" aria-label="拖动太阳调节时间" aria-valuemin="0" aria-valuemax="24" aria-valuenow="12"><defs><linearGradient id="ambg" x1="0" x2="1"><stop offset="0" stop-color="#3b4a7a"/><stop offset=".22" stop-color="#f3a46b"/><stop offset=".33" stop-color="#ffd36b"/><stop offset=".7" stop-color="#ffd36b"/><stop offset=".8" stop-color="#f08a5d"/><stop offset=".92" stop-color="#5b4f8f"/><stop offset="1" stop-color="#3b4a7a"/></linearGradient></defs>' +
         '<path d="M14 82 A106 72 0 0 1 226 82" fill="none" stroke="url(#ambg)" stroke-width="7" stroke-linecap="round" opacity=".9"/>' +
         '<path class="amb-hit" d="M14 82 A106 72 0 0 1 226 82" fill="none" stroke="transparent" stroke-width="34"/><g class="amb-ticks"></g><circle class="amb-sun-halo" r="15" cx="120" cy="10"/><circle class="amb-sun" r="9" cx="120" cy="10"/><text class="amb-clock" x="120" y="80" text-anchor="middle">--:--</text></svg></div>' +
       '<div class="amb-row"><span class="amb-lab">时段</span><div class="amb-chips" data-k="time"></div></div>' +
-      '<div class="amb-row"><span class="amb-lab">季节</span><div class="amb-chips" data-k="season"></div></div>' +
-      '<div class="amb-row"><span class="amb-lab">天气</span><div class="amb-chips" data-k="weather"></div></div>' +
+      '<div class="amb-row"><span class="amb-lab">季节</span><div class="amb-chips" data-k="season" role="group" aria-label="季节"></div></div>' +
+      '<div class="amb-row"><span class="amb-lab">天气</span><div class="amb-chips" data-k="weather" role="group" aria-label="天气"></div></div>' +
       '<div class="amb-row"><span class="amb-lab">声音</span><div class="amb-snd-row"><div class="amb-chips amb-snds" data-k="sound"><button type="button" class="amb-chip" data-s="">关</button><button type="button" class="amb-chip" data-s="rain">细雨</button><button type="button" class="amb-chip" data-s="storm">雷雨</button><button type="button" class="amb-chip" data-s="noise">白噪音</button></div><input type="range" class="amb-vol" min="0" max="100" value="55" aria-label="音量"></div></div>' +
       '<p class="amb-foot"><span class="amb-live">正在定位你所在的城市…</span><button type="button" class="amb-reset">全部跟随真实</button></p>' +
     '</div>';
@@ -76,9 +76,13 @@
 
   function chips(k, list) {
     var host = $('.amb-chips[data-k="' + k + '"]', box);
-    var html = (k === 'weather' ? '' : '<button type="button" class="amb-chip" data-v="">自动</button>');
-    list.forEach(function (o) { html += '<button type="button" class="amb-chip" data-v="' + o.id + '">' + o.name + (o.desc ? '<small>' + o.desc + '</small>' : '') + '</button>'; });
-    host.innerHTML = html;
+    var choices = k === 'weather' ? list : [{ id: '', name: '自动', icon: k === 'season' ? '↻' : '' }].concat(list);
+    host.innerHTML = choices.map(function (o) {
+      var icon = k === 'weather' ? W_ICON[o.id] : o.icon;
+      return '<button type="button" class="amb-chip" data-v="' + o.id + '">' +
+        (icon ? '<span class="amb-choice-icon" aria-hidden="true">' + icon + '</span>' : '') +
+        '<span>' + o.name + '</span>' + (o.desc ? '<small>' + o.desc + '</small>' : '') + '</button>';
+    }).join('');
     $$('.amb-chip', host).forEach(function (b) {
       b.addEventListener('click', function () {
         var v = b.dataset.v;
@@ -287,7 +291,7 @@
     function newDeco(init) {
       var s = curSeason;
       var d = { x: Math.random() * W, y: init ? Math.random() * H : (s === 'winter' ? H + 10 : -14), s: rnd(4, 8), ph: Math.random() * 6.28, rot: Math.random() * 6.28, vr: rnd(-0.03, 0.03) };
-      if (s === 'winter') { d.vy = -rnd(0.25, 0.6); d.s = rnd(1.2, 2.6); }
+      if (s === 'winter') { d.vy = -rnd(0.2, 0.45); d.s = rnd(2, 4); }
       else if (s === 'summer') { d.vy = rnd(0.1, 0.3); }
       else if (s === 'autumn') { d.vy = rnd(0.5, 1.0); d.c = LEAF[Math.floor(Math.random() * LEAF.length)]; d.s = rnd(6, 10); }
       else { d.vy = rnd(0.35, 0.75); d.c = PETAL[Math.floor(Math.random() * PETAL.length)]; }
@@ -319,7 +323,7 @@
     }
     function leaf(d, t) {
       ctx.scale(Math.cos(t * 1.6 + d.ph), 1);           // 翻转，像在空中打转
-      ctx.fillStyle = 'rgba(' + d.c + ',.55)';
+      ctx.fillStyle = 'rgba(' + d.c + ',.69)';
       ctx.beginPath();
       ctx.moveTo(0, -d.s);
       ctx.quadraticCurveTo(d.s * 0.8, -d.s * 0.2, 0, d.s);
@@ -333,7 +337,7 @@
       var t = now / 1000, k = scene(), dk = dark(), tk = root.dataset.time || 'day', ss = curSeason;
       ctx.clearRect(0, 0, W, H);
 
-      var tint = ss === 'summer' ? '120,210,240' : ss === 'winter' ? '255,170,100' : ss === 'spring' ? '255,170,200' : '240,160,80';
+      var tint = ss === 'summer' ? '120,210,240' : ss === 'winter' ? '165,199,244' : ss === 'spring' ? '255,170,200' : '240,160,80';
       var tg = ctx.createLinearGradient(0, 0, 0, H);
       tg.addColorStop(0, 'rgba(' + tint + ',' + (dk ? 0.07 : 0.09) + ')');
       tg.addColorStop(0.5, 'rgba(' + tint + ',0)');
@@ -348,14 +352,13 @@
         ctx.fillStyle = hz; ctx.fillRect(0, 0, W, H);
       }
 
-      var clearish = k === 'clear' || k === 'cloudy';
       if (tk === 'night') {
         for (var s = 0; s < stars.length; s++) {
-          var sr0 = stars[s], a = (clearish ? 1 : 0.35) * (0.25 + 0.35 * Math.sin(t * 1.6 + sr0.ph));
+          var sr0 = stars[s], a = (k === 'clear' ? 1 : 0.22) * (0.35 + 0.25 * Math.sin(t * 1.6 + sr0.ph));
           ctx.fillStyle = dk ? 'rgba(220,230,255,' + a + ')' : 'rgba(70,90,140,' + a * 0.6 + ')';
           ctx.beginPath(); ctx.arc(sr0.x, sr0.y, sr0.r, 0, 6.283); ctx.fill();
         }
-        if (clearish) {
+        if (k === 'clear') {
           var mx = W - 140, my = 130, mg = ctx.createRadialGradient(mx, my, 0, mx, my, 120);
           mg.addColorStop(0, dk ? 'rgba(255,244,210,.22)' : 'rgba(150,160,210,.18)'); mg.addColorStop(1, 'rgba(255,244,210,0)');
           ctx.fillStyle = mg; ctx.fillRect(mx - 120, my - 120, 240, 240);
@@ -367,11 +370,11 @@
           ctx.beginPath(); ctx.arc(mx + 10, my - 7, 19, 0, 6.283); ctx.fill();
           ctx.restore();
         }
-      } else if (clearish) {
+      } else if (k === 'clear') {
         var sx = tk === 'dawn' ? 160 : tk === 'dusk' ? W - 160 : W - 120, sy = tk === 'day' ? 90 : H * 0.62, srad = ss === 'summer' ? 260 : 300;
         var sc = ss === 'summer' ? '170,230,255' : tk === 'day' ? '255,205,120' : '255,160,110';
         var sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, srad);
-        sg.addColorStop(0, 'rgba(' + sc + ',' + (k === 'cloudy' ? 0.12 : 0.24) + ')'); sg.addColorStop(1, 'rgba(' + sc + ',0)');
+        sg.addColorStop(0, 'rgba(' + sc + ',.32)'); sg.addColorStop(1, 'rgba(' + sc + ',0)');
         ctx.fillStyle = sg; ctx.fillRect(sx - srad, sy - srad, srad * 2, srad * 2);
         ctx.save(); ctx.translate(sx, sy); ctx.rotate(t * 0.03);
         for (var r = 0; r < 10; r++) {
@@ -384,9 +387,10 @@
       if (k === 'cloudy' || k === 'rain' || k === 'storm') {
         for (var c = 0; c < 4; c++) {
           var cx = ((t * (8 + c * 3) + c * 400) % (W + 600)) - 300, cy = 80 + c * 60;
-          var cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, 240);
-          cg.addColorStop(0, dk ? 'rgba(200,210,230,.07)' : 'rgba(130,145,165,' + (k === 'cloudy' ? 0.12 : 0.16) + ')'); cg.addColorStop(1, 'rgba(150,165,185,0)');
-          ctx.fillStyle = cg; ctx.fillRect(cx - 240, cy - 240, 480, 480);
+          ctx.save(); ctx.translate(cx, cy); ctx.scale(1.65, 0.46);
+          var cg = ctx.createRadialGradient(0, 0, 0, 0, 0, 240);
+          cg.addColorStop(0, dk ? 'rgba(164,184,213,.12)' : 'rgba(115,137,163,.19)'); cg.addColorStop(1, 'rgba(150,165,185,0)');
+          ctx.fillStyle = cg; ctx.fillRect(-240, -240, 480, 480); ctx.restore();
         }
       }
       if (k === 'fog') {
@@ -408,10 +412,9 @@
           ctx.strokeStyle = dk ? 'rgba(170,235,255,' + ia + ')' : 'rgba(40,150,200,' + ia + ')'; ctx.lineWidth = 1;
           for (var a6 = 0; a6 < 3; a6++) { ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.moveTo(-d.s, 0); ctx.lineTo(d.s, 0); ctx.stroke(); }
         } else if (ss === 'winter') {
-          var ea = 0.35 + 0.3 * Math.sin(t * 3 + d.ph);
-          var eg = ctx.createRadialGradient(0, 0, 0, 0, 0, d.s * 4);
-          eg.addColorStop(0, 'rgba(255,190,110,' + ea + ')'); eg.addColorStop(1, 'rgba(255,150,80,0)');
-          ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(0, 0, d.s * 4, 0, 6.283); ctx.fill();
+          var ea = 0.34 + 0.23 * Math.sin(t * 2 + d.ph);
+          ctx.strokeStyle = (dk ? 'rgba(204,227,252,' : 'rgba(88,132,181,') + ea + ')'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(-d.s, 0); ctx.lineTo(d.s, 0); ctx.moveTo(0, -d.s); ctx.lineTo(0, d.s); ctx.stroke();
         } else if (ss === 'autumn') leaf(d, t);
         else petal(d);
         ctx.restore();
