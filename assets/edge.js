@@ -7,12 +7,12 @@
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
   var ITEMS = [
-    { tag: '拆需求', text: '把“工单不能重复处理”拆成 4 条能验收的规则：同一请求 ID 只入库 1 条；4 个坐席同时领单只有 1 人成功；超时未解决自动升级；非法的状态跳转被后端拒绝。最后 32 个测试用例全部通过。', link: '#projects', cta: '看工单平台' },
-    { tag: '让 AI 写', text: '日常用 Claude Code 和 Codex 写代码、排障。我先写清验收标准和边界，再让 AI 动手；它负责快速出第一版，我负责把它约束在需求里，不让它顺手改出需求之外的东西。', link: '#games', cta: '看 AI 协作做的游戏' },
-    { tag: '读代码', text: 'AI 生成的并发代码，我能逐层讲清楚：外层 Redisson 锁等待 0 秒，拿不到直接返回；内层 @Version 乐观锁兜底，锁提前释放也只会有一个 UPDATE 成功。出了问题能定位到具体的表和接口。', link: '#projects', cta: '回放并发实验' },
-    { tag: '跑测试', text: '结论靠数据，不靠“看起来能跑”。问数 Agent 自建 40 道评测题，逐题执行并比对 SQL 结果，正确 31 题，正确率 77.5%；光绳守夜人每次更新都跑 16 条运行时断言和机器人整局回归。', link: '#projects', cta: '在浏览器里重跑评测' },
-    { tag: '交付上线', text: '从页面、接口、数据库一路做到 Docker Compose + Nginx 部署。光绳守夜人已在 TapTap 上线测试，听雨破墨可以在网页直接试玩；每个仓库都有 README 和启动说明，换人接手不用再问一遍。', link: '#games', cta: '去试玩' },
-    { tag: 'Agent 工程', text: 'MewCode 手写 ReAct 工具循环：模型请求工具、拼参数执行、结果回到上下文。termchat 把 OpenAI 和 Anthropic 两种流式响应统一成 3 类事件。你正在看的这段文字，也是按 token 流式输出的。', link: '#projects', cta: '回放工具调用' }
+    { tag: '拆需求', text: '把“工单不能重复处理”拆成 4 条能验收的规则：同一请求 ID 只入库 1 条；4 个坐席同时领单只有 1 人成功；超时未解决自动升级；非法的状态跳转被后端拒绝。最后 32 个测试用例全部通过。', link: '#projects', cta: '看工单平台', go: '#cards [data-demo="ticket"]', demo: '' },
+    { tag: '让 AI 写', text: '日常用 Claude Code 和 Codex 写代码、排障。我先写清验收标准和边界，再让 AI 动手；它负责快速出第一版，我负责把它约束在需求里，不让它顺手改出需求之外的东西。', link: '#games', cta: '看 AI 协作做的游戏', go: '#lightrope', demo: '' },
+    { tag: '读代码', text: 'AI 生成的并发代码，我能逐层讲清楚：外层 Redisson 锁等待 0 秒，拿不到直接返回；内层 @Version 乐观锁兜底，锁提前释放也只会有一个 UPDATE 成功。出了问题能定位到具体的表和接口。', link: '#projects', cta: '回放并发实验', go: '#cards [data-demo="ticket"]', demo: 'ticket' },
+    { tag: '跑测试', text: '结论靠数据，不靠“看起来能跑”。问数 Agent 自建 40 道评测题，逐题执行并比对 SQL 结果，正确 31 题，正确率 77.5%；光绳守夜人每次更新都跑 16 条运行时断言和机器人整局回归。', link: '#projects', cta: '在浏览器里重跑评测', go: '#cards [data-demo="nl2sql"]', demo: 'nl2sql' },
+    { tag: '交付上线', text: '从页面、接口、数据库一路做到 Docker Compose + Nginx 部署。光绳守夜人已在 TapTap 上线测试，听雨破墨可以在网页直接试玩；每个仓库都有 README 和启动说明，换人接手不用再问一遍。', link: '#games', cta: '去试玩', go: '#tingyu', demo: '' },
+    { tag: 'Agent 工程', text: 'MewCode 手写 ReAct 工具循环：模型请求工具、拼参数执行、结果回到上下文。termchat 把 OpenAI 和 Anthropic 两种流式响应统一成 3 类事件。你正在看的这段文字，也是按 token 流式输出的。', link: '#projects', cta: '回放工具调用', go: '#cards [data-demo="mewcode"]', demo: 'mewcode' }
   ];
 
   var box = $('#edge-stream'), tpsEl = $('#edge-tps'), tokEl = $('#edge-tok'), nextBtn = $('#edge-next');
@@ -38,6 +38,19 @@
     });
   }
 
+  /* 点链接直接滚到对应的那张卡片并高亮；演示类链接落地后自动打开演示 */
+  function spotlight(sel, demo) {
+    var el = document.querySelector(sel);
+    if (!el) return;
+    var card = el.closest('.card, .stream-card') || el;
+    if (!card.offsetParent) { var all = document.querySelector('.filters button'); if (all) all.click(); }
+    setTimeout(function () {
+      card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      card.classList.remove('spot'); void card.offsetWidth; card.classList.add('spot');
+      setTimeout(function () { card.classList.remove('spot'); }, 2600);
+      if (demo) setTimeout(function () { var b = card.querySelector('[data-demo="' + demo + '"]'); if (b) b.click(); }, reduce ? 200 : 1100);
+    }, 60);
+  }
   function play(i) {
     if (!box) return;
     idx = (i + ITEMS.length) % ITEMS.length;
@@ -62,6 +75,7 @@
       a.className = 'edge-cta';
       a.href = it.link;
       a.textContent = it.cta + ' →';
+      a.addEventListener('click', function (e) { if (it.go) { e.preventDefault(); spotlight(it.go, it.demo); } });
       box.appendChild(a);
       if (tokEl) tokEl.textContent = tk.length + ' tokens';
       if (auto) timer = setTimeout(function () { play(idx + 1); }, 4200);

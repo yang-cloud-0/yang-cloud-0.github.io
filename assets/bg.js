@@ -25,10 +25,31 @@
     '请求 ID 幂等', 'RabbitMQ 超时升级', 'Docker Compose 起服务', 'Nginx 反向代理', '日志表可追溯',
     '接口按角色校验', 'Redisson 分布式锁', '@Version 乐观锁', '32 个测试用例', 'ReAct 工具循环',
     'tool_call 解析执行', 'OpenAI / Anthropic 流式', '3 类事件统一', 'Claude Code 协作', 'Codex 辅助排障',
-    'TapTap 测试上线', 'Lua 游戏逻辑', 'README 启动说明', '16 个断言', 'git diff 逐行审'
+    'TapTap 测试上线', 'Lua 游戏逻辑', 'README 启动说明', '16 个断言', 'git diff 逐行审',
+    'Cocos Creator 3.8', '机器人整局回归', '影子竞速排位', 'Element Plus 表单', 'Pinia 状态管理',
+    '检索字段与指标口径', 'SQL 结果逐题比对', '超时自动升级', '非法状态跳转拒绝', '4 坐席抢 1 单',
+    '工具结果回到上下文', 'text / tool / done 事件', 'GitHub Pages 部署', 'WebAudio 合成雨声',
+    'Canvas 绘制背景', '先写验收标准', 'Prompt 只给只读权限', 'AI 改动先看 diff', '回归测试再合并'
   ];
   var ABIL = ['需求拆成验收条目', '审读 AI 生成的代码', '用测试证明可用', '端到端交付上线', '手写 Agent 工具循环',
     '统一流式事件', '评测驱动迭代', 'README 可交接', '定位到表和接口', '并发一致性兜底', 'AI 负责快，我负责对'];
+  /* 点击出现的短语：前 6 条按重点顺序，之后打乱轮换，一轮内不重复 */
+  var KEY_CLICK = ['AI 负责快，我负责对', '32 个测试用例全部通过', '问数评测 31 / 40 正确', '10 个并发只入库 1 条', '两款游戏已上线可玩', '手写 ReAct 工具循环'];
+  var MORE_CLICK = ['需求先拆成验收条目', '逐行审读 AI 的 diff', 'Redisson 锁 + @Version 兜底', '超时工单自动升级', '非法状态跳转被拒绝',
+    '大模型只给建议，规则兜底', 'SQL 只读账号 + LIMIT 100', '40 道题自建评测集', 'OpenAI / Anthropic 统一 3 类事件', '流式输出按 token 渲染',
+    'Docker Compose + Nginx 部署', 'TapTap 测试上线', '16 条运行时断言', '机器人整局回归', '网页直接试玩听雨破墨',
+    'README 写清启动方式', '定位到具体表和接口', 'Claude Code / Codex 日常协作', '先写边界，再让 AI 动手', '结论靠数据，不靠感觉',
+    '能讲清每一层为什么', '换人接手不用再问', '评测驱动迭代', 'Vue 3 + Spring Boot 全链路',
+    'ICICML 会议最佳海报奖', '蓝桥杯研究生组省赛二等奖', '研究生入学最高奖学金', '软件设计师（中级）', '宁夏大学 · 计算机技术硕士',
+    '问题先复现，再定位', '处理过程写进记录', 'RabbitMQ 死信队列', 'Redis SETNX 请求去重', 'JWT 按角色校验接口',
+    'FastAPI + SSE 流式返回', 'Pydantic 校验参数', 'asyncio 并发调用', 'LangGraph 编排 Agent', 'RAG 检索再生成',
+    'Function Calling 分发工具', 'NL2SQL 先选字段再写 SQL', '接入国产兼容模型', '在售菜品不能删除', '购物车金额实时联动'];
+  var clickQ = [], clickN = 0;
+  function nextClick() {
+    if (clickN < KEY_CLICK.length) return KEY_CLICK[clickN++];
+    if (!clickQ.length) { clickQ = MORE_CLICK.concat(KEY_CLICK).slice(); for (var i = clickQ.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), tmp = clickQ[i]; clickQ[i] = clickQ[j]; clickQ[j] = tmp; } }
+    return clickQ.pop();
+  }
   function hsl(h, s, l, a) { return 'hsla(' + (((h % 360) + 360) % 360).toFixed(0) + ',' + s + '%,' + l + '%,' + a + ')'; }
   function timeKey() { return root.dataset.time || 'day'; }
   function isDark() { return root.dataset.theme === 'dark'; }
@@ -70,18 +91,19 @@
   function nextItem(ab) { return ab ? ABIL[aIdx++ % ABIL.length] : WORDS[wIdx++ % WORDS.length]; }
   function buildRain() {
     rain = [];
-    if (W < 780) return;                 // 小屏不铺文字雨，避免压住正文
     var RCOL = rainColors(), sm = speedMul();
-    var colW = W < 1100 ? 165 : 190, cols = Math.floor(W / colW);
+    var mobile = W < 780;                // 手机：列更少、更淡、更小，不压正文
+    var colW = mobile ? Math.max(120, W / 3) : W < 1100 ? 165 : 190, cols = Math.max(2, Math.floor(W / colW));
+    if (mobile) colW = W / cols;
     wIdx = Math.floor(Math.random() * WORDS.length);
     for (var i = 0; i < cols; i++) {
       var items = [], yy = Math.random() * 160 - 160;
-      for (var k = 0; k < 7; k++) {
+      for (var k = 0; k < (mobile ? 5 : 7); k++) {
         var ab = Math.random() < 0.24;
         items.push({ t: nextItem(ab), y: yy, ab: ab, att: 0 });
-        yy += 96 + Math.random() * 170;
+        yy += (mobile ? 130 : 96) + Math.random() * 170;
       }
-      rain.push({ x: i * colW + 8 + Math.random() * (colW * 0.4), items: items, span: yy + 60, speed: (0.32 + Math.random() * 0.5) * sm, color: RCOL[i % RCOL.length], hue: (i * 57) % 360 });
+      rain.push({ x: i * colW + 6 + Math.random() * (colW * (mobile ? 0.15 : 0.4)), items: items, span: yy + 60, speed: (0.32 + Math.random() * 0.5) * sm, color: RCOL[i % RCOL.length], hue: (i * 57) % 360 });
     }
   }
 
@@ -246,10 +268,146 @@
       for (var j = 0; j < 3; j++) { ctx.fillStyle = C(200 + j * 20, 1.2); ctx.fillRect(270 + j * 18, 70, 8, 80); }
       arrow(250, 110, 268, 110, t - 0.7, 180);
       txt('conv', 120, 190, 10, 1.3); txt('FC → 1000 类', 296, 170, 10, 1.4);
-    } }
+    } },
+    { venue: 'NAACL 2019', title: 'BERT: Pre-training of Deep Bidirectional Transformers', name: 'BERT', gist: '随机遮住一些词，让模型看左右两边把它猜出来', draw: function (t) {
+      var toks = ['[CLS]', '我', '读', '[MASK]', '再', '提交'], hot = 3;
+      toks.forEach(function (w, i) {
+        var x = 6 + i * 58; rr(x, 168, 52, 24, 4); ctx.fillStyle = i === hot ? C(40, 1.6) : S(0.3); ctx.fill(); txt(w, x + 26, 180, 10, 1.6);
+        arrow(x + 26, 168, x + 26, 130, t - i * 0.06, i * 25);
+      });
+      box(4, 80, 350, 48, 'Transformer Encoder（双向）', 60, true);
+      for (var a = 0; a < 6; a++) for (var b = 0; b < 6; b++) if (a !== b && (a + b + Math.floor(t * 2)) % 5 === 0) curve(32 + a * 58, 132, (32 + a * 58 + 32 + b * 58) / 2, 150, 32 + b * 58, 132, null);
+      arrow(209, 80, 209, 44, t, 40); box(160, 14, 98, 28, '预测：代码', 40, true);
+    } },
+    { venue: 'NeurIPS 2020', title: 'Language Models are Few-Shot Learners', name: 'GPT-3', gist: '提示里放几个例子，模型就能照着做新任务，不用重新训练', draw: function (t) {
+      rr(4, 10, 196, 190, 8); ctx.strokeStyle = S(1); ctx.lineWidth = 1; ctx.stroke(); txt('Prompt', 34, 26, 10, 1.6);
+      var rows = [['苹果 →', 'apple'], ['猫 →', 'cat'], ['书 →', 'book'], ['代码 →', '?']];
+      rows.forEach(function (r, i) {
+        var y = 56 + i * 36, show = i < 3 || Math.floor(t * 1.2) % 2;
+        txt(r[0], 52, y, 11, 1.7); txt(i < 3 ? r[1] : (show ? 'code' : '?'), 140, y, 11, i < 3 ? 1.4 : 2.4);
+        if (i === 2) { ctx.strokeStyle = S(0.6); ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(14, y + 18); ctx.lineTo(190, y + 18); ctx.stroke(); ctx.setLineDash([]); }
+      });
+      arrow(200, 104, 236, 104, t, 0); box(236, 84, 70, 40, 'GPT', 60, true); arrow(306, 104, 346, 104, t + 0.4, 60);
+      txt('in-context learning', 280, 160, 10, 1.4); txt('175B 参数', 271, 66, 10, 1.3);
+    } },
+    { venue: 'NeurIPS 2022', title: 'Training LMs to Follow Instructions (InstructGPT)', name: 'RLHF', gist: '先示范怎么答，再让人给回答排序训练奖励，最后用强化学习对齐', draw: function (t) {
+      var step = Math.floor(t * 0.8) % 3;
+      box(4, 20, 104, 60, '', 0, step === 0); txt('① SFT', 56, 38, 11, 1.8); txt('人写示范答案', 56, 60, 9, 1.4);
+      box(128, 20, 104, 60, '', 60, step === 1); txt('② 奖励模型', 180, 38, 11, 1.8); txt('A > C > B 排序', 180, 60, 9, 1.4);
+      box(252, 20, 104, 60, '', 120, step === 2); txt('③ PPO', 304, 38, 11, 1.8); txt('按奖励更新策略', 304, 60, 9, 1.4);
+      arrow(108, 50, 128, 50, t, 0); arrow(232, 50, 252, 50, t + 0.4, 60);
+      box(150, 130, 60, 30, 'Policy', 120, true); box(286, 130, 60, 30, 'RM', 60, true);
+      curve(210, 140, 248, 116, 286, 140, t * 1.2, 120); txt('回答', 248, 112, 9, 1.3);
+      curve(286, 154, 248, 184, 210, 154, t * 1.2 + 0.5, 60); txt('奖励分', 248, 186, 9, 1.3);
+      txt('对齐人类偏好', 70, 150, 11, 1.5);
+    } },
+    { venue: 'NeurIPS 2022', title: 'Chain-of-Thought Prompting', name: 'CoT', gist: '让模型先把中间推理一步步写出来，再给答案', draw: function (t) {
+      box(4, 90, 70, 30, '问题', 0, true);
+      var n = Math.floor(t * 1.5) % 5;
+      ['步骤 1', '步骤 2', '步骤 3'].forEach(function (s, i) { box(98 + i * 70, 50 + i * 30, 60, 26, s, 40 + i * 30, i < n); });
+      arrow(74, 100, 98, 66, t, 40); arrow(158, 66, 168, 92, t + 0.3, 70); arrow(228, 96, 238, 122, t + 0.6, 100);
+      box(284, 150, 70, 30, '答案 ✓', 160, n >= 4); arrow(298, 140, 314, 150, t + 0.9, 160);
+      ctx.strokeStyle = S(0.6); ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(40, 120); ctx.quadraticCurveTo(120, 210, 284, 172); ctx.stroke(); ctx.setLineDash([]);
+      txt('直接回答（容易错）', 140, 196, 9, 1.2);
+    } },
+    { venue: 'MICCAI 2015', title: 'U-Net: Convolutional Networks for Segmentation', name: 'U-Net', gist: '先下采样看全局，再上采样还原细节，同层用跳连补回位置信息', draw: function (t) {
+      var L = [[10, 20, 60], [60, 60, 44], [110, 100, 30], [160, 140, 20]];
+      L.forEach(function (l, i) {
+        box(l[0], l[1], 26, l[2], '', i * 30, true);
+        box(330 - l[0] - 26 + 10, l[1], 26, l[2], '', 200 - i * 30, true);
+        if (i < 3) { arrow(l[0] + 13, l[1] + l[2], L[i + 1][0] + 13, L[i + 1][1], t - i * 0.2, i * 30); arrow(330 - L[i + 1][0] - 3, L[i + 1][1], 330 - l[0] - 3, l[1] + l[2], t + i * 0.2, 200 - i * 30); }
+        if (i < 3) { ctx.strokeStyle = C(120, 1.2); ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(l[0] + 26, l[1] + l[2] / 2); ctx.lineTo(330 - l[0] - 16, l[1] + l[2] / 2); ctx.stroke(); ctx.setLineDash([]); }
+      });
+      txt('skip connection', 175, 48, 9, 1.4); txt('下采样', 50, 196, 10, 1.4); txt('上采样', 300, 196, 10, 1.4);
+    } },
+    { venue: 'NeurIPS 2022', title: 'FlashAttention: IO-Aware Exact Attention', name: 'FlashAttention', gist: '把注意力分块搬到片上 SRAM 里算完再写回，少读写显存', draw: function (t) {
+      box(4, 20, 120, 170, '', 0, false); txt('HBM 显存', 64, 34, 10, 1.6);
+      for (var i = 0; i < 16; i++) { var x = 16 + (i % 4) * 25, y = 50 + Math.floor(i / 4) * 32; rr(x, y, 21, 26, 3); ctx.fillStyle = i === Math.floor(t * 2) % 16 ? C(60, 3) : C(i * 10, 0.6); ctx.fill(); }
+      box(220, 60, 130, 90, '', 120, true); txt('SRAM（片上）', 285, 76, 10, 1.6); txt('QKᵀ → softmax → ·V', 285, 104, 9, 1.6); txt('分块在线计算', 285, 126, 9, 1.4);
+      arrow(124, 90, 220, 90, t, 60); arrow(220, 124, 124, 124, t + 0.5, 120);
+      txt('读一块', 172, 80, 9, 1.3); txt('写结果', 172, 138, 9, 1.3); txt('结果精确，不是近似', 285, 176, 10, 1.4);
+    } },
+    { venue: 'ICLR 2015', title: 'Adam: A Method for Stochastic Optimization', name: 'Adam', gist: '一阶动量定方向、二阶动量调步长，每个参数自适应学习率', draw: function (t) {
+      for (var k = 1; k < 6; k++) { ctx.strokeStyle = C(k * 20, 0.9); ctx.beginPath(); ctx.ellipse(110, 110, k * 20, k * 10, -0.4, 0, 6.283); ctx.stroke(); }
+      var px = 200, py = 40, steps = Math.floor(t * 6) % 22;
+      ctx.fillStyle = C(60, 2.6);
+      for (var s = 0; s < steps; s++) { var nx = px + (110 - px) * 0.18, ny = py + (110 - py) * 0.18 + (s < 6 ? (s % 2 ? 6 : -6) * (1 - s / 6) : 0); ctx.strokeStyle = C(60, 1.6); ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(nx, ny); ctx.stroke(); px = nx; py = ny; ctx.beginPath(); ctx.arc(px, py, 2, 0, 6.283); ctx.fill(); }
+      txt('m = β₁m + (1−β₁)g', 290, 60, 10, 1.6); txt('v = β₂v + (1−β₂)g²', 290, 84, 10, 1.6); txt('θ −= η·m̂ / (√v̂ + ε)', 290, 116, 10, 1.9);
+    } },
+    { venue: 'COLM 2024', title: 'Mamba: Selective State Spaces', name: 'Mamba', gist: '状态空间递推，参数随输入变化，长序列也是线性复杂度', draw: function (t) {
+      for (var i = 0; i < 5; i++) {
+        var x = 20 + i * 68, on = Math.floor(t * 1.5) % 5 === i;
+        box(x, 80, 48, 34, 'h' + (i + 1), i * 30, on);
+        txt('x' + (i + 1), x + 24, 190, 10, 1.5); arrow(x + 24, 180, x + 24, 114, t - i * 0.2, i * 30);
+        txt('y' + (i + 1), x + 24, 20, 10, 1.5); arrow(x + 24, 80, x + 24, 30, t - i * 0.2 + 0.5, i * 30);
+        if (i < 4) arrow(x + 48, 97, x + 68, 97, t - i * 0.2, 120);
+      }
+      txt('h_t = Ā h_{t−1} + B̄ x_t     Δ、B、C 由输入决定', 180, 146, 9, 1.5);
+    } },
+    { venue: 'NeurIPS 2014', title: 'Sequence to Sequence Learning', name: 'Seq2Seq', gist: '编码器把整句压成一个向量，解码器再一个词一个词生成', draw: function (t) {
+      ['我', '写', '代码'].forEach(function (w, i) { var x = 6 + i * 52; box(x, 90, 40, 30, 'RNN', 0, true); txt(w, x + 20, 150, 11, 1.6); arrow(x + 20, 140, x + 20, 120, t - i * 0.2, 0); if (i < 2) arrow(x + 40, 105, x + 52, 105, t - i * 0.2, 0); });
+      ctx.fillStyle = C(80, 2.2); ctx.beginPath(); ctx.arc(176, 105, 9, 0, 6.283); ctx.fill(); txt('c', 176, 84, 10, 1.6);
+      arrow(146, 105, 166, 105, t, 80); arrow(186, 105, 206, 105, t + 0.4, 80);
+      ['I', 'write', 'code'].forEach(function (w, i) { var x = 206 + i * 52; box(x, 90, 40, 30, 'RNN', 140, true); txt(w, x + 20, 60, 11, 1.6); arrow(x + 20, 90, x + 20, 70, t - i * 0.2 + 0.6, 140); if (i < 2) arrow(x + 40, 105, x + 52, 105, t + i * 0.2, 140); });
+      txt('编码器', 74, 182, 10, 1.3); txt('解码器', 284, 182, 10, 1.3);
+    } },
+    { venue: 'ICLR 2013 Workshop', title: 'Efficient Estimation of Word Representations (word2vec)', name: 'Word2Vec', gist: '词变成向量，语义关系变成向量加减', draw: function (t) {
+      var O = [40, 190], P = { 国王: [150, 60], 男人: [120, 150], 女人: [230, 160], 女王: [260, 70] };
+      Object.keys(P).forEach(function (k, i) { var p = P[k]; arrow(O[0], O[1], p[0], p[1], t + i * 0.25, i * 50); txt(k, p[0] + 10, p[1] - 10, 11, 1.8); });
+      ctx.strokeStyle = C(160, 1.6); ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(120, 150); ctx.lineTo(230, 160); ctx.moveTo(150, 60); ctx.lineTo(260, 70); ctx.stroke(); ctx.setLineDash([]);
+      txt('国王 − 男人 + 女人 ≈ 女王', 200, 16, 11, 2);
+    } },
+    { venue: 'ICML 2015', title: 'Batch Normalization', name: 'BatchNorm', gist: '每层输出先按批次归一化再缩放平移，训练更稳更快', draw: function (t) {
+      for (var i = 0; i < 24; i++) { var v = noisy(i, 3) * 2 - 1, sh = Math.sin(t * 2 + i) * 4; ctx.fillStyle = C(i * 8, 1.2); ctx.fillRect(14 + i * 5, 140 - (v * 50 + 40) + sh, 4, 4); }
+      txt('分布乱飘', 74, 190, 10, 1.4);
+      arrow(140, 110, 196, 110, t, 60); box(150, 76, 40, 26, 'BN', 60, true);
+      ctx.strokeStyle = C(120, 1.6); ctx.beginPath();
+      for (var x = 0; x <= 120; x += 3) { var z = (x - 60) / 20, y = 150 - 70 * Math.exp(-z * z / 2); x ? ctx.lineTo(210 + x, y) : ctx.moveTo(210 + x, y); }
+      ctx.stroke(); txt('μ = 0, σ = 1 → γx̂ + β', 270, 176, 10, 1.6);
+    } },
+    { venue: 'CVPR 2016', title: 'You Only Look Once', name: 'YOLO', gist: '整张图只看一遍，网格直接回归框和类别，实时检测', draw: function (t) {
+      rr(10, 10, 200, 190, 4); ctx.strokeStyle = S(1.2); ctx.stroke();
+      ctx.strokeStyle = S(0.5); for (var i = 1; i < 7; i++) { ctx.beginPath(); ctx.moveTo(10 + i * 200 / 7, 10); ctx.lineTo(10 + i * 200 / 7, 200); ctx.moveTo(10, 10 + i * 190 / 7); ctx.lineTo(210, 10 + i * 190 / 7); ctx.stroke(); }
+      var cell = Math.floor(t * 1.5) % 3, bx = [[40, 40, 70, 90], [120, 90, 70, 80], [60, 130, 90, 55]][cell];
+      ctx.strokeStyle = C(cell * 60, 3); ctx.lineWidth = 2; ctx.strokeRect(bx[0], bx[1], bx[2], bx[3]); ctx.lineWidth = 1;
+      txt(['人 0.92', '狗 0.88', '车 0.81'][cell], bx[0] + 30, bx[1] - 8, 10, 2.2);
+      txt('S×S 网格', 280, 40, 11, 1.6); txt('每格预测 B 个框', 280, 70, 10, 1.4); txt('(x, y, w, h, conf)', 280, 92, 10, 1.4); txt('+ 类别概率', 280, 114, 10, 1.4); txt('一次前向 → 实时', 280, 160, 11, 1.8);
+    } },
+    { venue: 'CVPR 2022', title: 'High-Resolution Image Synthesis with Latent Diffusion', name: 'Stable Diffusion', gist: '先压到小的潜空间里做扩散，再解码回大图，省算力', draw: function (t) {
+      box(4, 80, 50, 50, '图像', 0, true); arrow(54, 105, 80, 105, t, 0); box(80, 90, 44, 30, 'VAE', 40, true); arrow(124, 105, 146, 105, t + 0.2, 40);
+      rr(146, 50, 110, 110, 8); ctx.strokeStyle = C(80, 1.2); ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]); txt('潜空间 z', 201, 64, 10, 1.6);
+      box(166, 84, 70, 30, 'U-Net 去噪', 80, true);
+      curve(236, 99, 252, 120, 236, 130, t * 1.4, 80); curve(166, 130, 150, 120, 166, 99, t * 1.4 + 0.5, 80); txt('×T 步', 201, 140, 9, 1.3);
+      arrow(201, 20, 201, 84, t + 0.4, 160); txt('文字提示（交叉注意力）', 201, 10, 10, 1.6);
+      arrow(256, 105, 280, 105, t + 0.6, 120); box(280, 90, 34, 30, 'Dec', 120, true); arrow(314, 105, 330, 105, t + 0.8, 120); txt('大图', 344, 105, 10, 1.6);
+    } },
+    { venue: 'NeurIPS 2023', title: 'Direct Preference Optimization', name: 'DPO', gist: '不训练奖励模型，直接用“好答案 vs 差答案”对比来调模型', draw: function (t) {
+      box(4, 30, 90, 30, '提示 x', 0, true);
+      box(130, 6, 110, 30, '偏好 y_w  ✓', 120, true); box(130, 56, 110, 30, '不偏好 y_l  ✗', 330, false);
+      arrow(94, 40, 130, 22, t, 120); arrow(94, 50, 130, 70, t + 0.3, 330);
+      box(110, 130, 150, 34, 'Policy π_θ', 60, true); arrow(185, 86, 185, 130, t + 0.5, 60);
+      txt('拉高 y_w、压低 y_l 的相对概率', 185, 186, 10, 1.6); txt('参考模型 π_ref 防止跑偏', 185, 206, 9, 1.3);
+      ctx.strokeStyle = S(0.6); ctx.setLineDash([4, 4]); ctx.strokeRect(278, 120, 76, 52); ctx.setLineDash([]); txt('无需 RM', 316, 140, 10, 1.4); txt('无需 PPO', 316, 158, 10, 1.4);
+    } },
+    { venue: 'NeurIPS 2023', title: 'Toolformer: LMs Can Teach Themselves to Use Tools', name: 'Toolformer', gist: '模型自己学会在文本里插入 API 调用，拿到结果再继续写', draw: function (t) {
+      var parts = ['总价是', '[Calc(39×2)', '→ 78]', '元'], xs = [8, 70, 182, 248];
+      parts.forEach(function (p, i) { rr(xs[i] - 4, 40, i === 1 ? 110 : i === 2 ? 60 : 56, 28, 4); ctx.fillStyle = i === 1 || i === 2 ? C(i * 60, 1.4) : S(0.3); ctx.fill(); txt(p, xs[i] + (i === 1 ? 51 : i === 2 ? 26 : 24), 54, 11, 1.8); });
+      box(90, 130, 80, 30, 'Calculator', 60, true); box(190, 130, 70, 30, 'Search', 100, false); box(280, 130, 70, 30, 'QA', 140, false);
+      arrow(125, 68, 130, 130, t, 60); arrow(150, 130, 200, 68, t + 0.5, 120);
+      txt('只保留让后文更好预测的调用', 180, 196, 10, 1.6);
+    } },
+    { venue: 'ICCV 2023', title: 'Segment Anything', name: 'SAM', gist: '给一个点或一个框当提示，就能切出任意物体', draw: function (t) {
+      box(4, 70, 80, 30, 'Image Enc.', 0, true); box(4, 130, 80, 30, 'Prompt Enc.', 60, true);
+      arrow(84, 85, 140, 105, t, 0); arrow(84, 145, 140, 115, t + 0.3, 60);
+      box(140, 92, 80, 34, 'Mask Dec.', 120, true); arrow(220, 109, 244, 109, t + 0.6, 120);
+      rr(244, 40, 110, 140, 6); ctx.strokeStyle = S(1); ctx.stroke();
+      var k = Math.floor(t) % 3, cx = [280, 320, 300][k], cy = [90, 140, 110][k];
+      ctx.fillStyle = C(k * 80 + 40, 1.6); ctx.beginPath(); ctx.ellipse(cx, cy, 26, 18 + k * 4, 0.3, 0, 6.283); ctx.fill();
+      ctx.fillStyle = C(0, 3); ctx.beginPath(); ctx.arc(cx, cy, 3, 0, 6.283); ctx.fill(); txt('点提示', 186, 60, 10, 1.4); txt('SA-1B · 10 亿掩码', 300, 196, 9, 1.3);
+    } },
   ];
   var spec = { i: Math.floor(Math.random() * SPECS.length), start: 0, x: 0, y: 0, sc: 1, leaving: 0 };
-  var SPEC_MS = 11000;
+  var SPEC_MS = 9000, SPEC_FADE = 500;
   /* 判断屏幕上某点是不是“空背景”：透明底、没有直接文字的容器 */
   var bgCache = null;
   function isBgEl(el) {
@@ -300,7 +458,7 @@
     if (!spec.start) spec.start = now;
     var el = now - spec.start;
     if (el > SPEC_MS) { spec.i = (spec.i + 1) % SPECS.length; spec.start = now; el = 0; placeSpec(); }
-    var fade = Math.min(1, el / 1200, (SPEC_MS - el) / 1200);
+    var fade = Math.min(1, el / SPEC_FADE, (SPEC_MS - el) / SPEC_FADE);
     if (spec.leaving) {   // 滚动后换个空位置：先淡出再淡入
       var lv = 1 - (now - spec.leaving) / 450;
       if (lv <= 0) { spec.leaving = 0; placeSpec(); spec.start = now - 200; return; }
@@ -327,10 +485,130 @@
     ctx.restore();
   }
 
+  /* ================= 鼠标透镜的几种模式 ================= */
+  var LENS_MODES = ['attn', 'conv', 'gd', 'topp', 'cos', 'dropout'];
+  var labelPos = null, lensMode = 0, modeStart = 0, convTrail = [], dropSeed = 0, dropAt = 0;
+  var SOBEL = [-1, 0, 1, -2, 0, 2, -1, 0, 1];
+  function lensLabel(s, a, base, dk) {
+    ctx.font = '600 10.5px ui-monospace, Consolas, monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    var w = ctx.measureText(s).width + 14, x, y, now = performance.now();
+    /* 找一个不被正文卡片挡住的位置放标签：右下、左下、正上、正下，300ms 重新算一次 */
+    if (!labelPos || now - labelPos.t > 300 || labelPos.w !== Math.round(w)) {
+      var opts = [[mouse.x + 14, mouse.y + 22], [mouse.x - w - 14, mouse.y + 22], [mouse.x - w / 2, mouse.y - 28], [mouse.x - w / 2, mouse.y + 44], [mouse.x + 14, mouse.y - 28]], pick = opts[0];
+      for (var i = 0; i < opts.length; i++) {
+        var o = opts[i];
+        if (o[0] < 4 || o[0] + w > W - 4 || o[1] < 80 || o[1] > H - 12) continue;
+        if (isBgEl(document.elementFromPoint(o[0] + 2, o[1])) && isBgEl(document.elementFromPoint(o[0] + w - 2, o[1])) && isBgEl(document.elementFromPoint(o[0] + w / 2, o[1]))) { pick = o; break; }
+      }
+      labelPos = { x: pick[0] - mouse.x, y: pick[1] - mouse.y, t: now, w: Math.round(w) };
+    }
+    x = mouse.x + labelPos.x; y = mouse.y + labelPos.y;
+    rr(x, y - 9, w, 18, 9); ctx.fillStyle = dk ? 'rgba(16,24,22,' + (0.7 * a) + ')' : 'rgba(255,255,255,' + (0.78 * a) + ')'; ctx.fill();
+    ctx.fillStyle = hsl(base + 60, 65, dk ? 74 : 34, 0.95 * a); ctx.fillText(s, x + 7, y + 0.5);
+  }
+  function weightsOn(cand, a, base, dk, fmt) {
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    cand.forEach(function (o, idx) {
+      var ex = o.x + o.w / 2 + 6, ey = o.y;
+      ctx.fillStyle = dk ? 'rgba(255,255,255,.1)' : 'rgba(0,0,0,.07)'; ctx.fillRect(ex, ey - 2, 34, 4);
+      ctx.fillStyle = hsl(base + 60 + idx * 40, 85, dk ? 66 : 46, (o.dim ? 0.3 : 0.95) * a); ctx.fillRect(ex, ey - 2, 34 * Math.min(1, o.p), 4);
+      ctx.font = '700 10px ui-monospace, Consolas, monospace'; ctx.fillStyle = hsl(base + 60 + idx * 40, 70, dk ? 75 : 36, (o.dim ? 0.35 : 0.9) * a);
+      ctx.fillText(fmt(o, idx), ex + 38, ey);
+    });
+  }
+  function drawLens(mode, cand, t, now, a, base, dk) {
+    var mx = mouse.x, my = mouse.y, i;
+    if (mode === 'attn' || mode === 'topp' || mode === 'cos') {
+      if (!cand.length) { lensLabel(mode === 'attn' ? 'Attention · 靠近文字雨试试' : mode === 'topp' ? 'Top-p 采样 · 靠近文字雨试试' : 'Embedding · 靠近文字雨试试', a, base, dk); return; }
+      var sum = 0;
+      cand.forEach(function (o, k) { o.s = Math.exp(-o.d / 70); sum += o.s; });
+      cand.forEach(function (o) { o.p = o.s / sum; o.dim = false; });
+      if (mode === 'topp') {             // 按概率排序，累计到 0.9 为止，之外的变灰；采样结果每秒换一次
+        var acc = 0; cand.forEach(function (o) { o.dim = acc >= 0.9; acc += o.p; });
+        var live = cand.filter(function (o) { return !o.dim; }), pick = live[Math.floor(now / 1000) % live.length];
+        cand.forEach(function (o, idx) {
+          o.it.att = Math.max(o.it.att, (o === pick ? 1 : o.dim ? 0 : 0.35) * a);
+          ctx.strokeStyle = hsl(base + 60 + idx * 40, 85, dk ? 70 : 48, (o.dim ? 0.08 : o === pick ? 0.9 : 0.3) * a);
+          ctx.lineWidth = o === pick ? 2.4 : 1; ctx.setLineDash(o.dim ? [3, 4] : []);
+          ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(o.x, o.y); ctx.stroke(); ctx.setLineDash([]);
+        });
+        weightsOn(cand, a, base, dk, function (o) { return o.dim ? '截断' : (o.p).toFixed(2); });
+        lensLabel('Top-p 0.9 → ' + (pick ? pick.it.t.slice(0, 6) : ''), a, base, dk);
+        return;
+      }
+      if (mode === 'cos') {              // 鼠标当原点，附近的词当向量，标出与最近那个词的余弦相似度
+        var ref = cand[0], rx = ref.x - mx, ry = ref.y - my, rl = Math.hypot(rx, ry) || 1;
+        cand.forEach(function (o, idx) {
+          var vx = o.x - mx, vy = o.y - my, vl = Math.hypot(vx, vy) || 1, cs = (vx * rx + vy * ry) / (vl * rl);
+          o.p = (cs + 1) / 2; o.cs = cs; o.it.att = Math.max(o.it.att, o.p * 0.7 * a);
+          ctx.strokeStyle = hsl(base + 60 + idx * 40, 85, dk ? 70 : 48, 0.75 * a); ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(o.x, o.y); ctx.stroke();
+          var ang = Math.atan2(vy, vx); ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(o.x - 7 * Math.cos(ang - 0.4), o.y - 7 * Math.sin(ang - 0.4)); ctx.lineTo(o.x - 7 * Math.cos(ang + 0.4), o.y - 7 * Math.sin(ang + 0.4)); ctx.closePath(); ctx.fillStyle = ctx.strokeStyle; ctx.fill();
+          if (idx) { var a0 = Math.atan2(ry, rx), r0 = 26 + idx * 9; ctx.strokeStyle = hsl(base + 60 + idx * 40, 70, 55, 0.4 * a); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(mx, my, r0, Math.min(a0, ang), Math.max(a0, ang)); ctx.stroke(); }
+        });
+        weightsOn(cand, a, base, dk, function (o, idx) { return idx ? 'cos ' + o.cs.toFixed(2) : '基准'; });
+        lensLabel('Embedding · 余弦相似度', a, base, dk);
+        return;
+      }
+      cand.forEach(function (o, idx) {   // 注意力：鼠标是 Query，附近文字是 Key
+        o.it.att = Math.max(o.it.att, o.p * a);
+        var cxm = (mx + o.x) / 2 + (o.y - my) * 0.18, cym = (my + o.y) / 2 - (o.x - mx) * 0.18;
+        ctx.strokeStyle = hsl(base + 60 + idx * 40, 85, dk ? 70 : 48, (0.15 + o.p * 0.75) * a);
+        ctx.lineWidth = 0.6 + o.p * 4;
+        ctx.beginPath(); ctx.moveTo(mx, my); ctx.quadraticCurveTo(cxm, cym, o.x, o.y); ctx.stroke();
+        var ph = (t * 0.9 + idx * 0.21) % 1, qq = 1 - ph;
+        ctx.fillStyle = hsl(base + 60 + idx * 40, 90, dk ? 75 : 50, 0.9 * a);
+        ctx.beginPath(); ctx.arc(qq * qq * o.x + 2 * qq * ph * cxm + ph * ph * mx, qq * qq * o.y + 2 * qq * ph * cym + ph * ph * my, 1.5 + o.p * 2.5, 0, 6.283); ctx.fill();
+      });
+      weightsOn(cand, a, base, dk, function (o) { return (o.p * 100).toFixed(0) + '%'; });
+      lensLabel('Attention · softmax(qkᵀ/√d)', a, base, dk);
+      return;
+    }
+    if (mode === 'conv') {               // 3×3 卷积核跟着鼠标在网格上滑，划过的地方留下特征图
+      var g = 16, cx0 = Math.round(mx / g) * g, cy0 = Math.round(my / g) * g;
+      var last = convTrail[convTrail.length - 1];
+      if (!last || last.x !== cx0 || last.y !== cy0) { convTrail.push({ x: cx0, y: cy0, v: Math.abs(Math.sin(cx0 * 0.07) + Math.cos(cy0 * 0.05)), b: now }); if (convTrail.length > 60) convTrail.shift(); }
+      convTrail.forEach(function (c) {
+        var age = (now - c.b) / 2500; if (age > 1) return;
+        ctx.fillStyle = hsl(base + 40 + c.v * 80, 75, dk ? 60 : 55, (1 - age) * 0.35 * a); ctx.fillRect(c.x - g / 2 + 1, c.y - g / 2 + 1, g - 2, g - 2);
+      });
+      for (i = 0; i < 9; i++) {
+        var gx = cx0 + ((i % 3) - 1) * g, gy = cy0 + (Math.floor(i / 3) - 1) * g, w = SOBEL[i];
+        ctx.fillStyle = w > 0 ? hsl(base + 120, 70, 55, 0.18 * w * a) : w < 0 ? hsl(base + 300, 70, 55, -0.18 * w * a) : 'rgba(0,0,0,0)';
+        ctx.fillRect(gx - g / 2, gy - g / 2, g, g);
+        ctx.strokeStyle = hsl(base + 60, 70, dk ? 70 : 40, 0.6 * a); ctx.lineWidth = 1; ctx.strokeRect(gx - g / 2, gy - g / 2, g, g);
+        ctx.font = '9px ui-monospace, Consolas, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = hsl(base + 60, 60, dk ? 80 : 30, 0.85 * a); ctx.fillText(String(w), gx, gy + 0.5);
+      }
+      lensLabel('Conv 3×3 · Sobel 边缘核', a, base, dk);
+      return;
+    }
+    if (mode === 'gd') {                 // 梯度下降：等高线 + 一步步走向最低点（窄长的碗会来回震荡）
+      var ox = mx + 70, oy = my + 34;
+      for (i = 1; i < 6; i++) { ctx.strokeStyle = hsl(base + 40 + i * 20, 70, dk ? 65 : 50, (0.42 - i * 0.05) * a); ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(ox, oy, i * 22, i * 9, 0.3, 0, 6.283); ctx.stroke(); }
+      var px = mx, py = my, n = Math.floor(now / 160) % 26, eta = 0.3;
+      for (i = 0; i < n; i++) {
+        var dx = px - ox, dy = py - oy, c = Math.cos(0.3), s = Math.sin(0.3), u = dx * c + dy * s, v = -dx * s + dy * c;
+        u -= eta * 0.5 * u; v -= eta * 5.5 * v;   // 两个方向曲率差很多
+        var nx = ox + u * c - v * s, ny = oy + u * s + v * c;
+        ctx.strokeStyle = hsl(base + 100, 85, dk ? 70 : 45, 0.8 * a); ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(nx, ny); ctx.stroke();
+        px = nx; py = ny; ctx.fillStyle = ctx.strokeStyle; ctx.beginPath(); ctx.arc(px, py, 1.8, 0, 6.283); ctx.fill();
+      }
+      ctx.fillStyle = hsl(base + 160, 85, 55, 0.9 * a); ctx.beginPath(); ctx.arc(ox, oy, 3, 0, 6.283); ctx.fill();
+      lensLabel('θ ← θ − η∇L · 第 ' + n + ' 步', a, base, dk);
+      return;
+    }
+    if (mode === 'dropout') {            // Dropout：附近的神经元每隔一会儿随机关掉一部分
+      if (now - dropAt > 500) { dropAt = now; dropSeed++; }
+      lensLabel('Dropout p = 0.3', a, base, dk);
+    }
+  }
+  function droppedPt(i) { var v = Math.sin(i * 91.7 + dropSeed * 13.3) * 43758.5; return v - Math.floor(v) < 0.3; }
+
   /* ================= 点击：扩散去噪成一句能力短语 ================= */
   var sampler = document.createElement('canvas'), sctx = sampler.getContext('2d');
   function textPoints(s) {
-    var fs = W < 780 ? 22 : 28;
+    var fs = W < 420 ? Math.max(17, Math.min(22, (W - 30) / (s.length * 1.05))) : W < 780 ? 22 : 28;
     sctx.font = '800 ' + fs + 'px "PingFang SC", "Microsoft YaHei", sans-serif';
     var w = Math.ceil(sctx.measureText(s).width) + 8, h = fs + 10;
     sampler.width = w; sampler.height = h;
@@ -343,7 +621,7 @@
   }
   function gauss() { return (Math.random() + Math.random() + Math.random() - 1.5) * 1.4; }
   function spawnDenoise(x, y) {
-    var phrase = ABIL[Math.floor(Math.random() * ABIL.length)], tp = textPoints(phrase);
+    var phrase = nextClick(), tp = textPoints(phrase);
     var cx = Math.max(tp.w / 2 + 10, Math.min(W - tp.w / 2 - 10, x)), cy = Math.max(70, y - 10);
     var ps = tp.pts.map(function (p) { return { tx: cx + p[0], ty: cy + p[1], nx: cx + gauss() * 120, ny: cy + gauss() * 70, j: Math.random() * 6.283 }; });
     dens.push({ ps: ps, born: performance.now(), hue: Math.random() * 360, cx: cx, cy: cy, w: tp.w });
@@ -413,7 +691,13 @@
     for (var i = 0; i < pts.length; i++) {
       var p = pts[i], dy = p.y + Math.sin(t * 0.55 + p.ph) * 1.3;
       var dx = mouse.x - p.x, dyy = mouse.y - dy, d = lens ? Math.hypot(dx, dyy) : 1e9;
-      if (d < R && d > 8) {
+      var lm = LENS_MODES[lensMode];
+      if (d < R && lm === 'dropout') {
+        var kd = (1 - d / R) * lens, off = droppedPt(i);
+        ctx.beginPath(); ctx.arc(p.x, dy, 2.2 + kd * 2.4, 0, 6.283);
+        if (off) { ctx.strokeStyle = 'rgba(' + rgb + ',' + (0.15 + kd * 0.3).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.stroke(); ctx.beginPath(); ctx.moveTo(p.x - 3, dy - 3); ctx.lineTo(p.x + 3, dy + 3); ctx.moveTo(p.x + 3, dy - 3); ctx.lineTo(p.x - 3, dy + 3); ctx.stroke(); }
+        else { ctx.fillStyle = hsl(base + 60 + kd * 100, 80, dk ? 68 : 48, 0.25 + kd * 0.6); ctx.fill(); }
+      } else if (d < R && d > 8 && lm === 'gd') {
         var k = (1 - d / R) * lens, len = 4 + k * 9, ux = dx / d, uy = dyy / d;
         ctx.strokeStyle = hsl(base + 40 + k * 120, 80, dk ? 70 : 45, 0.18 + k * 0.5); ctx.lineWidth = 1.1;
         ctx.beginPath(); ctx.moveTo(p.x - ux * len / 2, dy - uy * len / 2); ctx.lineTo(p.x + ux * len / 2, dy + uy * len / 2); ctx.stroke();
@@ -426,10 +710,11 @@
     }
 
     /* 文字雨 */
-    var FONT = '500 13.5px ui-monospace, "Cascadia Code", Consolas, monospace';
-    var FONTB = '700 15px "PingFang SC", "Microsoft YaHei", sans-serif';
+    var mob = W < 780;
+    var FONT = mob ? '500 11px ui-monospace, Consolas, monospace' : '500 13.5px ui-monospace, "Cascadia Code", Consolas, monospace';
+    var FONTB = mob ? '700 12px "PingFang SC", "Microsoft YaHei", sans-serif' : '700 15px "PingFang SC", "Microsoft YaHei", sans-serif';
     ctx.textBaseline = 'top'; ctx.textAlign = 'left';
-    var offset = scrollY * 0.04, baseA = dk ? 0.3 : (gk === 'night' ? 0.3 : 0.27), cand = [];
+    var offset = scrollY * 0.04, baseA = (dk ? 0.3 : (gk === 'night' ? 0.3 : 0.27)) * (mob ? 0.55 : 1), cand = [];
     for (var c = 0; c < rain.length; c++) {
       var col = rain[c];
       for (var q = 0; q < col.items.length; q++) {
@@ -441,7 +726,7 @@
         var att = item.att || 0;
         if (item.ab) {
           ctx.font = FONTB;
-          ctx.fillStyle = hsl(col.hue + t * 8, dk ? 78 : 70, dk ? 74 : 38, Math.min(0.9, 0.5 + att * 0.5));
+          ctx.fillStyle = hsl(col.hue + t * 8, dk ? 78 : 70, dk ? 74 : 38, Math.min(0.9, (mob ? 0.3 : 0.5) + att * 0.5));
         } else {
           ctx.font = FONT;
           ctx.fillStyle = att > 0.02 ? hsl(base + 60 + att * 100, 80, dk ? 72 : 38, Math.min(0.95, baseA + att * 0.9)) : 'rgba(' + col.color + ',' + baseA + ')';
@@ -455,33 +740,12 @@
       }
     }
 
-    /* 注意力透镜：鼠标是 Query，附近文字是 Key，softmax 后按权重连线 */
-    if (lens && cand.length) {
+    /* 鼠标透镜：每 7 秒或每次重新移动时换一种 AI 核心概念的可视化 */
+    if (lens) {
+      if (!modeStart) modeStart = now;
+      if (now - modeStart > 7000) { lensMode = (lensMode + 1) % LENS_MODES.length; modeStart = now; }
       cand.sort(function (a, b) { return a.d - b.d; });
-      cand = cand.slice(0, 5);
-      var sum = 0;
-      cand.forEach(function (o) { o.s = Math.exp(-o.d / 70); sum += o.s; });
-      cand.forEach(function (o, idx) {
-        o.p = o.s / sum; o.it.att = Math.max(o.it.att, o.p * lens);
-        var cxm = (mouse.x + o.x) / 2 + (o.y - mouse.y) * 0.18, cym = (mouse.y + o.y) / 2 - (o.x - mouse.x) * 0.18;
-        ctx.strokeStyle = hsl(base + 60 + idx * 40, 85, dk ? 70 : 48, (0.15 + o.p * 0.75) * lens);
-        ctx.lineWidth = 0.6 + o.p * 4;
-        ctx.beginPath(); ctx.moveTo(mouse.x, mouse.y); ctx.quadraticCurveTo(cxm, cym, o.x, o.y); ctx.stroke();
-        var ph = (t * 0.9 + idx * 0.21) % 1, qq = 1 - ph;
-        ctx.fillStyle = hsl(base + 60 + idx * 40, 90, dk ? 75 : 50, 0.9 * lens);
-        ctx.beginPath(); ctx.arc(qq * qq * o.x + 2 * qq * ph * cxm + ph * ph * mouse.x, qq * qq * o.y + 2 * qq * ph * cym + ph * ph * mouse.y, 1.5 + o.p * 2.5, 0, 6.283); ctx.fill();
-      });
-      /* 权重直接标在被关注的词后面：小条 + 百分比 */
-      ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-      cand.forEach(function (o, idx) {
-        var ex = o.x + o.w / 2 + 6, ey = o.y;
-        ctx.fillStyle = dk ? 'rgba(255,255,255,.1)' : 'rgba(0,0,0,.07)'; ctx.fillRect(ex, ey - 2, 34, 4);
-        ctx.fillStyle = hsl(base + 60 + idx * 40, 85, dk ? 66 : 46, 0.95 * lens); ctx.fillRect(ex, ey - 2, 34 * o.p, 4);
-        ctx.font = '700 10px ui-monospace, Consolas, monospace'; ctx.fillStyle = hsl(base + 60 + idx * 40, 70, dk ? 75 : 36, 0.9 * lens);
-        ctx.fillText((o.p * 100).toFixed(0) + '%', ex + 38, ey);
-      });
-      ctx.font = '600 10px ui-monospace, Consolas, monospace'; ctx.fillStyle = hsl(base + 60, 60, dk ? 72 : 38, 0.7 * lens);
-      ctx.fillText('q = 鼠标 · softmax(q·kᵀ/√d)', mouse.x + 12, mouse.y + 18);
+      drawLens(LENS_MODES[lensMode], cand.slice(0, 5), t, now, lens, base, dk);
     }
 
     /* 点击涟漪 */
@@ -510,7 +774,9 @@
   window.addEventListener('scroll', function () { scrollY = window.scrollY || 0; }, { passive: true });
   window.addEventListener('pointermove', function (e) {
     if (e.pointerType === 'touch') return;
-    mouse.tx = e.clientX; mouse.ty = e.clientY; lastMove = performance.now();
+    var nowM = performance.now();
+    if (nowM - lastMove > 2600 && lastMove) { lensMode = (lensMode + 1) % LENS_MODES.length; modeStart = nowM; }   // 停一会再动，换一种演示
+    mouse.tx = e.clientX; mouse.ty = e.clientY; lastMove = nowM;
     mouse.bg = isBgEl(e.target);   // 只在空白背景上显示注意力透镜，不挡正文
     if (!mouse.active) { mouse.active = true; mouse.x = e.clientX; mouse.y = e.clientY; }
   }, { passive: true });

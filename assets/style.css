@@ -819,3 +819,6 @@ html[data-time="night"] .amb-ico { background: linear-gradient(135deg, #5b4f8f, 
 .hero-art { top: auto; bottom: 26px; right: 40px; transform-origin: right bottom; animation: game-preview-slide .38s cubic-bezier(.2, .7, .2, 1) }
 @keyframes game-preview-slide { from { opacity: 0; transform: translateX(24px) scale(.96) } to { opacity: 1; transform: none } }
 @media (max-width: 680px) { .hero-art { bottom: 18px; right: 34px } }
+/* 从 AI 能力区跳过来的卡片：高亮描边 + 光晕脉冲 */
+.spot { position: relative; z-index: 2; animation: spot-pulse 2.6s ease-out; outline: 2px solid var(--c2); outline-offset: 4px; border-radius: 16px }
+@keyframes spot-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c2) 55%, transparent) } 35% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--c2) 0%, transparent) } 100% { box-shadow: 0 0 0 0 transparent; outline-color: transparent } }
