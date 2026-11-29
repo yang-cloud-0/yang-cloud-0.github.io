@@ -204,7 +204,8 @@
             <button v-if="project.id !== 'deepsearch'" type="button" class="btn demo" :data-demo="project.id">交互演示</button>
             <a class="btn" :href="project.source" target="_blank" rel="noopener">源码</a>
             <a v-if="project.development" class="btn" :href="project.source + '/tree/' + project.development" target="_blank" rel="noopener">开发分支</a>
-            <a v-if="project.upstreamPr" class="btn" :href="project.upstreamPr" target="_blank" rel="noopener">上游 PR</a>
+            <a v-if="project.evidence" class="btn" :href="project.evidence.url" target="_blank" rel="noopener">{{ project.evidence.label }}</a>
+            <a v-for="contribution in project.contributions" :key="contribution.url" class="btn" :href="contribution.url" target="_blank" rel="noopener">{{ contribution.label }}</a>
           </div>
           <details class="project-details">
             <summary>技术细节</summary>
@@ -477,13 +478,13 @@
   <div class="dbody" id="demoBody"></div>
 </dialog>
 <script src="assets/vendor/vue.global.prod.js" defer></script>
-<script src="assets/projects.js?v=43" defer></script>
+<script src="assets/projects.js?v=44" defer></script>
 <script src="assets/practice.js?v=5" defer></script>
 <script src="assets/bg.js?v=48" defer></script>
 <script src="assets/edge.js?v=49" defer></script>
 <script src="assets/ambient.js?v=44" defer></script>
 <script src="assets/app.js?v=44" defer></script>
-<script src="assets/activity.js?v=3" defer></script>
+<script src="assets/activity.js?v=4" defer></script>
 <script src="assets/honors.js?v=4" defer></script>
 </body>
 </html>

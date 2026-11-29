@@ -18,8 +18,9 @@ const projects = [
     },
     "source": "https://github.com/yang-cloud-0/nl2sql-shop-agent",
     "development": "feat/metric-condition-check",
-    "commits": 27,
-    "revision": "1b309dc",
+    "commits": 28,
+    "revision": "c61810c",
+    "evidence": { "label": "逐题评测记录", "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/tree/c61810c7c3d093f6ca6658fbd01cf62356274fe6/eval/records" },
     "details": [
       {
         "label": "先检索后生成：",
@@ -59,8 +60,9 @@ const projects = [
     },
     "source": "https://github.com/yang-cloud-0/mewcode",
     "development": "feat/eval-compress-anthropic",
-    "commits": 14,
-    "revision": "85966d6",
+    "commits": 15,
+    "revision": "05eaa67",
+    "evidence": { "label": "题集和判分", "url": "https://github.com/yang-cloud-0/mewcode/blob/05eaa67433c860239969c1a051348c77bdd9268a/README.md#任务评测集v02" },
     "details": [
       {
         "label": "",
@@ -93,10 +95,14 @@ const projects = [
     "source": "https://github.com/yang-cloud-0/deepsearch-agents",
     "development": "feat/guardrails-eval",
     "commitHistory": "https://github.com/yang-cloud-0/deepsearch-agents/compare/main...feat/guardrails-eval",
-    "upstreamPr": "https://github.com/didilili/deepsearch-agents/pull/3",
-    "commits": 6,
+    "contributions": [
+      { "label": "证据核查 PR", "url": "https://github.com/didilili/deepsearch-agents/pull/3" },
+      { "label": "PDF 来源链接 PR", "url": "https://github.com/didilili/deepsearch-agents/pull/4" }
+    ],
+    "commits": 7,
     "commitLabel": "次二开提交",
-    "revision": "ee63a11",
+    "revision": "c3dae4f",
+    "evidence": { "label": "路由评测记录", "url": "https://github.com/yang-cloud-0/deepsearch-agents/blob/c3dae4f8540c7808bbf0df05e36f000bcf61da75/docs/%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91%E8%AF%B4%E6%98%8E.md" },
     "details": [
       {
         "label": "路由评测：",
@@ -104,7 +110,7 @@ const projects = [
       },
       {
         "label": "开源贡献：",
-        "text": "向上游提交研究报告证据核查技能，为关键结论整理证据表，标明缺失出处与分歧。技能加载和只读权限已通过离线测试，PR 待审阅。"
+        "text": "向上游提交证据核查技能与 PDF 导出改进。证据表标明来源、缺失和分歧，导出后可点击网页出处。技能加载、只读权限和 PDF 链接均有离线回归测试。"
       }
     ]
   },
@@ -155,8 +161,9 @@ const projects = [
       "unit": "个用例全绿 / 14 个测试类"
     },
     "source": "https://github.com/yang-cloud-0/it-ticket-agent",
-    "commits": 17,
-    "revision": "e570151",
+    "commits": 19,
+    "revision": "3980c98",
+    "evidence": { "label": "并发与缓存实验", "url": "https://github.com/yang-cloud-0/it-ticket-agent/blob/3980c9801bd9bbbd3967d85098ed4df5a28aa112/docs/test-evidence.md" },
     "details": [
       {
         "label": "幂等：",

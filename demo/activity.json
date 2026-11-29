@@ -1,8 +1,98 @@
 {
- "generated": "2026-11-29 14:39",
+ "generated": "2026-11-30 01:01 JST",
  "since": "2026-10-15",
- "note": "数据由 scripts/gen_activity.py 从各仓库 git log 生成，未手动编辑。",
+ "note": "数据来自各作品仓库的真实 Git 提交记录。",
  "items": [
+  {
+   "date": "2026-11-30T00:59:19+09:00",
+   "repo": "多智能体研搜（二次开发）",
+   "host": "github",
+   "sha": "93be26e",
+   "msg": "保留研搜报告 PDF 中的原始来源链接",
+   "url": "https://github.com/yang-cloud-0/deepsearch-agents/commit/93be26e95cc0d4e492419ef6e3c494e28949b5a6",
+   "branch": "codex/pdf-source-links"
+  },
+  {
+   "date": "2026-11-30T00:54:30+09:00",
+   "repo": "MewCode 编码 Agent",
+   "host": "github",
+   "sha": "05eaa67",
+   "msg": "记录编码任务评测条件和本地失败批次",
+   "url": "https://github.com/yang-cloud-0/mewcode/commit/05eaa67433c860239969c1a051348c77bdd9268a",
+   "branch": "feat/eval-compress-anthropic"
+  },
+  {
+   "date": "2026-11-30T00:54:25+09:00",
+   "repo": "工单平台",
+   "host": "github",
+   "sha": "3980c98",
+   "msg": "归档工单并发验证与缓存实验条件",
+   "url": "https://github.com/yang-cloud-0/it-ticket-agent/commit/3980c9801bd9bbbd3967d85098ed4df5a28aa112",
+   "branch": "main"
+  },
+  {
+   "date": "2026-11-30T00:54:17+09:00",
+   "repo": "多智能体研搜（二次开发）",
+   "host": "github",
+   "sha": "c3dae4f",
+   "msg": "记录路由评测复现条件和失败批次",
+   "url": "https://github.com/yang-cloud-0/deepsearch-agents/commit/c3dae4f8540c7808bbf0df05e36f000bcf61da75",
+   "branch": "feat/guardrails-eval"
+  },
+  {
+   "date": "2026-11-30T00:53:59+09:00",
+   "repo": "问数 Agent",
+   "host": "github",
+   "sha": "c61810c",
+   "msg": "归档真实模型逐题评测输出与复现条件",
+   "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/commit/c61810c7c3d093f6ca6658fbd01cf62356274fe6",
+   "branch": "feat/metric-condition-check"
+  },
+  {
+   "date": "2026-11-30T00:41:24+09:00",
+   "repo": "多智能体研搜（二次开发）",
+   "host": "github",
+   "sha": "ba73a86",
+   "msg": "新增研究报告证据核查技能",
+   "url": "https://github.com/yang-cloud-0/deepsearch-agents/commit/ba73a86c7496d460416e6bc2d837a26a572a047e",
+   "branch": "codex/report-evidence-skill"
+  },
+  {
+   "date": "2026-11-30T00:40:41+09:00",
+   "repo": "多智能体研搜（二次开发）",
+   "host": "github",
+   "sha": "ee63a11",
+   "msg": "为路由评测加入单题超时与失败标记",
+   "url": "https://github.com/yang-cloud-0/deepsearch-agents/commit/ee63a115a20ee1ded4218ecf19d722d0b86e8bca",
+   "branch": "feat/guardrails-eval"
+  },
+  {
+   "date": "2026-11-30T00:40:34+09:00",
+   "repo": "MewCode 编码 Agent",
+   "host": "github",
+   "sha": "85966d6",
+   "msg": "限制只读子 Agent 的工具并完善离线验收",
+   "url": "https://github.com/yang-cloud-0/mewcode/commit/85966d6bae4102f97aade9cc2ddfe0c127890205",
+   "branch": "feat/eval-compress-anthropic"
+  },
+  {
+   "date": "2026-11-30T00:40:30+09:00",
+   "repo": "问数 Agent",
+   "host": "github",
+   "sha": "1b309dc",
+   "msg": "完善指标条件识别与评测对照记录",
+   "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/commit/1b309dcf2df6c170142aacee9d8469d7d543d48b",
+   "branch": "feat/metric-condition-check"
+  },
+  {
+   "date": "2026-11-29T14:42:11Z",
+   "repo": "MewCode 编码 Agent",
+   "host": "github",
+   "sha": "d046ad7",
+   "msg": "评测判分脚本统一按 UTF-8 读写文件，修复中文 Windows（GBK 默认编码）下误判失败",
+   "url": "https://github.com/yang-cloud-0/mewcode/commit/d046ad718f52cba891d812fc2729b4f00154afb9",
+   "branch": "feat/eval-compress-anthropic"
+  },
   {
    "date": "2026-11-29T14:17:16+00:00",
    "repo": "问数 Agent",
@@ -112,381 +202,12 @@
    "branch": ""
   },
   {
-   "date": "2026-11-29T14:01:52+00:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "2b191fc",
-   "msg": "v40: 能力区“快速学习”改为“扎实学习”，强调每一步都验证",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/2b191fc9c66bf0f79759cadca5ee5276e5746ba1",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-29T13:31:57+00:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "5e973f8",
-   "msg": "v39: 主页改为 AI Agent / AI 全栈定位，问数 Agent 与手写编码 Agent 置为两个核心项目，突出 AI 协作能力",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/5e973f862ff278f157b76c006bcc8db7f83e126e",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-29T11:47:38+00:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "32fe897",
-   "msg": "v38: AI 能力区链接直达对应卡片并高亮、演示类自动打开；论文结构图扩到 27 篇；鼠标透镜 6 种模式轮换（注意力/卷积/梯度下降/Top-p/余弦相似度/Dropout）；点击短语扩到 50 条、重点优先不重复；手机端轻量文字雨；文字雨词条扩充",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/32fe89745466c1d36116ec1b04d4fa11aafdf875",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-29T11:34:34+00:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "2df6027",
-   "msg": "v37: 背景轮播 11 篇奠基/前沿论文结构示意图（自动找空白处）、悬停注意力透镜、点击扩散去噪；文字雨更清晰更多；细雨/雷雨/白噪音合成音；拖动太阳调时间；氛围控制台收进左侧标签；手机端游戏侧边栏与开场预览；天气按访客 IP 城市",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/2df602760b2fc119eddd75c3da9d519b29f45a31",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-29T11:15:25+00:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "9f8e72b",
-   "msg": "v36: 氛围控制台（24 小时弧线、时段/季节/天气/雨声可调）、春花瓣与秋落叶、朝霞晚霞与星月、游戏预览开场展示 2 秒后收起；手机导航单行横滑、平板导航压缩、控制台手机排版",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/9f8e72bfccf59ef513cb47c706a9d0671a88f65c",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-29T11:09:13+00:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "b421f01",
-   "msg": "v35: 季节/时间/银川天气氛围层与雨声、鼠标 AI 神经网络特效、游戏展示通栏重排",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/b421f017535adeb5cc514f509b45f32f726b35aa",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-29T10:49:44+00:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "1922924",
-   "msg": "v34: AI 能力区（流式输出 + 流程节点）、多彩动态背景、光绳守夜人 v0.3.1 实机录屏与截图条、项目交错版式",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/1922924cc80435ebfe94360769c7ae2b8a3108a5",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T22:24:09+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "9cda84d",
-   "msg": "v33: 光绳守夜人截图换成共鸣徽记选卡，新增段位与排行（3x3）",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/9cda84d084d3038afdc58e2d32f100101f796bb1",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T21:58:16+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "031d7bb",
-   "msg": "v32: 工单测试类口径校正为 14（1 个对比实验类默认排除）",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/031d7bb5aea6d17706a416b1f4329104df5fc886",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T21:53:38+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "dfe5c29",
-   "msg": "v31: 工单用例数按实测改为 32 且全部通过",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/dfe5c290ac23bc8eb9a3a47ded60ec1a761a5e9b",
-   "branch": ""
-  },
-  {
    "date": "2026-11-28T21:49:47+09:00",
    "repo": "工单平台",
    "host": "github",
    "sha": "c4f2db2",
    "msg": "test: 限流用例前清理共享 Redis 计数，避免其他用例占用 emp2 额度导致误判",
    "url": "https://github.com/yang-cloud-0/it-ticket-agent/commit/c4f2db258588f53231ef16bf179a0ab071d7e8c5",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T21:41:15+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "5e02d0f",
-   "msg": "v30: 手机端顶栏第二行均分、游戏按钮落到底部不压卡片",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/5e02d0fa776d89662a8a5ca3c3430baa93f6801f",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T21:25:14+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "0e335c4",
-   "msg": "v29: Agent 项目前置 + 按本地时段切换背景氛围（清晨/白天/黄昏/夜晚）与缓慢天光",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/0e335c488337a1cb4e9458ff868b5a59f3b6b388",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T20:34:45+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "bda1449",
-   "msg": "v30: 光绳守夜人卡片新增 v0.3.1 截图（祝福共鸣选卡、AI 代守与两倍速）",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/bda1449225301b6852b7a02d51979283dc83cebf",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T20:33:23+09:00",
-   "repo": "光绳守夜人",
-   "host": "github",
-   "sha": "94118b9",
-   "msg": "fix(ui): 缩短 AI 代守结算提示，避免手机宽度下末字单独换行",
-   "url": "https://github.com/yang-cloud-0/lightrope-keeper/commit/94118b93ca1f710efdc8ad12105e20374687c810",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T17:29:11+09:00",
-   "repo": "问数 Agent",
-   "host": "github",
-   "sha": "899844f",
-   "msg": "README：已知局限改为已跑评测说明（v1/v2 已实测，纠错回边未被触发）",
-   "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/commit/899844f4b780893f4e19d3eaa862a818a211cc98",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T16:45:44+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "ea92de8",
-   "msg": "v28: 邮件联系按钮点击复制邮箱并提示，修复内嵌浏览器 mailto 无反应",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/ea92de8110b156ae2b55b6b4260196f3fa04ec00",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T16:37:09+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "b5ffb20",
-   "msg": "v27: 移动端 aside 卡片取消固定行高，消除四行之间的大段空白",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/b5ffb2069ce3850403727d546ed7e740e06e69a8",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T16:34:12+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "4c5c612",
-   "msg": "v26: 校正提交数与统计条、补 OG 标签、标题改为 Java 后端 / AI Agent 实习",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/4c5c612d5d9320206787c4762b1697925f946b93",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T16:03:50+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "faf226a",
-   "msg": "v25: aside typewriter runs in parallel (no blank rows); dock preview fires when games section scrolls in",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/faf226a9f60a4693413b48c02a5274af88c0879a",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T16:00:18+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "91b2e17",
-   "msg": "v24: aside fills right column (4 points, larger type); dock preview now triggers on games section",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/91b2e17337982739bebe6082eae795eb72e46934",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T15:53:40+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "8f3741f",
-   "msg": "v23: keep aside li min-height on mobile to avoid jump",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/8f3741f10f10c19679260445a5dc746859129dbd",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T15:51:50+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "c0b539f",
-   "msg": "v22: aside card larger type + looping typewriter; rain bigger/stronger; dock compact",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/c0b539f8b84d0cc5ed420e268f8037d2b23a8ba1",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T15:40:33+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "d0ab19b",
-   "msg": "chore: drop stray screenshot; v21",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/d0ab19b9b340e97871aa8ab633bc0c2429c4bec9",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T15:38:37+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "962a84e",
-   "msg": "tune: word-rain opacity 0.105; v21",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/962a84e28e729913dcb16bdf00cbea4b70e45b5b",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T15:37:11+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "158124a",
-   "msg": "feat: hero aside (AI-era positioning), tech word-rain bg, viewport-gated stream, full-breakpoint tuning; v20",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/158124a5f6065bcd5a30d60125702925d2eeb54b",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T15:21:28+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "30bfa68",
-   "msg": "修正窄屏荣誉条规则顺序，升版本号",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/30bfa688ab56a450c74e643368bb5cb6f287c759",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T15:19:35+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "b3c4e11",
-   "msg": "升样式版本号到 v11，避免缓存旧断点",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/b3c4e118cb00a5846701a2169d4ab0e30b214725",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T15:17:50+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "853e25d",
-   "msg": "窄屏荣誉条改单列，避免右端贴边",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/853e25dd6832a4dbe01cc8361c81c2e03a821562",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T15:15:28+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "e558eab",
-   "msg": "新增可交互点阵背景，流式文字起始即可见并提速，按 iPad 与手机重排断点",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/e558eab05878e4f6343dd79690b61ff8bdecb583",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T15:05:59+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "e1ecac7",
-   "msg": "首屏改版：超大标题与轻量荣誉条，游戏预览入场后自动收进侧栏，项目亮点卡片统一高度与胶囊按钮，窄屏单列",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/e1ecac7f6f5053b13c2abdbf6e21a2c3c7d5efee",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T14:07:24+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "9bde3e1",
-   "msg": "升资源版本号到 v8，避免旧 CSS 缓存",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/9bde3e13c71c6252d46bc9ae379b448c190ac49a",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T14:05:26+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "3eea9ee",
-   "msg": "优化页面排版：中文标题字距、首屏减负、技能区自适应、统计条对齐",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/3eea9ee680bd53b28339ad29de4db7b5efd91c55",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T13:49:30+09:00",
-   "repo": "听雨破墨",
-   "host": "github",
-   "sha": "0ea9ca7",
-   "msg": "区分桌面与触屏的紧凑战斗 HUD",
-   "url": "https://github.com/yang-cloud-0/tingyu-pomo/commit/0ea9ca746ee4c79018e62c717a96148351fbdaa8",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T13:49:22+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "de2bb10",
-   "msg": "压缩听雨破墨战斗 HUD 并明确试玩入口",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/de2bb10ac403e63e7a24564e79ffbd77434d503a",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T13:24:27+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "db47187",
-   "msg": "加入可运行的亮点动效、Gitee 入口并修复游戏开局",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/db471878a05259380ae9e3cfb785a4ccb86aba69",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T13:23:40+09:00",
-   "repo": "听雨破墨",
-   "host": "github",
-   "sha": "b6c0bf1",
-   "msg": "修复网页试玩主菜单按钮在状态刷新时失效",
-   "url": "https://github.com/yang-cloud-0/tingyu-pomo/commit/b6c0bf19c08342ee196f872416cd863a588bc29e",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T13:16:54+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "37eade9",
-   "msg": "前置荣誉并完善 AI 协作与工程实践介绍",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/37eade99a271c232a614292ecc807b21d7228b23",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T13:12:20+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "508f4af",
-   "msg": "突出 Java 和 Agent 成果，新增并行亮点与游戏侧栏",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/508f4afb48192bfc9c0e70ca7a05ca1f71ba2a8e",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T13:01:02+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "ba6b28e",
-   "msg": "恢复首屏项目亮点逐字介绍与播放控制",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/ba6b28eff6e293b167016e38f21eb3322b1ffc3a",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T12:59:42+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "db33534",
-   "msg": "展示 Gitee 手写项目与三项交互演示",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/db33534058c927b968e4ddbf6faf29b3d32df8e7",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T12:50:14+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "de84395",
-   "msg": "美化作品集并用 Vue 3 重构项目展示",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/de84395cb6cba5ad865a83faf16a1be027556b8f",
    "branch": ""
   },
   {
@@ -499,21 +220,12 @@
    "branch": ""
   },
   {
-   "date": "2026-11-28T11:48:45+09:00",
-   "repo": "个人主页",
+   "date": "2026-11-28T20:33:23+09:00",
+   "repo": "光绳守夜人",
    "host": "github",
-   "sha": "19850a9",
-   "msg": "主页改版：项目区置前，新增四个项目交互演示（数据取自仓库真实测试/评测输出）",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/19850a96417ec9cff6c2f432a020097db8b38574",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T11:13:17+00:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "09dc660",
-   "msg": "v29: 光绳守夜人卡片更新到 v0.3.1（新暗影、祝福共鸣、倍速与 AI 代守、段位）",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/09dc66014bbe39d224b06915e5be1784589c0a30",
+   "sha": "94118b9",
+   "msg": "fix(ui): 缩短 AI 代守结算提示，避免手机宽度下末字单独换行",
+   "url": "https://github.com/yang-cloud-0/lightrope-keeper/commit/94118b93ca1f710efdc8ad12105e20374687c810",
    "branch": ""
   },
   {
@@ -535,12 +247,30 @@
    "branch": ""
   },
   {
-   "date": "2026-11-28T11:10:18+09:00",
-   "repo": "个人主页",
+   "date": "2026-11-28T17:29:11+09:00",
+   "repo": "问数 Agent",
    "host": "github",
-   "sha": "2aaf407",
-   "msg": "主页：光绳守夜人置顶为代表作品，游戏卡片链接源码仓库",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/2aaf407b72dfcf6e148eb47cd9a3b2e5d5e185a1",
+   "sha": "899844f",
+   "msg": "README：已知局限改为已跑评测说明（v1/v2 已实测，纠错回边未被触发）",
+   "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/commit/899844f4b780893f4e19d3eaa862a818a211cc98",
+   "branch": ""
+  },
+  {
+   "date": "2026-11-28T13:49:30+09:00",
+   "repo": "听雨破墨",
+   "host": "github",
+   "sha": "0ea9ca7",
+   "msg": "区分桌面与触屏的紧凑战斗 HUD",
+   "url": "https://github.com/yang-cloud-0/tingyu-pomo/commit/0ea9ca746ee4c79018e62c717a96148351fbdaa8",
+   "branch": ""
+  },
+  {
+   "date": "2026-11-28T13:23:40+09:00",
+   "repo": "听雨破墨",
+   "host": "github",
+   "sha": "b6c0bf1",
+   "msg": "修复网页试玩主菜单按钮在状态刷新时失效",
+   "url": "https://github.com/yang-cloud-0/tingyu-pomo/commit/b6c0bf19c08342ee196f872416cd863a588bc29e",
    "branch": ""
   },
   {
@@ -631,15 +361,6 @@
    "sha": "737538f",
    "msg": "fix: 默认主题统一为雨夜，按钮按下防误触穿透",
    "url": "https://github.com/yang-cloud-0/lightrope-keeper/commit/737538f9955c4f4bd17843608bcf0bbeef2dd6e3",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-28T11:02:40+09:00",
-   "repo": "个人主页",
-   "host": "github",
-   "sha": "8235d1f",
-   "msg": "个人主页首版：项目卡片附提交记录，游戏截图与听雨破墨网页试玩",
-   "url": "https://github.com/yang-cloud-0/yang-cloud-0.github.io/commit/8235d1f2538aff029de3f60b429581ee5e323ab2",
    "branch": ""
   },
   {
@@ -1084,24 +805,6 @@
    "branch": ""
   },
   {
-   "date": "2026-11-11T13:30:52+09:00",
-   "repo": "光绳守夜人",
-   "host": "github",
-   "sha": "2b6451b",
-   "msg": "feat: v0.3.0 四套心情主题、墨斗格斗、行灯模式、新配乐与音效",
-   "url": "https://github.com/yang-cloud-0/lightrope-keeper/commit/2b6451b8b1f4dfb1db812b2aeafce759be55eee8",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-11T07:56:08+09:00",
-   "repo": "光绳守夜人",
-   "host": "github",
-   "sha": "e66accb",
-   "msg": "feat: v0.2.0 守夜手记、续灯复活、排行榜",
-   "url": "https://github.com/yang-cloud-0/lightrope-keeper/commit/e66accb17a2e8b8825ff659abc104deb7d4c871a",
-   "branch": ""
-  },
-  {
    "date": "2026-11-11T04:31:22+00:00",
    "repo": "光绳守夜人",
    "host": "github",
@@ -1111,30 +814,12 @@
    "branch": ""
   },
   {
-   "date": "2026-11-11T03:21:30+09:00",
+   "date": "2026-11-11T13:30:52+09:00",
    "repo": "光绳守夜人",
    "host": "github",
-   "sha": "1c9bf3a",
-   "msg": "chore: 说明文档、图标与界面微调",
-   "url": "https://github.com/yang-cloud-0/lightrope-keeper/commit/1c9bf3abc2761b372f58913116555c1e75d8e181",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-11T03:18:20+09:00",
-   "repo": "光绳守夜人",
-   "host": "github",
-   "sha": "eeb4291",
-   "msg": "chore: update maker project",
-   "url": "https://github.com/yang-cloud-0/lightrope-keeper/commit/eeb429176c491c787dec3ad50954999fea1a0c50",
-   "branch": ""
-  },
-  {
-   "date": "2026-11-11T03:17:15+09:00",
-   "repo": "光绳守夜人",
-   "host": "github",
-   "sha": "e53e47c",
-   "msg": "feat: 光绳守夜人 v0.1.0 可玩测试版（画圈封印 Roguelike）",
-   "url": "https://github.com/yang-cloud-0/lightrope-keeper/commit/e53e47cea99aded66332072ccc33da14032eed95",
+   "sha": "2b6451b",
+   "msg": "feat: v0.3.0 四套心情主题、墨斗格斗、行灯模式、新配乐与音效",
+   "url": "https://github.com/yang-cloud-0/lightrope-keeper/commit/2b6451b8b1f4dfb1db812b2aeafce759be55eee8",
    "branch": ""
   },
   {
@@ -1153,6 +838,15 @@
    "sha": "f99065d",
    "msg": "[1794351390424] sync at 2026/11/11 06:56:30",
    "url": "https://github.com/yang-cloud-0/lightrope-keeper/commit/f99065dc18347cbddcd2078da3da75c1dce6b049",
+   "branch": ""
+  },
+  {
+   "date": "2026-11-11T07:56:08+09:00",
+   "repo": "光绳守夜人",
+   "host": "github",
+   "sha": "e66accb",
+   "msg": "feat: v0.2.0 守夜手记、续灯复活、排行榜",
+   "url": "https://github.com/yang-cloud-0/lightrope-keeper/commit/e66accb17a2e8b8825ff659abc104deb7d4c871a",
    "branch": ""
   },
   {
@@ -1228,12 +922,39 @@
    "branch": ""
   },
   {
+   "date": "2026-11-11T03:21:30+09:00",
+   "repo": "光绳守夜人",
+   "host": "github",
+   "sha": "1c9bf3a",
+   "msg": "chore: 说明文档、图标与界面微调",
+   "url": "https://github.com/yang-cloud-0/lightrope-keeper/commit/1c9bf3abc2761b372f58913116555c1e75d8e181",
+   "branch": ""
+  },
+  {
+   "date": "2026-11-11T03:18:20+09:00",
+   "repo": "光绳守夜人",
+   "host": "github",
+   "sha": "eeb4291",
+   "msg": "chore: update maker project",
+   "url": "https://github.com/yang-cloud-0/lightrope-keeper/commit/eeb429176c491c787dec3ad50954999fea1a0c50",
+   "branch": ""
+  },
+  {
    "date": "2026-11-10T18:17:44+00:00",
    "repo": "光绳守夜人",
    "host": "github",
    "sha": "95833ca",
    "msg": "[1794334664209] sync at 2026/11/11 02:17:44",
    "url": "https://github.com/yang-cloud-0/lightrope-keeper/commit/95833cac91ebef3560ac87d56f1a6f745d03895f",
+   "branch": ""
+  },
+  {
+   "date": "2026-11-11T03:17:15+09:00",
+   "repo": "光绳守夜人",
+   "host": "github",
+   "sha": "e53e47c",
+   "msg": "feat: 光绳守夜人 v0.1.0 可玩测试版（画圈封印 Roguelike）",
+   "url": "https://github.com/yang-cloud-0/lightrope-keeper/commit/e53e47cea99aded66332072ccc33da14032eed95",
    "branch": ""
   },
   {

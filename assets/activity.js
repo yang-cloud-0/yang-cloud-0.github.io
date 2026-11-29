@@ -1,7 +1,11 @@
 /* 侧边栏“近期提交”时间线：读取 demo/activity.json（由 scripts/gen_activity.py 从 git log 生成） */
 (function () {
   'use strict';
-  var KEY_OPEN_DAYS = 3, HOME = '个人主页';   // 主页本身的改版记录放在最后一个标签，默认不混进项目时间线
+  var KEY_OPEN_DAYS = 3;
+  var PROJECT_ORDER = [
+    '多智能体研搜（二次开发）', '问数 Agent', '工单平台', 'MewCode 编码 Agent', 'termchat'
+  ];
+  var GAME_ORDER = ['光绳守夜人', '听雨破墨'];
   var btn, panel, list, chips, summary, data = null, active = 'all';
 
   function el(tag, attrs, html) {
@@ -49,32 +53,39 @@
   var CACHE = 'act-cache-v1', pending = null;
   function show(d) {
     if (data && data.generated === d.generated) return;
-    data = d;
+    // 本地缓存可能仍包含旧版个人主页记录。
+    data = Object.assign({}, d, { items: d.items.filter(function (item) { return item.repo !== '个人主页'; }) });
     if (panel && !panel.hidden) { renderChips(); render(); }
   }
   function fetchData() {
     if (pending) return pending;
-    pending = fetch('demo/activity.json', { cache: 'no-cache' })
+    pending = fetch('demo/activity.json?v=2', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) { try { localStorage.setItem(CACHE, JSON.stringify(d)); } catch (e) {} show(d); return d; })
       .catch(function () { if (!data) summary.textContent = '时间线加载失败，可直接查看 GitHub 主页。'; });
     return pending;
   }
   function fromCache() {
-    try { var c = localStorage.getItem(CACHE); if (c) data = JSON.parse(c); } catch (e) {}
+    try { var c = localStorage.getItem(CACHE); if (c) show(JSON.parse(c)); } catch (e) {}
   }
   function load() {
     if (data) { renderChips(); render(); }
     fetchData();
   }
 
+  function projectOrder(name) {
+    var index = PROJECT_ORDER.indexOf(name);
+    if (index >= 0) return index;
+    var game = GAME_ORDER.indexOf(name);
+    return PROJECT_ORDER.length + (game < 0 ? 0 : game + 1);
+  }
+
   function renderChips() {
     var counts = {};
     data.items.forEach(function (i) { counts[i.repo] = (counts[i.repo] || 0) + 1; });
-    var names = Object.keys(counts).sort(function (a, b) { return (a === HOME) - (b === HOME) || counts[b] - counts[a]; });
-    var main = data.items.filter(function (i) { return i.repo !== HOME; }).length;
+    var names = Object.keys(counts).sort(function (a, b) { return projectOrder(a) - projectOrder(b) || counts[b] - counts[a]; });
     chips.innerHTML = '';
-    [['all', '全部项目', main]].concat(names.map(function (n) { return [n, n, counts[n]]; })).forEach(function (c) {
+    [['all', '全部项目', data.items.length]].concat(names.map(function (n) { return [n, n, counts[n]]; })).forEach(function (c) {
       var b = el('button', { type: 'button', 'aria-pressed': c[0] === active ? 'true' : 'false' }, esc(c[1]) + ' <b>' + c[2] + '</b>');
       b.addEventListener('click', function () { active = c[0]; renderChips(); render(); });
       chips.appendChild(b);
@@ -82,7 +93,7 @@
   }
 
   function render() {
-    var items = data.items.filter(function (i) { return active === 'all' ? i.repo !== HOME : i.repo === active; });
+    var items = active === 'all' ? data.items : data.items.filter(function (i) { return i.repo === active; });
     var days = {}, order = [];
     items.forEach(function (i) {
       var t = local(i.date);
@@ -111,7 +122,7 @@
       list.appendChild(det);
     });
     panel.querySelector('#act-note').innerHTML =
-      '「全部项目」只统计作品项目的提交，主页自身的改版记录见最后一个标签。数据来自各仓库的真实 git 提交记录，生成于 ' + esc(data.generated) + '。大部分代码借助 Claude Code / Codex 完成，提交前逐项审读并测试。早期手敲练手见 <a href="https://gitee.com/sky_gcy" target="_blank" rel="noopener">Gitee</a>。';
+      '数据来自各作品仓库的 Git 提交记录，更新于 ' + esc(data.generated) + '。点击提交可核对改动。大部分代码借助 Claude Code / Codex 完成，提交前逐项审读并测试。早期手敲练手见 <a href="https://gitee.com/sky_gcy" target="_blank" rel="noopener">Gitee</a>。';
   }
 
   function init() {
