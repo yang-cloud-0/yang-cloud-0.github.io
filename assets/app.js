@@ -150,6 +150,14 @@ updateThemeButton();
     }
   });
   preview.addEventListener('click',close);
+  // 打开页面先亮出游戏预览约 2 秒，再收回侧边；鼠标悬停时重新展开
+  if(!reduce&&matchMedia('(min-width:981px)').matches){
+    showTimer=setTimeout(function(){
+      if(hovered||expanded)return;
+      intro=true;update();
+      hideTimer=setTimeout(function(){intro=false;update();},2000);
+    },700);
+  }
   if(!reduce&&matchMedia('(min-width:1180px)').matches){
     var games=$('#games'), fired=false;
     function previewOnce(){
