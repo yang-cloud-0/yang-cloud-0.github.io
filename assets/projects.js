@@ -9,29 +9,30 @@ const projects = [
     "categories": ["ai", "py"],
     "label": "课程项目二次开发",
     "description": "基于 didilili 的深度研搜项目二次开发。主 Agent 调度网络、数据库和知识库助手，把证据整理为报告。",
-    "insight": "给数据库查询加只读约束、表名白名单和结果上限。用真实 qwen-max 和固定返回的工具桩跑完 20 道路由题。",
+    "insight": "给数据库查询加只读约束。路由按所需证据选择来源，保留用户明确要求的跨来源核验。",
     "tags": ["Python", "LangGraph", "Deep Agents", "sqlglot"],
     "metric": {
-      "context": "qwen-max · 20 题路由评测",
-      "value": "95%",
+      "context": "qwen-max · 26 题路由对照",
+      "value": "100%",
       "unit": "精确命中率"
     },
     "source": "https://github.com/yang-cloud-0/deepsearch-agents",
     "development": "feat/guardrails-eval",
     "commitHistory": "https://github.com/yang-cloud-0/deepsearch-agents/compare/main...feat/guardrails-eval",
     "contributions": [
+      { "number": 6, "label": "按证据来源派单", "url": "https://github.com/didilili/deepsearch-agents/pull/6" },
       { "number": 3, "label": "研究报告证据核查技能", "url": "https://github.com/didilili/deepsearch-agents/pull/3" },
       { "number": 4, "label": "PDF 导出保留来源链接", "url": "https://github.com/didilili/deepsearch-agents/pull/4" },
       { "number": 5, "label": "RAGFlow 临时会话清理", "url": "https://github.com/didilili/deepsearch-agents/pull/5" }
     ],
-    "commits": 9,
+    "commits": 10,
     "commitLabel": "次二开提交",
-    "revision": "20e6c71",
-    "evidence": { "label": "评测条件与逐题结果", "url": "https://github.com/yang-cloud-0/deepsearch-agents/blob/20e6c7191081be1f4b4e54c72e32234b681f7717/evals/records/2026-11-30-qwen-max-routing20.md" },
+    "revision": "97faba3",
+    "evidence": { "label": "路由 A/B 逐题结果", "url": "https://github.com/yang-cloud-0/deepsearch-agents/blob/97faba3f148430c4e9c6e43509e3911b0222fa8d/evals/records/2026-11-30-routing-ab/README.md" },
     "details": [
       {
         "label": "路由评测：",
-        "text": "20 题中 19 题派单完全匹配标注，20 题均覆盖所需助手。1 题多派网络搜索，0 题漏派，0 题执行报错。"
+        "text": "同一套 26 题用真实 qwen-max 对照，精确命中从 25/26 提升到 26/26。多派从 1 题降到 0，两版均无漏派。4 道关键题独立复测全部命中。"
       },
       {
         "label": "开源贡献：",
