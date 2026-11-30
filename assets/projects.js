@@ -9,12 +9,12 @@ const projects = [
     "categories": ["ai", "py"],
     "label": "课程项目二次开发",
     "description": "基于 didilili 的深度研搜项目二次开发。主 Agent 调度网络、数据库和知识库助手，把证据整理为报告。",
-    "insight": "给数据库查询加只读约束、表名白名单和结果上限。用 20 道带标注的题和本地工具桩测路由，记录命中、覆盖、多派与漏派。",
+    "insight": "给数据库查询加只读约束、表名白名单和结果上限。用真实 qwen-max 和固定返回的工具桩跑完 20 道路由题。",
     "tags": ["Python", "LangGraph", "Deep Agents", "sqlglot"],
     "metric": {
-      "context": "子智能体路由",
-      "value": "20",
-      "unit": "道评测题"
+      "context": "qwen-max · 20 题路由评测",
+      "value": "95%",
+      "unit": "精确命中率"
     },
     "source": "https://github.com/yang-cloud-0/deepsearch-agents",
     "development": "feat/guardrails-eval",
@@ -24,14 +24,14 @@ const projects = [
       { "number": 4, "label": "PDF 导出保留来源链接", "url": "https://github.com/didilili/deepsearch-agents/pull/4" },
       { "number": 5, "label": "RAGFlow 临时会话清理", "url": "https://github.com/didilili/deepsearch-agents/pull/5" }
     ],
-    "commits": 7,
+    "commits": 9,
     "commitLabel": "次二开提交",
-    "revision": "c3dae4f",
-    "evidence": { "label": "路由评测记录", "url": "https://github.com/yang-cloud-0/deepsearch-agents/blob/c3dae4f8540c7808bbf0df05e36f000bcf61da75/docs/%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91%E8%AF%B4%E6%98%8E.md" },
+    "revision": "20e6c71",
+    "evidence": { "label": "评测条件与逐题结果", "url": "https://github.com/yang-cloud-0/deepsearch-agents/blob/20e6c7191081be1f4b4e54c72e32234b681f7717/evals/records/2026-11-30-qwen-max-routing20.md" },
     "details": [
       {
         "label": "路由评测：",
-        "text": "每题有执行时限。报告记录错误类别和有效性。31 项离线测试通过，真实模型路由跑分待完成。"
+        "text": "20 题中 19 题派单完全匹配标注，20 题均覆盖所需助手。1 题多派网络搜索，0 题漏派，0 题执行报错。"
       },
       {
         "label": "开源贡献：",
