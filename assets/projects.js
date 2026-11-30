@@ -35,7 +35,7 @@ const projects = [
       },
       {
         "label": "开源贡献：",
-        "text": "向上游提交证据核查技能、PDF 来源链接和 RAGFlow 会话清理。RAGFlow 修复覆盖断线、HTTP 503 和清理失败等 6 个离线回归用例。"
+        "text": "向上游提交证据核查技能、PDF 来源链接和 RAGFlow 会话清理。在 RAGFlow 1.0 上用真实知识库和 qwen-max 验证，正常问答与流中断后复查均无临时会话残留。"
       }
     ]
   },
