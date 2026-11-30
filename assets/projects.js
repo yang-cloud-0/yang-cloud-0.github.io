@@ -9,12 +9,12 @@ const projects = [
     "categories": ["ai", "py"],
     "label": "课程项目二次开发",
     "description": "基于 didilili 的深度研搜项目二次开发。主 Agent 调度网络、数据库和知识库助手，把证据整理为报告。",
-    "insight": "给数据库查询加只读约束。路由按所需证据选择来源，保留用户明确要求的跨来源核验。",
+    "insight": "给数据库加只读约束，按证据选择来源。复用已查到的信息，续查时带上前序返回的实际参数。",
     "tags": ["Python", "LangGraph", "Deep Agents", "sqlglot"],
     "metric": {
-      "context": "qwen-max · 26 题路由对照",
-      "value": "100%",
-      "unit": "精确命中率"
+      "context": "qwen-max · 26 题派单对照",
+      "value": "7 → 4",
+      "unit": "次同助手追加派单"
     },
     "source": "https://github.com/yang-cloud-0/deepsearch-agents",
     "development": "feat/guardrails-eval",
@@ -25,14 +25,18 @@ const projects = [
       { "number": 4, "label": "PDF 导出保留来源链接", "url": "https://github.com/didilili/deepsearch-agents/pull/4" },
       { "number": 5, "label": "RAGFlow 临时会话清理", "url": "https://github.com/didilili/deepsearch-agents/pull/5" }
     ],
-    "commits": 10,
+    "commits": 11,
     "commitLabel": "次二开提交",
-    "revision": "97faba3",
-    "evidence": { "label": "路由 A/B 逐题结果", "url": "https://github.com/yang-cloud-0/deepsearch-agents/blob/97faba3f148430c4e9c6e43509e3911b0222fa8d/evals/records/2026-11-30-routing-ab/README.md" },
+    "revision": "841bbc7",
+    "evidence": { "label": "派单与续查实测", "url": "https://github.com/yang-cloud-0/deepsearch-agents/blob/841bbc7e0ff619b7c40895cf1f37bbe715bdf330/evals/records/2026-11-30-subagent-followup/README.md" },
     "details": [
       {
+        "label": "",
+        "text": "在 fork 的来源优先级规则上做 26 题对照。追加派单从 7 次降到 4 次，两版都覆盖 26/26。跨来源续查两次均按公告批次查到了库存。"
+      },
+      {
         "label": "路由评测：",
-        "text": "同一套 26 题用真实 qwen-max 对照，精确命中从 25/26 提升到 26/26。多派从 1 题降到 0，两版均无漏派。4 道关键题独立复测全部命中。"
+        "text": "上一轮来源路由对照中，精确命中从 25/26 提升到 26/26。多派从 1 题降到 0，两版均无漏派。"
       },
       {
         "label": "开源贡献：",
