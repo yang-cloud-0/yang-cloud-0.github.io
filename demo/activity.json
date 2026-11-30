@@ -1,8 +1,80 @@
 {
- "generated": "2026-11-30 01:01 JST",
+ "generated": "2026-11-30 15:31 JST",
  "since": "2026-10-15",
- "note": "数据来自各作品仓库的真实 Git 提交记录。",
+ "note": "数据由 scripts/gen_activity.py 从各仓库 git log 生成，未手动编辑。",
  "items": [
+  {
+   "date": "2026-11-30T14:52:41+09:00",
+   "repo": "多智能体研搜（二次开发）",
+   "host": "github",
+   "sha": "841bbc7",
+   "msg": "减少同助手追加派单并验证依赖续查",
+   "url": "https://github.com/yang-cloud-0/deepsearch-agents/commit/841bbc7e0ff619b7c40895cf1f37bbe715bdf330",
+   "branch": "feat/guardrails-eval"
+  },
+  {
+   "date": "2026-11-30T14:24:34+09:00",
+   "repo": "多智能体研搜（二次开发）",
+   "host": "github",
+   "sha": "6e28cea",
+   "msg": "fix: 按证据来源减少重复派单",
+   "url": "https://github.com/yang-cloud-0/deepsearch-agents/commit/6e28cea880d18d255050ce5859f847e98186dadc",
+   "branch": "codex/source-aware-routing"
+  },
+  {
+   "date": "2026-11-30T14:24:28+09:00",
+   "repo": "多智能体研搜（二次开发）",
+   "host": "github",
+   "sha": "97faba3",
+   "msg": "按证据来源路由并归档 26 题真实模型对照",
+   "url": "https://github.com/yang-cloud-0/deepsearch-agents/commit/97faba3f148430c4e9c6e43509e3911b0222fa8d",
+   "branch": "feat/guardrails-eval"
+  },
+  {
+   "date": "2026-11-30T13:20:08+09:00",
+   "repo": "多智能体研搜（二次开发）",
+   "host": "github",
+   "sha": "20e6c71",
+   "msg": "归档 qwen-max 的 20 题真实路由评测",
+   "url": "https://github.com/yang-cloud-0/deepsearch-agents/commit/20e6c7191081be1f4b4e54c72e32234b681f7717",
+   "branch": "feat/guardrails-eval"
+  },
+  {
+   "date": "2026-11-30T13:00:37+09:00",
+   "repo": "多智能体研搜（二次开发）",
+   "host": "github",
+   "sha": "4c8e942",
+   "msg": "记录 RAGFlow 实验室联调条件和结果",
+   "url": "https://github.com/yang-cloud-0/deepsearch-agents/commit/4c8e9424a0d36fd2cc8a6b96c71f6185ee8d3b21",
+   "branch": "feat/guardrails-eval"
+  },
+  {
+   "date": "2026-11-30T13:00:31+09:00",
+   "repo": "多智能体研搜（二次开发）",
+   "host": "github",
+   "sha": "459fc49",
+   "msg": "验证并兼容 RAGFlow 1.0 流式会话",
+   "url": "https://github.com/yang-cloud-0/deepsearch-agents/commit/459fc493fa650858bc7a6990b6cd37185a7d9fe8",
+   "branch": "codex/ragflow-session-cleanup"
+  },
+  {
+   "date": "2026-11-30T02:28:26+09:00",
+   "repo": "问数 Agent",
+   "host": "github",
+   "sha": "80eef38",
+   "msg": "记录问数项目的远端依赖与联调验收",
+   "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/commit/80eef38100b38fa3ddf50a86e0aefe39dd028eb3",
+   "branch": "feat/metric-condition-check"
+  },
+  {
+   "date": "2026-11-30T01:32:34+09:00",
+   "repo": "多智能体研搜（二次开发）",
+   "host": "github",
+   "sha": "5bae9f8",
+   "msg": "提问结束后清理 RAGFlow 临时会话",
+   "url": "https://github.com/yang-cloud-0/deepsearch-agents/commit/5bae9f82d916c529025a84260e29e0bbb99414d4",
+   "branch": "codex/ragflow-session-cleanup"
+  },
   {
    "date": "2026-11-30T00:59:19+09:00",
    "repo": "多智能体研搜（二次开发）",
@@ -28,7 +100,7 @@
    "sha": "3980c98",
    "msg": "归档工单并发验证与缓存实验条件",
    "url": "https://github.com/yang-cloud-0/it-ticket-agent/commit/3980c9801bd9bbbd3967d85098ed4df5a28aa112",
-   "branch": "main"
+   "branch": ""
   },
   {
    "date": "2026-11-30T00:54:17+09:00",
@@ -94,43 +166,43 @@
    "branch": "feat/eval-compress-anthropic"
   },
   {
-   "date": "2026-11-29T14:17:16+00:00",
+   "date": "2026-11-29T14:17:16Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "7acc6b9",
    "msg": "README：单元测试数更新为 39",
    "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/commit/7acc6b9de844e44a1737f9bea86f7b4dc493535f",
-   "branch": ""
+   "branch": "feat/metric-condition-check"
   },
   {
-   "date": "2026-11-29T14:17:10+00:00",
+   "date": "2026-11-29T14:17:10Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "a501092",
    "msg": "README：改造 7 的动机、取舍与离线验证结果",
    "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/commit/a501092003fe1d63cfc6f71e7adac8723b009332",
-   "branch": ""
+   "branch": "feat/metric-condition-check"
   },
   {
-   "date": "2026-11-29T14:17:10+00:00",
+   "date": "2026-11-29T14:17:10Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "bd5202b",
    "msg": "离线回放：在 v2 真实生成的 40 条 SQL 上拦下 4/4 漏口径题，31 道对题零误报",
    "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/commit/bd5202b3c17a415a67dea16014eb6800e7c5683e",
-   "branch": ""
+   "branch": "feat/metric-condition-check"
   },
   {
-   "date": "2026-11-29T14:17:09+00:00",
+   "date": "2026-11-29T14:17:09Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "dd8e308",
    "msg": "改造 7：指标口径检查，漏了口径条件走纠错回边",
    "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/commit/dd8e3085f52f5d63bb5dbe49d5651d88afc3fecc",
-   "branch": ""
+   "branch": "feat/metric-condition-check"
   },
   {
-   "date": "2026-11-29T14:13:45+00:00",
+   "date": "2026-11-29T14:13:45Z",
    "repo": "多智能体研搜（二次开发）",
    "host": "github",
    "sha": "aec42f9",
@@ -139,7 +211,7 @@
    "branch": "feat/guardrails-eval"
   },
   {
-   "date": "2026-11-29T14:13:45+00:00",
+   "date": "2026-11-29T14:13:45Z",
    "repo": "多智能体研搜（二次开发）",
    "host": "github",
    "sha": "cd8695a",
@@ -148,7 +220,7 @@
    "branch": "feat/guardrails-eval"
   },
   {
-   "date": "2026-11-29T14:13:45+00:00",
+   "date": "2026-11-29T14:13:45Z",
    "repo": "多智能体研搜（二次开发）",
    "host": "github",
    "sha": "045916b",
@@ -157,7 +229,7 @@
    "branch": "feat/guardrails-eval"
   },
   {
-   "date": "2026-11-29T14:13:45+00:00",
+   "date": "2026-11-29T14:13:45Z",
    "repo": "多智能体研搜（二次开发）",
    "host": "github",
    "sha": "9b4a558",
@@ -166,7 +238,7 @@
    "branch": "feat/guardrails-eval"
   },
   {
-   "date": "2026-11-29T14:13:45+00:00",
+   "date": "2026-11-29T14:13:45Z",
    "repo": "多智能体研搜（二次开发）",
    "host": "github",
    "sha": "69667a5",
@@ -175,31 +247,31 @@
    "branch": "feat/guardrails-eval"
   },
   {
-   "date": "2026-11-29T14:09:42+00:00",
+   "date": "2026-11-29T14:09:42Z",
    "repo": "MewCode 编码 Agent",
    "host": "github",
    "sha": "9aef92c",
    "msg": "docs: README 增加 v0.2 功能、评测集说明与路线图",
    "url": "https://github.com/yang-cloud-0/mewcode/commit/9aef92c577f9e1cc5811bac4e2c4a313864ebab1",
-   "branch": ""
+   "branch": "feat/eval-compress-anthropic"
   },
   {
-   "date": "2026-11-29T14:09:42+00:00",
+   "date": "2026-11-29T14:09:42Z",
    "repo": "MewCode 编码 Agent",
    "host": "github",
    "sha": "a4525da",
    "msg": "feat(eval): 10 道任务评测集，隐藏判分 + 变异测试，评测集自身有测试（38 passed）",
    "url": "https://github.com/yang-cloud-0/mewcode/commit/a4525da79eeed248457ab8545e99586420d638a9",
-   "branch": ""
+   "branch": "feat/eval-compress-anthropic"
   },
   {
-   "date": "2026-11-29T14:09:42+00:00",
+   "date": "2026-11-29T14:09:42Z",
    "repo": "MewCode 编码 Agent",
    "host": "github",
    "sha": "80859f5",
    "msg": "feat: 上下文压缩与只读子 Agent（delegate_task）",
    "url": "https://github.com/yang-cloud-0/mewcode/commit/80859f513ee2028db4334e06ae0f8638210ae394",
-   "branch": ""
+   "branch": "feat/eval-compress-anthropic"
   },
   {
    "date": "2026-11-28T21:49:47+09:00",
@@ -211,7 +283,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-28T11:50:36+00:00",
+   "date": "2026-11-28T11:50:36Z",
    "repo": "光绳守夜人",
    "host": "github",
    "sha": "8a56eb3",
@@ -229,7 +301,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-28T11:12:43+00:00",
+   "date": "2026-11-28T11:12:43Z",
    "repo": "光绳守夜人",
    "host": "github",
    "sha": "7074d85",
@@ -238,7 +310,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-28T11:12:19+00:00",
+   "date": "2026-11-28T11:12:19Z",
    "repo": "光绳守夜人",
    "host": "github",
    "sha": "f0251bb",
@@ -364,7 +436,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-28T01:45:12+00:00",
+   "date": "2026-11-28T01:45:12Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "fd0704e",
@@ -373,7 +445,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-28T01:33:44+00:00",
+   "date": "2026-11-28T01:33:44Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "a0128ce",
@@ -382,7 +454,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T12:01:13+00:00",
+   "date": "2026-11-26T12:01:13Z",
    "repo": "工单平台",
    "host": "github",
    "sha": "e570151",
@@ -391,7 +463,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T11:57:55+00:00",
+   "date": "2026-11-26T11:57:55Z",
    "repo": "工单平台",
    "host": "github",
    "sha": "6f62590",
@@ -400,7 +472,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T11:48:04+00:00",
+   "date": "2026-11-26T11:48:04Z",
    "repo": "工单平台",
    "host": "github",
    "sha": "0019716",
@@ -409,7 +481,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T11:44:13+00:00",
+   "date": "2026-11-26T11:44:13Z",
    "repo": "工单平台",
    "host": "github",
    "sha": "ebc6b7a",
@@ -418,7 +490,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T11:42:03+00:00",
+   "date": "2026-11-26T11:42:03Z",
    "repo": "工单平台",
    "host": "github",
    "sha": "1039bdf",
@@ -427,7 +499,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T11:39:15+00:00",
+   "date": "2026-11-26T11:39:15Z",
    "repo": "工单平台",
    "host": "github",
    "sha": "26f5a2b",
@@ -436,7 +508,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T11:36:43+00:00",
+   "date": "2026-11-26T11:36:43Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "51add0b",
@@ -445,7 +517,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T11:35:44+00:00",
+   "date": "2026-11-26T11:35:44Z",
    "repo": "工单平台",
    "host": "github",
    "sha": "c56d257",
@@ -454,7 +526,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T11:33:36+00:00",
+   "date": "2026-11-26T11:33:36Z",
    "repo": "工单平台",
    "host": "github",
    "sha": "f1aee15",
@@ -463,7 +535,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T11:19:48+00:00",
+   "date": "2026-11-26T11:19:48Z",
    "repo": "工单平台",
    "host": "github",
    "sha": "cf9dc96",
@@ -472,7 +544,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T11:18:20+00:00",
+   "date": "2026-11-26T11:18:20Z",
    "repo": "工单平台",
    "host": "github",
    "sha": "d46df8b",
@@ -481,7 +553,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T11:16:08+00:00",
+   "date": "2026-11-26T11:16:08Z",
    "repo": "工单平台",
    "host": "github",
    "sha": "f43e766",
@@ -490,7 +562,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T11:14:55+00:00",
+   "date": "2026-11-26T11:14:55Z",
    "repo": "工单平台",
    "host": "github",
    "sha": "8be5978",
@@ -499,7 +571,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T11:13:02+00:00",
+   "date": "2026-11-26T11:13:02Z",
    "repo": "工单平台",
    "host": "github",
    "sha": "e222fd9",
@@ -508,7 +580,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T11:11:59+00:00",
+   "date": "2026-11-26T11:11:59Z",
    "repo": "工单平台",
    "host": "github",
    "sha": "37955f3",
@@ -517,7 +589,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T11:10:43+00:00",
+   "date": "2026-11-26T11:10:43Z",
    "repo": "工单平台",
    "host": "github",
    "sha": "aee8793",
@@ -526,7 +598,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T11:09:02+00:00",
+   "date": "2026-11-26T11:09:02Z",
    "repo": "工单平台",
    "host": "github",
    "sha": "f87f1c5",
@@ -535,7 +607,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T11:07:07+00:00",
+   "date": "2026-11-26T11:07:07Z",
    "repo": "工单平台",
    "host": "github",
    "sha": "de3349a",
@@ -544,7 +616,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T11:04:13+00:00",
+   "date": "2026-11-26T11:04:13Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "663ca07",
@@ -553,7 +625,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T11:02:42+00:00",
+   "date": "2026-11-26T11:02:42Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "3ebc3a8",
@@ -562,7 +634,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T11:00:11+00:00",
+   "date": "2026-11-26T11:00:11Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "a9c7706",
@@ -571,7 +643,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T10:58:49+00:00",
+   "date": "2026-11-26T10:58:49Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "f0815ec",
@@ -580,7 +652,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T10:58:00+00:00",
+   "date": "2026-11-26T10:58:00Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "5dbd275",
@@ -589,7 +661,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T10:56:41+00:00",
+   "date": "2026-11-26T10:56:41Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "040fb7f",
@@ -598,7 +670,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T10:55:39+00:00",
+   "date": "2026-11-26T10:55:39Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "4f9375d",
@@ -607,7 +679,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T10:54:55+00:00",
+   "date": "2026-11-26T10:54:55Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "785e284",
@@ -616,7 +688,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T10:54:44+00:00",
+   "date": "2026-11-26T10:54:44Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "6fd4e3e",
@@ -625,7 +697,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T10:54:09+00:00",
+   "date": "2026-11-26T10:54:09Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "c7b0d43",
@@ -634,7 +706,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T10:53:05+00:00",
+   "date": "2026-11-26T10:53:05Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "6b55801",
@@ -643,7 +715,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T10:52:35+00:00",
+   "date": "2026-11-26T10:52:35Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "8ac5350",
@@ -652,7 +724,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T10:51:56+00:00",
+   "date": "2026-11-26T10:51:56Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "a9bba2f",
@@ -661,7 +733,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T10:51:04+00:00",
+   "date": "2026-11-26T10:51:04Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "fa49714",
@@ -670,7 +742,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T10:50:02+00:00",
+   "date": "2026-11-26T10:50:02Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "4e2cd24",
@@ -679,7 +751,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T10:49:33+00:00",
+   "date": "2026-11-26T10:49:33Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "38aefa2",
@@ -688,7 +760,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T10:48:53+00:00",
+   "date": "2026-11-26T10:48:53Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "365cea9",
@@ -697,7 +769,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-26T10:47:53+00:00",
+   "date": "2026-11-26T10:47:53Z",
    "repo": "问数 Agent",
    "host": "github",
    "sha": "210f287",
@@ -706,7 +778,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-25T11:46:21+00:00",
+   "date": "2026-11-25T11:46:21Z",
    "repo": "termchat",
    "host": "github",
    "sha": "da26a44",
@@ -715,7 +787,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-25T11:45:56+00:00",
+   "date": "2026-11-25T11:45:56Z",
    "repo": "termchat",
    "host": "github",
    "sha": "63d90b7",
@@ -724,7 +796,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-25T11:45:33+00:00",
+   "date": "2026-11-25T11:45:33Z",
    "repo": "termchat",
    "host": "github",
    "sha": "7d1e68d",
@@ -733,7 +805,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-25T11:45:16+00:00",
+   "date": "2026-11-25T11:45:16Z",
    "repo": "termchat",
    "host": "github",
    "sha": "ee9a6fb",
@@ -742,7 +814,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-25T11:45:06+00:00",
+   "date": "2026-11-25T11:45:06Z",
    "repo": "termchat",
    "host": "github",
    "sha": "54f3624",
@@ -751,7 +823,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-25T11:44:43+00:00",
+   "date": "2026-11-25T11:44:43Z",
    "repo": "termchat",
    "host": "github",
    "sha": "0950d13",
@@ -760,7 +832,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-25T11:44:02+00:00",
+   "date": "2026-11-25T11:44:02Z",
    "repo": "termchat",
    "host": "github",
    "sha": "384160a",
@@ -769,7 +841,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-25T11:43:38+00:00",
+   "date": "2026-11-25T11:43:38Z",
    "repo": "termchat",
    "host": "github",
    "sha": "67325e3",
@@ -778,7 +850,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-25T11:43:06+00:00",
+   "date": "2026-11-25T11:43:06Z",
    "repo": "termchat",
    "host": "github",
    "sha": "90c3d1f",
@@ -805,7 +877,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-11T04:31:22+00:00",
+   "date": "2026-11-11T04:31:22Z",
    "repo": "光绳守夜人",
    "host": "github",
    "sha": "8c7f24c",
@@ -823,7 +895,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-10T22:56:47+00:00",
+   "date": "2026-11-10T22:56:47Z",
    "repo": "光绳守夜人",
    "host": "github",
    "sha": "2e788a0",
@@ -832,7 +904,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-10T22:56:30+00:00",
+   "date": "2026-11-10T22:56:30Z",
    "repo": "光绳守夜人",
    "host": "github",
    "sha": "f99065d",
@@ -850,7 +922,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-10T20:42:17+00:00",
+   "date": "2026-11-10T20:42:17Z",
    "repo": "光绳守夜人",
    "host": "github",
    "sha": "9c716bb",
@@ -859,7 +931,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-10T20:38:13+00:00",
+   "date": "2026-11-10T20:38:13Z",
    "repo": "光绳守夜人",
    "host": "github",
    "sha": "eff84a2",
@@ -868,7 +940,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-10T20:04:03+00:00",
+   "date": "2026-11-10T20:04:03Z",
    "repo": "光绳守夜人",
    "host": "github",
    "sha": "40e1a73",
@@ -877,7 +949,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-10T19:42:48+00:00",
+   "date": "2026-11-10T19:42:48Z",
    "repo": "光绳守夜人",
    "host": "github",
    "sha": "d3207e9",
@@ -886,7 +958,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-10T19:42:03+00:00",
+   "date": "2026-11-10T19:42:03Z",
    "repo": "光绳守夜人",
    "host": "github",
    "sha": "7418537",
@@ -895,7 +967,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-10T19:33:04+00:00",
+   "date": "2026-11-10T19:33:04Z",
    "repo": "光绳守夜人",
    "host": "github",
    "sha": "f09e83a",
@@ -904,7 +976,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-10T19:30:19+00:00",
+   "date": "2026-11-10T19:30:19Z",
    "repo": "光绳守夜人",
    "host": "github",
    "sha": "083aa08",
@@ -913,7 +985,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-10T18:51:23+00:00",
+   "date": "2026-11-10T18:51:23Z",
    "repo": "光绳守夜人",
    "host": "github",
    "sha": "7e85f84",
@@ -940,7 +1012,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-10T18:17:44+00:00",
+   "date": "2026-11-10T18:17:44Z",
    "repo": "光绳守夜人",
    "host": "github",
    "sha": "95833ca",
@@ -958,7 +1030,7 @@
    "branch": ""
   },
   {
-   "date": "2026-11-10T04:02:33+00:00",
+   "date": "2026-11-10T04:02:33Z",
    "repo": "光绳守夜人",
    "host": "github",
    "sha": "6bbfb9a",

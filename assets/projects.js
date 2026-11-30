@@ -60,8 +60,8 @@ const projects = [
     },
     "source": "https://github.com/yang-cloud-0/nl2sql-shop-agent",
     "development": "feat/metric-condition-check",
-    "commits": 28,
-    "revision": "c61810c",
+    "commits": 29,
+    "revision": "80eef38",
     "evidence": { "label": "逐题评测记录", "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/tree/c61810c7c3d093f6ca6658fbd01cf62356274fe6/eval/records" },
     "details": [
       {

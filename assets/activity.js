@@ -17,7 +17,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function local(iso) {
     var d = new Date(iso);
-    var p = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(d);
+    var p = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d);
     var o = {}; p.forEach(function (x) { o[x.type] = x.value; });
     return { day: o.year + '-' + o.month + '-' + o.day, time: o.hour + ':' + o.minute };
   }
@@ -50,7 +50,7 @@
 
   /* 加载提速：① 本地缓存（localStorage）里有就立刻显示；② 页面空闲时提前下载，点开时多半已就绪；
      ③ 后台再拉一次最新数据，生成时间变了才重绘 */
-  var CACHE = 'act-cache-v1', pending = null;
+  var CACHE = 'act-cache-v2', pending = null;
   function show(d) {
     if (data && data.generated === d.generated) return;
     // 本地缓存可能仍包含旧版个人主页记录。
@@ -59,10 +59,13 @@
   }
   function fetchData() {
     if (pending) return pending;
-    pending = fetch('demo/activity.json?v=2', { cache: 'no-cache' })
+    pending = fetch('demo/activity.json?v=3', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) { try { localStorage.setItem(CACHE, JSON.stringify(d)); } catch (e) {} show(d); return d; })
-      .catch(function () { if (!data) summary.textContent = '时间线加载失败，可直接查看 GitHub 主页。'; });
+      .catch(function () {
+        pending = null;
+        if (!data) summary.textContent = '时间线加载失败，可直接查看 GitHub 主页。';
+      });
     return pending;
   }
   function fromCache() {
@@ -122,7 +125,7 @@
       list.appendChild(det);
     });
     panel.querySelector('#act-note').innerHTML =
-      '数据来自各作品仓库的 Git 提交记录，更新于 ' + esc(data.generated) + '。点击提交可核对改动。大部分代码借助 Claude Code / Codex 完成，提交前逐项审读并测试。早期手敲练手见 <a href="https://gitee.com/sky_gcy" target="_blank" rel="noopener">Gitee</a>。';
+      '数据更新于 ' + esc(data.generated) + '。点击提交可查代码改动，项目卡片附有评测记录。近期项目主要借助 Claude Code / Codex 实现。早期练习见 <a href="https://gitee.com/sky_gcy" target="_blank" rel="noopener">Gitee</a>。';
   }
 
   function init() {

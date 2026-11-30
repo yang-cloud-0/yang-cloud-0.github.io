@@ -12,7 +12,7 @@ Gitee 仓库同样适用（网址填 gitee.com 的地址，commit 链接按 Gite
 import argparse
 import json
 import subprocess
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 
@@ -48,9 +48,9 @@ def main() -> None:
                 "msg": subject.strip(), "url": f"{url}/commit/{sha}",
                 "branch": revs.split("..")[-1] if ".." in revs else "",
             })
-    items.sort(key=lambda x: x["date"], reverse=True)
+    items.sort(key=lambda x: datetime.fromisoformat(x["date"]), reverse=True)
     data = {
-        "generated": datetime.now().astimezone().strftime("%Y-%m-%d %H:%M"),
+        "generated": datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d %H:%M JST"),
         "since": a.since,
         "note": "数据由 scripts/gen_activity.py 从各仓库 git log 生成，未手动编辑。",
         "items": items[: a.limit],
