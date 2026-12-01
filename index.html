@@ -24,7 +24,7 @@
   setInterval(function(){if(root.dataset.timeLock)return;var s=slot();if(root.dataset.time!==s)root.dataset.time=s;},60000);
 })();
 </script>
-<link rel="stylesheet" href="assets/style.css?v=65">
+<link rel="stylesheet" href="assets/style.css?v=66">
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
@@ -203,6 +203,14 @@
             </div>
           </div>
           <p v-if="project.insight" class="insight"><b>工程判断</b>{{ project.insight }}</p>
+          <div v-if="project.holdout" class="project-holdout">
+            <b>独立新题 {{ project.holdout.score }}</b>
+            <p>{{ project.holdout.summary }}</p>
+            <div class="card-actions">
+              <button type="button" class="btn" data-demo="nl2sqlHoldout">独立评测回放</button>
+              <a :href="project.holdout.url" target="_blank" rel="noopener">题集与逐题记录</a>
+            </div>
+          </div>
           <div class="tags">
             <span v-for="tag in project.tags.slice(0, 4)" :key="tag" class="tag">{{ tag }}</span>
           </div>
@@ -494,12 +502,12 @@
   <div class="dbody" id="demoBody"></div>
 </dialog>
 <script src="assets/vendor/vue.global.prod.js" defer></script>
-<script src="assets/projects.js?v=55" defer></script>
+<script src="assets/projects.js?v=56" defer></script>
 <script src="assets/practice.js?v=5" defer></script>
 <script src="assets/bg.js?v=52" defer></script>
 <script src="assets/edge.js?v=53" defer></script>
 <script src="assets/ambient.js?v=46" defer></script>
-<script src="assets/app.js?v=48" defer></script>
+<script src="assets/app.js?v=49" defer></script>
 <script src="assets/activity.js?v=5" defer></script>
 <script src="assets/honors.js?v=6" defer></script>
 </body>

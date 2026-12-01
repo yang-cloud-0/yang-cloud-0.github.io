@@ -75,15 +75,21 @@ const projects = [
     ],
     "source": "https://github.com/yang-cloud-0/nl2sql-shop-agent",
     "development": "feat/metric-condition-check",
-    "revision": "2b14b40",
+    "revision": "88c3b01",
     "evidence": { "label": "逐题评测与复现", "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/tree/2b14b40a582962c7cd55af9c7af3136fc234728c/eval/records/2026-12-01-result-shape" },
+    "holdout": {
+      "score": "18/20",
+      "summary": "混合计数 4/4 · 跨月 4/4 · 多轮 10/12。两道错题均漏了手机品类。",
+      "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/tree/88c3b01aefdf64a1b9f4c3060863a0c001e3be2d/eval/records/2026-12-01-holdout-20"
+    },
     "review": {
       "milestones": [
         { "sha": "1b309dc", "title": "从错题加回归检查", "result": "在已生成 SQL 上回放，拦下 4 道漏条件题，31 道正确题零误报。" },
         { "sha": "c61810c", "title": "归档 40 题实测", "result": "保存 qwen-plus 生成的 SQL、标准答案、判分与环境条件。" },
         { "sha": "aac0398", "title": "诊断指标筛选", "result": "同题开关检查均只答对 31 题。追踪发现漏条件题在进入校验前就丢了订单量指标。" },
         { "sha": "5673675", "title": "修复指标筛选", "result": "保留显式订单量、遵守用户给出的状态范围，让纯商品查询跳过订单指标。原 40 题从 31 提升到 36 题正确。" },
-        { "sha": "2b14b40", "title": "按买家去重，核对结果格式", "result": "修复剩余四题。原题 40/40，独立回归 6/6。" }
+        { "sha": "2b14b40", "title": "按买家去重，核对结果格式", "result": "修复剩余四题。原题 40/40，独立回归 6/6。" },
+        { "sha": "88c3b01", "title": "用未参与调规则的题集复测", "result": "固定 20 题，按列顺序验收。4 组多轮题保留会话上下文，结果 18/20。" }
       ],
       "questions": [
         { "question": "#24 如何区分用户数和订单数？", "answer": "华为 Mate 70 有 43 笔已支付订单，但买过它的只有 34 位独立用户。明确问购买用户时用 user_id 去重，再用同商品的订单数回归题确认订单计数仍返回 43。" },

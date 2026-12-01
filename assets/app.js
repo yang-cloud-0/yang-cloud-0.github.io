@@ -490,6 +490,63 @@ nl2sql:{title:'问数 Agent · 同一套 40 题前后对照',render:function(h){
   }
 }},
 
+/* ======== NL2SQL holdout ======== */
+nl2sqlHoldout:{title:'问数 Agent · 独立 20 题评测',render:function(h){
+  h.innerHTML=honest('<b>这些题在实测前固定，未用于调 Agent 规则。</b> qwen-plus 连续完成同一会话的各轮提问。复算时按题目约定的列顺序判分，保留重复行。')+
+    '<div class="kpis" id="holdoutStats"></div><div class="nl-filter"><label for="holdoutFilter">场景</label><select id="holdoutFilter" disabled><option value="all">全部题目</option><option value="mixed_count">混合计数</option><option value="month_window">跨月统计</option><option value="dialogue">多轮会话</option></select><label><input id="holdoutWrong" type="checkbox" disabled> 只看错题</label><span id="holdoutCount" aria-live="polite"></span></div>'+
+    '<div class="nl"><div class="qlist" id="holdoutList"><p>加载评测记录…</p></div><div id="holdoutCase"></div></div>';
+  var my=runId;
+  var names={mixed_count:'混合计数',month_window:'跨月统计',dialogue:'多轮会话'};
+  var record=fetch('demo/nl2sql/eval-holdout-20-v1.json').then(function(response){
+    if(!response.ok)throw new Error('评测文件读取失败（'+response.status+'）');
+    return response.json();
+  });
+  Promise.all([loadSql(),record]).then(function(results){
+    if(my!==runId)return;
+    var db=results[0],cases=results[1].cases,stats=$('#holdoutStats',h),list=$('#holdoutList',h);
+    var scene=$('#holdoutFilter',h),wrong=$('#holdoutWrong',h),detail=$('#holdoutCase',h);
+    Object.keys(names).forEach(function(key){
+      var group=cases.filter(function(c){return c.category===key;});
+      stats.appendChild(el('div',{class:'kpi'},'<b>'+group.filter(function(c){return c.correct;}).length+' / '+group.length+'</b>'+names[key]));
+    });
+    function show(c){
+      var query=c.executable?runQ(db,c.sql):{err:c.error||'未执行'};
+      var gold=runQ(db,c.gold);
+      var correct=!query.err&&!gold.err&&sameRows(query.rows,gold.rows,true);
+      var history=cases.filter(function(turn){return c.session&&turn.session===c.session&&turn.turn<c.turn;});
+      detail.innerHTML='<h4>#'+c.id+' '+esc(c.question)+'</h4>'+
+        (history.length?'<details class="nl-trace"><summary>会话 '+esc(c.session)+' · 前 '+history.length+' 轮</summary><ol>'+history.map(function(turn){return '<li>'+esc(turn.question)+'</li>';}).join('')+'</ol></details>':'')+
+        (c.executed_question&&c.executed_question!==c.question?'<p class="holdout-note"><b>模型改写</b> '+esc(c.executed_question)+'</p>':'')+
+        (c.cause?'<p class="holdout-note"><b>错因</b> '+esc(c.cause)+'</p>':'')+
+        (c.observation?'<p class="holdout-note"><b>观察</b> '+esc(c.observation)+'</p>':'')+
+        (c.clarification_answer?'<p class="holdout-note"><b>反问应答</b> '+esc(c.clarification_answer)+'</p>':'')+
+        '<div class="nl-result-label">模型 SQL</div><pre class="code">'+esc(c.sql||'未生成 SQL')+'</pre><div class="nl-result-label">标准 SQL</div><pre class="code">'+esc(c.gold)+'</pre>'+
+        '<div class="res"><div><h5>模型结果</h5><div class="tw">'+(query.err?esc(query.err):table(query))+'</div></div><div><h5>预期结果</h5><div class="tw">'+(gold.err?esc(gold.err):table(gold))+'</div></div></div>'+
+        '<div class="row nl-verdict"><span class="verdict '+(correct?'ok':'bad')+'">'+(query.err||gold.err?'未能复算':correct?'浏览器复算一致':'浏览器复算不同')+'</span><span>归档'+(c.correct?'判对':'判错')+'</span>'+(correct===c.correct?'':'<strong>复算与归档有差异</strong>')+'</div>';
+    }
+    function filter(){
+      var selected=cases.filter(function(c){return (scene.value==='all'||scene.value===c.category)&&(!wrong.checked||!c.correct);});
+      list.replaceChildren();list.scrollTop=0;
+      $('#holdoutCount',h).textContent=selected.length+' / '+cases.length+' 题';
+      selected.forEach(function(c){
+        var button=el('button',{type:'button','data-case':c.id,'aria-pressed':'false'},'<span class="mk '+(c.correct?'ok':'bad')+'">'+(c.correct?'✓':'✗')+'</span><span>#'+c.id+' '+esc(c.question)+(c.session?'<small class="holdout-turn">会话 '+esc(c.session)+' · 第 '+c.turn+' 轮</small>':'')+'</span>');
+        button.onclick=function(){
+          $$('button',list).forEach(function(b){b.classList.toggle('on',b===button);b.setAttribute('aria-pressed',String(b===button));});
+          show(c);
+        };
+        list.appendChild(button);
+      });
+      if(list.firstElementChild)list.firstElementChild.click();
+      else detail.textContent='这个筛选条件下没有题目。';
+    }
+    scene.disabled=wrong.disabled=false;
+    scene.onchange=wrong.onchange=filter;
+    filter();
+  }).catch(function(error){
+    if(my===runId)$('#holdoutList',h).innerHTML='<p>加载失败：'+esc(error.message)+'</p>';
+  });
+}},
+
 /* ======== MewCode ======== */
 mewcode:{title:'MewCode · Agent 主循环回放',render:function(h){
   h.innerHTML=honest('<b>工具执行是真实运行的：</b>用仓库里的 <code>Agent</code> 和 <code>ToolBox</code> 在临时工作区跑出下面三段记录；模型回复用脚本固定（与仓库 <code>tests/test_agent.py</code> 的做法相同），所以不需要 API Key，也保证每次一样。Windows 上把 <code>python3</code> 换成了 <code>python</code>。');
@@ -564,7 +621,7 @@ function loadSql(){
   return sqlP;
 }
 function runQ(db,q){try{var r=db.exec(q);if(!r.length)return {cols:[],rows:[]};return {cols:r[0].columns,rows:r[0].values};}catch(e){return {err:e.message};}}
-function sameRows(left,right){
+function sameRows(left,right,orderedColumns){
   function normalize(value){
     var text=String(value===null?'None':value).trim();
     if(!/^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:e[+-]?[0-9]+)?$/i.test(text))return text;
@@ -578,7 +635,10 @@ function sameRows(left,right){
     return Number(number.toFixed(digits));
   }
   function canonical(rows){
-    return rows.map(function(row){return JSON.stringify(row.map(function(v){return JSON.stringify(normalize(v));}).sort());}).sort();
+    return rows.map(function(row){
+      var values=row.map(function(v){return JSON.stringify(normalize(v));});
+      return JSON.stringify(orderedColumns?values:values.sort());
+    }).sort();
   }
   return left.length===right.length&&JSON.stringify(canonical(left))===JSON.stringify(canonical(right));
 }
