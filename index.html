@@ -24,7 +24,7 @@
   setInterval(function(){if(root.dataset.timeLock)return;var s=slot();if(root.dataset.time!==s)root.dataset.time=s;},60000);
 })();
 </script>
-<link rel="stylesheet" href="assets/style.css?v=62">
+<link rel="stylesheet" href="assets/style.css?v=63">
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
@@ -69,7 +69,7 @@
       <ul>
         <li><b>定义口径</b> 问数先明确指标、时间和过滤条件。</li>
         <li><b>约束边界</b> AI 给工单分派建议，最终状态由后端规则决定。</li>
-        <li><b>解释偏差</b> 问数记录里纠错未触发，漏过滤条件被单独归类。</li>
+        <li><b>解释偏差</b> 问数在同一套 40 题上对照，定位到指标筛选漏掉了「订单量」。</li>
         <li><b>留下证据</b> 可查看逐题结果、复现命令与待评审的上游 PR。</li>
       </ul>
     </aside>
@@ -81,13 +81,13 @@
       <div class="stream-grid">
         <article class="stream-card sql-card">
           <span class="stream-label">核心项目 · 问数 Agent</span>
-          <h3>问数实测 40 题，正确率 77.5%</h3>
+          <h3>问数同题对照：开关检查均对 31 题</h3>
           <div class="stream-visual sql-scene" aria-hidden="true">
             <div class="scene-row" data-scene-step="0.14"><span>检索字段</span><span>生成 SQL</span><span>核对结果</span></div>
             <div class="hero-score" data-scene-step="0.31"><span>结果正确</span><strong>31 / 40</strong></div>
             <div class="hero-score-track"><span></span></div>
           </div>
-          <p class="stream-line"><span class="stream-copy">先检索字段和指标口径，再生成 SQL。自建评测集，逐题比对结果，9 道错题逐一归类错因。</span></p>
+          <p class="stream-line"><span class="stream-copy">40 题真实模型复测，漏条件的 4 题仍未修复。可逐题查看指标拦截、最终 SQL 和结果。</span></p>
           <button type="button" class="stream-action" data-demo="nl2sql">打开问数评测</button>
         </article>
         <article class="stream-card agent-card">
@@ -168,12 +168,11 @@
             <span class="request-points" aria-hidden="true"><i v-for="request in 10" :key="request"></i></span>
             <span aria-hidden="true">→</span><b aria-hidden="true">入库 1 条</b>
           </div>
-          <div v-else-if="project.id === 'nl2sql'" class="metric-preview waffle-preview" aria-label="40 道评测题：31 题正确，9 题错误按原因分类">
-            <span class="waffle" aria-hidden="true"><i v-for="n in 40" :key="n" :style="{ '--d': n * 18 + 'ms' }" :class="n <= 31 ? 'ok' : n <= 35 ? 'miss' : n <= 36 ? 'dup' : 'shape'"></i></span>
-            <span class="waffle-legend">
-              <span><i class="ok"></i>正确 31</span><span><i class="miss"></i>漏指标条件 4</span><span><i class="dup"></i>去重口径 1</span><span><i class="shape"></i>结果形式 4</span>
-            </span>
-            <span class="waffle-note">改造 7 离线回放：漏口径的 4 题全部拦下，正确的 31 题 0 误报</span>
+          <div v-else-if="project.id === 'nl2sql'" class="metric-preview nl-compare" aria-label="同一套 40 题结果正确数">
+            <div v-for="run in project.comparison" :key="run.label" class="nl-compare-row">
+              <span>{{ run.label }}</span><span class="score-track" aria-hidden="true"><i :style="{width: run.correct / 40 * 100 + '%'}"></i></span><b>{{ run.correct }}/40</b>
+            </div>
+            <div class="nl-compare-note"><b>漏条件修复 0/4</b><b>新增错题 0</b><span>可执行 40 → 39 题</span></div>
           </div>
           <div v-else-if="project.id === 'mewcode'" class="metric-preview trace-preview" aria-label="一次工具循环示例：读文件、改代码、跑测试">
             <span class="trace" aria-hidden="true">
@@ -495,12 +494,12 @@
   <div class="dbody" id="demoBody"></div>
 </dialog>
 <script src="assets/vendor/vue.global.prod.js" defer></script>
-<script src="assets/projects.js?v=52" defer></script>
+<script src="assets/projects.js?v=53" defer></script>
 <script src="assets/practice.js?v=5" defer></script>
 <script src="assets/bg.js?v=52" defer></script>
-<script src="assets/edge.js?v=50" defer></script>
+<script src="assets/edge.js?v=51" defer></script>
 <script src="assets/ambient.js?v=46" defer></script>
-<script src="assets/app.js?v=45" defer></script>
+<script src="assets/app.js?v=46" defer></script>
 <script src="assets/activity.js?v=5" defer></script>
 <script src="assets/honors.js?v=6" defer></script>
 </body>

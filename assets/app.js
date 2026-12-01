@@ -387,24 +387,66 @@ ticket:{title:'工单平台 · 并发与一致性实验回放',render:function(h
 }},
 
 /* ======== NL2SQL ======== */
-nl2sql:{title:'问数 Agent · 40 道评测题在浏览器里重跑',render:function(h){
-  h.innerHTML=honest('<b>SQL 是 2026-11-28 评测运行（提交 <a class="sha" target="_blank" rel="noopener" href="'+GH+'nl2sql-shop-agent/commit/a0128ce">a0128ce</a>，qwen-plus）里模型真实生成的。</b>浏览器不调用模型：选一道题，会用 sql.js 在同一份确定性示例库（60 用户 / 11 商品 / 800 订单，由仓库 <code>app/sample_db</code> 生成）上分别执行模型 SQL 与标准答案 SQL 并比对结果。')+
-    '<div class="kpis"><div class="kpi"><b>100%</b>SQL 可执行率</div><div class="kpi"><b>77.5%</b>结果正确率（v2）</div><div class="kpi"><b>75.0%</b>结果正确率（v1）</div><div class="kpi"><b>2</b>题触发口径反问</div><div class="kpi"><b>5.7 s</b>平均耗时</div></div>'+
-    '<label class="nl-filter"><input type="checkbox" id="nlFailed"> 只看错题 <span id="nlCount"></span></label>'+
-    '<div class="nl"><div class="qlist" id="ql"><div style="padding:10px;color:var(--ink-3);font-size:13px">加载评测记录…</div></div><div id="qd"><p style="color:var(--ink-3)">← 选一道题</p></div></div>'+
+nl2sql:{title:'问数 Agent · 同一套 40 题前后对照',render:function(h){
+  h.innerHTML=honest('<b>三组 SQL 均由 qwen-plus 在真实评测中生成。</b>关闭和开启指标检查两组使用同一版本、题集和样例库。在浏览器选择一道题，可复算归档的 SQL 与标准答案。')+
+    '<div class="kpis nl-runs" id="nlRuns" role="group" aria-label="选择评测轮次"></div>'+
+    '<div class="nl-filter"><label for="nlFilter">筛选题目</label><select id="nlFilter" disabled><option value="metric" selected>原漏指标条件的 4 题</option><option value="all">全部题目</option><option value="failed">本组错题</option><option value="checked">曾被指标检查拦截</option></select><span id="nlCount" aria-live="polite"></span></div>'+
+    '<div class="nl"><div class="qlist" id="ql"><p>加载评测记录…</p></div><div id="qd"></div></div>'+
     '<h4 style="margin:18px 0 6px">自己写一条 SELECT（只在你的浏览器里执行）</h4><textarea class="code" id="free" spellcheck="false">SELECT u.region AS 大区, ROUND(SUM(o.amount),2) AS GMV, COUNT(*) AS 订单数\nFROM fact_order o JOIN dim_user u ON o.user_id = u.user_id\nWHERE o.status = \'已支付\'\nGROUP BY u.region ORDER BY GMV DESC</textarea><div class="row" style="margin:8px 0"><button class="mini-btn" id="runFree">▶ 执行</button><span class="log" id="fl">表：dim_user / dim_product / fact_order</span></div><div class="tw" id="fr"></div>';
   var my=runId;
-  Promise.all([loadSql(),fetch('demo/nl2sql/eval-v2.json').then(function(r){return r.json();})]).then(function(rs){
-    if(my!==runId)return;var db=rs[0],ev=rs[1],ql=$('#ql',h);ql.innerHTML='';
-    var failed=$('#nlFailed',h);
+  function loadRecord(name){
+    return fetch('demo/nl2sql/'+name+'.json').then(function(r){
+      if(!r.ok)throw new Error('评测文件读取失败（'+r.status+'）');
+      return r.json();
+    });
+  }
+  Promise.all([loadSql(),loadRecord('eval-v2'),loadRecord('eval-metric-ab-v1')]).then(function(rs){
+    if(my!==runId)return;
+    var db=rs[0],ev=rs[1],ab=rs[2],ql=$('#ql',h),qd=$('#qd',h),filter=$('#nlFilter',h);
+    var labels={v2:'历史 v2',off:'关闭指标检查',on:'开启指标检查'};
+    var groups={v2:new Map(ev.cases.map(function(c){return [c.id,Object.assign({executable:true},c)];}))};
+    ['off','on'].forEach(function(key){groups[key]=new Map(ab[key].map(function(c){return [c.id,c];}));});
+    var active='on', selected=ab.focus[0], runs=$('#nlRuns',h);
+    Object.keys(labels).forEach(function(key){
+      var cases=Array.from(groups[key].values());
+      var count=cases.filter(function(c){return c.correct;}).length;
+      var executable=cases.filter(function(c){return c.executable;}).length;
+      var button=el('button',{type:'button',class:'kpi','aria-pressed':String(key===active)},'<small>'+labels[key]+'</small><b>'+count+' / '+cases.length+'</b>结果正确 · '+executable+' 题可执行');
+      button.onclick=function(){
+        active=key;
+        $$('button',runs).forEach(function(b){b.setAttribute('aria-pressed',String(b===button));});
+        filterCases();
+      };
+      runs.appendChild(button);
+    });
     function filterCases(){
-      var cases=ev.cases.filter(function(c){return !failed.checked||!c.correct;});
+      var cases=ev.cases.filter(function(c){
+        if(filter.value==='metric')return ab.focus.includes(c.id);
+        if(filter.value==='failed')return !groups[active].get(c.id).correct;
+        if(filter.value==='checked')return groups.on.get(c.id).metric_blocks.length>0;
+        return true;
+      });
       ql.replaceChildren();ql.scrollTop=0;
       $('#nlCount',h).textContent=cases.length+' / '+ev.cases.length+' 题';
-      cases.forEach(function(c){var b=el('button',{type:'button','aria-pressed':'false'},'<span class="mk '+(c.correct?'ok':'bad')+'">'+(c.correct?'✓':'✗')+'</span><span>'+c.id+'. '+esc(c.q)+'</span>');b.onclick=function(){$$('button',ql).forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b));});showCase(db,c);};ql.appendChild(b);});
-      if(ql.firstElementChild)ql.firstElementChild.click();
+      cases.forEach(function(c){
+        var current=groups[active].get(c.id);
+        var b=el('button',{type:'button','aria-pressed':'false','data-case':c.id},'<span class="mk '+(current.correct?'ok':'bad')+'" aria-label="'+(current.correct?'答对':'答错')+'">'+(current.correct?'✓':'✗')+'</span><span>'+c.id+'. '+esc(c.q)+'</span>');
+        b.onclick=function(){
+          selected=c.id;
+          $$('button',ql).forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b));});
+          var comparison=Object.keys(labels).map(function(key){
+            var result=groups[key].get(c.id);
+            return '<span class="verdict '+(result.correct?'ok':'bad')+'">'+labels[key]+' · '+(result.correct?'答对':result.executable?'答错':'未执行')+'</span>';
+          }).join('');
+          showCase(db,c,current,labels[active],comparison);
+        };
+        ql.appendChild(b);
+      });
+      var first=$('[data-case="'+selected+'"]',ql)||ql.firstElementChild;
+      if(first){first.click();ql.scrollTop=Math.max(0,first.offsetTop-ql.clientHeight/2);}
+      else{++runId;qd.textContent='这个筛选条件下没有题目。';}
     }
-    failed.onchange=filterCases;filterCases();
+    filter.disabled=false;filter.onchange=filterCases;filterCases();
     $('#runFree',h).onclick=function(){
       var q=$('#free',h).value.trim();
       if(!/^(select|with)\b/i.test(q)){$('#fl',h).textContent='只支持 SELECT / WITH 查询';return;}
@@ -416,19 +458,28 @@ nl2sql:{title:'问数 Agent · 40 道评测题在浏览器里重跑',render:func
     };
     // check the free-query sample uses real column names; fall back silently if not
     if(runQ(db,$('#free',h).value).err)$('#free',h).value='SELECT * FROM fact_order LIMIT 20';
-  }).catch(function(e){$('#ql',h).innerHTML='<div style="padding:10px;color:var(--bad)">加载失败：'+esc(e.message)+'</div>';});
-  async function showCase(db,c){
+  }).catch(function(e){$('#ql',h).innerHTML='<p>加载失败：'+esc(e.message)+'</p>';});
+  async function showCase(db,c,result,label,comparison){
     var my=++runId,qd=$('#qd',h);
-    var names=['召回元数据（Qdrant / ES）','生成 SQL','sqlglot 校验 + EXPLAIN 预检','执行'];
-    qd.innerHTML='<h4>'+c.id+'. '+esc(c.q)+'</h4><div class="steps">'+names.map(function(n){return '<span>'+n+'</span>';}).join('')+'</div>'+(c.clarified?'<p style="font-size:13.5px;color:var(--warn)">评测记录：这道题的说法对应多个指标口径，Agent 触发了反问澄清。</p>':'')+'<div id="body"></div>';
+    var blocks=result.metric_blocks||[];
+    var names=['召回元数据','生成 SQL','语法与 EXPLAIN'];
+    if(result.metric_blocks)names.push(blocks.length?'指标检查拦截 '+blocks.length+' 次':label==='开启指标检查'?'指标检查无拦截':'关闭指标检查');
+    if(result.retries)names.push('纠错 '+result.retries+' 次');
+    if(result.executable)names.push('执行');
+    qd.innerHTML='<h4>'+c.id+'. '+esc(c.q)+'</h4><div class="row nl-case-verdicts" aria-label="本题各组判分">'+comparison+'</div><div class="steps">'+names.map(function(n){return '<span>'+n+'</span>';}).join('')+'</div>'+(result.clarified?'<p>评测记录中，本题触发了口径反问。</p>':'')+'<div id="nlReplay"></div>';
     var ss=$$('.steps span',qd);
-    for(var i=0;i<ss.length;i++){if(my!==runId)return;ss[i].className='act';await wait(260);ss[i].className='done';}
-    var a=runQ(db,c.sql),g=runQ(db,c.gold);
+    for(var i=0;i<ss.length;i++){if(my!==runId)return;ss[i].className='act';await wait(140);ss[i].className='done';}
+    if(my!==runId)return;
+    var a=result.executable?runQ(db,result.sql):{err:result.error||'归档记录中 SQL 未执行'},g=runQ(db,c.gold);
     var replayCorrect=!a.err&&!g.err&&sameRows(a.rows,g.rows);
-    $('#body',qd).innerHTML='<h5 style="margin:0 0 4px;font-size:13.5px">模型生成的 SQL（评测记录，耗时 '+c.seconds+' s）</h5><pre class="code">'+esc(c.sql)+'</pre><h5 style="margin:0 0 4px;font-size:13.5px">标准答案 SQL</h5><pre class="code">'+esc(c.gold)+'</pre>'+
+    var trace=blocks.map(function(block){
+      return '<details class="nl-trace"><summary>'+esc(block.reason)+'</summary><pre class="code">'+esc(block.sql)+'</pre></details>';
+    }).join('');
+    var first=result.first_sql&&result.first_sql!==result.sql&&!blocks.length?'<details class="nl-trace"><summary>查看纠错前 SQL</summary><pre class="code">'+esc(result.first_sql)+'</pre></details>':'';
+    $('#nlReplay',qd).innerHTML=trace+first+'<h5>'+label+' · 最终 SQL（'+result.seconds+' s）</h5><pre class="code">'+esc(result.sql||'无 SQL')+'</pre><h5>标准答案 SQL</h5><pre class="code">'+esc(c.gold)+'</pre>'+
       '<div class="res"><div><h5>模型 SQL 结果</h5><div class="tw">'+(a.err?'<span style="color:var(--bad)">'+esc(a.err)+'</span>':table(a))+'</div></div><div><h5>标准答案结果</h5><div class="tw">'+(g.err?esc(g.err):table(g))+'</div></div></div>'+
-      '<div class="row nl-verdict"><span class="verdict '+(replayCorrect?'ok':'bad')+'">浏览器复算 '+(replayCorrect?'结果一致':'结果不同')+'</span>'+
-      '<span>归档评测 '+(c.correct?'判对':'判错')+'</span>'+(replayCorrect===c.correct?'':'<strong>复算与归档有差异</strong>')+'</div>';
+      '<div class="row nl-verdict"><span class="verdict '+(replayCorrect?'ok':'bad')+'">'+(a.err||g.err?'无法复算结果':replayCorrect?'浏览器复算结果一致':'浏览器复算结果不同')+'</span>'+
+      '<span>归档评测 '+(result.correct?'判对':'判错')+'</span>'+(replayCorrect===result.correct?'':'<strong>复算与归档有差异</strong>')+'</div>';
   }
 }},
 

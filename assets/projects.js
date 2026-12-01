@@ -61,26 +61,32 @@ const projects = [
     "categories": ["ai", "py"],
     "label": "核心项目 · AI Agent",
     "description": "参照开源课程的 shopkeeper-agent 设计重写。Agent 先召回元数据，再生成、校验和执行 SQL，通过 SSE 推送每步进度。",
-    "insight": "评测按结果集判分。9 道错题有 4 道缺指标条件、1 道去重口径有误，另外 4 道结果形式不同。漏条件这一类有对应的校验改造和回放记录。",
+    "insight": "同版开关检查都答对 31 题。原漏条件的 4 题仍错，复跑定位到「订单量」被指标筛选丢掉。商品查询 #28 还因误套 GMV 条件，从可执行变成未执行。",
     "tags": ["Python", "LangGraph", "FastAPI", "SSE", "MySQL", "Qdrant", "Elasticsearch", "sqlglot", "MCP"],
     "metric": {
-      "context": "40 题评测 · v2",
+      "context": "同一套 40 题 · 真实模型复测",
       "value": "77.5%",
       "unit": "结果正确率"
     },
+    "comparison": [
+      { "label": "历史 v2", "correct": 31 },
+      { "label": "关闭检查", "correct": 31 },
+      { "label": "开启检查", "correct": 31 }
+    ],
     "source": "https://github.com/yang-cloud-0/nl2sql-shop-agent",
     "development": "feat/metric-condition-check",
-    "revision": "80eef38",
-    "evidence": { "label": "逐题评测记录", "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/tree/c61810c7c3d093f6ca6658fbd01cf62356274fe6/eval/records" },
+    "revision": "aac0398",
+    "evidence": { "label": "逐题评测与复现", "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/tree/aac0398c3e316d2b03f5029a576311962adf3185/eval/records/2026-12-01-metric-ab" },
     "review": {
       "milestones": [
         { "sha": "1b309dc", "title": "从错题加回归检查", "result": "在已生成 SQL 上回放，拦下 4 道漏条件题，31 道正确题零误报。" },
         { "sha": "c61810c", "title": "归档 40 题实测", "result": "保存 qwen-plus 生成的 SQL、标准答案、判分与环境条件。" },
-        { "sha": "80eef38", "title": "记录远端联调", "result": "归档如何连接实验室依赖以及如何复核服务与前端链路。" }
+        { "sha": "aac0398", "title": "真实模型同题对照", "result": "固定题集和代码，只切换指标检查。保留逐题 SQL 和拦截原因，另跑 6 题追查指标筛选。" }
       ],
       "questions": [
         { "question": "SQL 可执行，为何结果仍然错？", "answer": "语法正确和业务口径正确是两项验收。漏掉支付状态这类过滤条件时，SQL 仍能执行，但可能把范围外的数据算进去。浏览器可并排运行模型和标准 SQL，比较结果集。" },
-        { "question": "77.5% 能归因于自动纠错吗？", "answer": "两轮真实模型跑分的纠错次数均为零，当前数据无法做这个因果归因。指标条件检查另用已生成的 SQL 做离线回放。" }
+        { "question": "为什么离线拦住 4/4，真实流程却修复了 0/4？", "answer": "离线回放从题干识别「订单量」，直接把口径交给校验器。真实流程先召回指标，再用模型筛选。6 题诊断复现了这 4 题召回后又把「订单量」丢掉，校验器没收到已支付口径。" },
+        { "question": "两组都对 31 题，开启检查有副作用吗？", "answer": "#28 只查商品却套上了 GMV 的支付口径，重试两次后未执行。#23 强调不论订单状态，却被加上已支付条件。样例库中两种 SQL 都返回 60，逐题 SQL 才暴露了口径变化。" }
       ]
     },
     "details": [
@@ -98,11 +104,11 @@ const projects = [
       },
       {
         "label": "评测：",
-        "text": "自建 40 题评测集，qwen-plus 实测 SQL 可执行率 100%、结果正确率 75.0% / 77.5%（两版），本轮纠错未被触发。"
+        "text": "同一份 SQLite 样例库和标准 SQL，qwen-plus 关闭与开启检查各跑 40 题，错题题号相同。开启组触发了 2 题纠错，SQL 可执行从 40 题降到 39 题。"
       },
       {
         "label": "二次开发：",
-        "text": "校验指标条件时区分过滤、单独展示和否定条件。v2 的 40 条 SQL 离线回放拦下全部 4 道漏口径题，31 道正确题零误报。40 项测试通过，1 项外部依赖集成测试跳过。真实模型对照评测待完成。"
+        "text": "SQL 通过语法和 EXPLAIN 后，用抽象语法树检查指标过滤条件。实测定位到指标筛选边界：显式指标容易漏选，商品查询又可能误选订单指标。"
       }
     ]
   },
