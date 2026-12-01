@@ -388,9 +388,9 @@ ticket:{title:'工单平台 · 并发与一致性实验回放',render:function(h
 
 /* ======== NL2SQL ======== */
 nl2sql:{title:'问数 Agent · 同一套 40 题前后对照',render:function(h){
-  h.innerHTML=honest('<b>三组 SQL 均由 qwen-plus 在真实评测中生成。</b>关闭和开启指标检查两组使用同一版本、题集和样例库。在浏览器选择一道题，可复算归档的 SQL 与标准答案。')+
+  h.innerHTML=honest('<b>对照修复前后真实模型生成的 SQL。</b>四组均使用同一套 40 题和样例库。切换版本可查看最终 SQL、实际入选指标（新版）和执行结果。')+
     '<div class="kpis nl-runs" id="nlRuns" role="group" aria-label="选择评测轮次"></div>'+
-    '<div class="nl-filter"><label for="nlFilter">筛选题目</label><select id="nlFilter" disabled><option value="metric" selected>原漏指标条件的 4 题</option><option value="all">全部题目</option><option value="failed">本组错题</option><option value="checked">曾被指标检查拦截</option></select><span id="nlCount" aria-live="polite"></span></div>'+
+    '<div class="nl-filter"><label for="nlFilter">筛选题目</label><select id="nlFilter" disabled><option value="metric" selected>重点对照 6 题</option><option value="all">全部题目</option><option value="failed">本组错题</option><option value="checked">曾被指标检查拦截</option></select><span id="nlCount" aria-live="polite"></span></div>'+
     '<div class="nl"><div class="qlist" id="ql"><p>加载评测记录…</p></div><div id="qd"></div></div>'+
     '<h4 style="margin:18px 0 6px">自己写一条 SELECT（只在你的浏览器里执行）</h4><textarea class="code" id="free" spellcheck="false">SELECT u.region AS 大区, ROUND(SUM(o.amount),2) AS GMV, COUNT(*) AS 订单数\nFROM fact_order o JOIN dim_user u ON o.user_id = u.user_id\nWHERE o.status = \'已支付\'\nGROUP BY u.region ORDER BY GMV DESC</textarea><div class="row" style="margin:8px 0"><button class="mini-btn" id="runFree">▶ 执行</button><span class="log" id="fl">表：dim_user / dim_product / fact_order</span></div><div class="tw" id="fr"></div>';
   var my=runId;
@@ -400,18 +400,21 @@ nl2sql:{title:'问数 Agent · 同一套 40 题前后对照',render:function(h){
       return r.json();
     });
   }
-  Promise.all([loadSql(),loadRecord('eval-v2'),loadRecord('eval-metric-ab-v1')]).then(function(rs){
+  Promise.all([loadSql(),loadRecord('eval-v2'),loadRecord('eval-metric-ab-v1'),loadRecord('eval-metric-selection-v1')]).then(function(rs){
     if(my!==runId)return;
-    var db=rs[0],ev=rs[1],ab=rs[2],ql=$('#ql',h),qd=$('#qd',h),filter=$('#nlFilter',h);
-    var labels={v2:'历史 v2',off:'关闭指标检查',on:'开启指标检查'};
-    var groups={v2:new Map(ev.cases.map(function(c){return [c.id,Object.assign({executable:true},c)];}))};
+    var db=rs[0],ev=rs[1],ab=rs[2],fixed=rs[3],ql=$('#ql',h),qd=$('#qd',h),filter=$('#nlFilter',h);
+    var labels={v2:'历史 v2',off:'修复前 · 关闭检查',on:'修复前 · 开启检查',fixed:'修复后 · 开启检查'};
+    var groups={
+      v2:new Map(ev.cases.map(function(c){return [c.id,Object.assign({executable:true},c)];})),
+      fixed:new Map(fixed.cases.map(function(c){return [c.id,c];}))
+    };
     ['off','on'].forEach(function(key){groups[key]=new Map(ab[key].map(function(c){return [c.id,c];}));});
-    var active='on', selected=ab.focus[0], runs=$('#nlRuns',h);
+    var active='fixed', selected=fixed.focus[0], runs=$('#nlRuns',h);
     Object.keys(labels).forEach(function(key){
       var cases=Array.from(groups[key].values());
       var count=cases.filter(function(c){return c.correct;}).length;
       var executable=cases.filter(function(c){return c.executable;}).length;
-      var button=el('button',{type:'button',class:'kpi','aria-pressed':String(key===active)},'<small>'+labels[key]+'</small><b>'+count+' / '+cases.length+'</b>结果正确 · '+executable+' 题可执行');
+      var button=el('button',{type:'button',class:'kpi','data-run':key,'aria-pressed':String(key===active)},'<small>'+labels[key]+'</small><b>'+count+' / '+cases.length+'</b>结果正确 · '+executable+' 题可执行');
       button.onclick=function(){
         active=key;
         $$('button',runs).forEach(function(b){b.setAttribute('aria-pressed',String(b===button));});
@@ -421,9 +424,9 @@ nl2sql:{title:'问数 Agent · 同一套 40 题前后对照',render:function(h){
     });
     function filterCases(){
       var cases=ev.cases.filter(function(c){
-        if(filter.value==='metric')return ab.focus.includes(c.id);
+        if(filter.value==='metric')return fixed.focus.includes(c.id);
         if(filter.value==='failed')return !groups[active].get(c.id).correct;
-        if(filter.value==='checked')return groups.on.get(c.id).metric_blocks.length>0;
+        if(filter.value==='checked')return groups.on.get(c.id).metric_blocks.length>0||groups.fixed.get(c.id).metric_blocks.length>0;
         return true;
       });
       ql.replaceChildren();ql.scrollTop=0;
@@ -438,7 +441,7 @@ nl2sql:{title:'问数 Agent · 同一套 40 题前后对照',render:function(h){
             var result=groups[key].get(c.id);
             return '<span class="verdict '+(result.correct?'ok':'bad')+'">'+labels[key]+' · '+(result.correct?'答对':result.executable?'答错':'未执行')+'</span>';
           }).join('');
-          showCase(db,c,current,labels[active],comparison);
+          showCase(db,c,current,labels[active],active==='off',comparison);
         };
         ql.appendChild(b);
       });
@@ -459,14 +462,16 @@ nl2sql:{title:'问数 Agent · 同一套 40 题前后对照',render:function(h){
     // check the free-query sample uses real column names; fall back silently if not
     if(runQ(db,$('#free',h).value).err)$('#free',h).value='SELECT * FROM fact_order LIMIT 20';
   }).catch(function(e){$('#ql',h).innerHTML='<p>加载失败：'+esc(e.message)+'</p>';});
-  async function showCase(db,c,result,label,comparison){
+  async function showCase(db,c,result,label,checkDisabled,comparison){
     var my=++runId,qd=$('#qd',h);
     var blocks=result.metric_blocks||[];
-    var names=['召回元数据','生成 SQL','语法与 EXPLAIN'];
-    if(result.metric_blocks)names.push(blocks.length?'指标检查拦截 '+blocks.length+' 次':label==='开启指标检查'?'指标检查无拦截':'关闭指标检查');
+    var names=['召回元数据'];
+    if(result.selected_metrics)names.push('入选指标：'+(result.selected_metrics.join('、')||'无'));
+    names.push('生成 SQL','语法与 EXPLAIN');
+    if(result.metric_blocks)names.push(blocks.length?'指标检查拦截 '+blocks.length+' 次':checkDisabled?'关闭指标检查':'指标检查无拦截');
     if(result.retries)names.push('纠错 '+result.retries+' 次');
     if(result.executable)names.push('执行');
-    qd.innerHTML='<h4>'+c.id+'. '+esc(c.q)+'</h4><div class="row nl-case-verdicts" aria-label="本题各组判分">'+comparison+'</div><div class="steps">'+names.map(function(n){return '<span>'+n+'</span>';}).join('')+'</div>'+(result.clarified?'<p>评测记录中，本题触发了口径反问。</p>':'')+'<div id="nlReplay"></div>';
+    qd.innerHTML='<h4>'+c.id+'. '+esc(c.q)+'</h4><div class="row nl-case-verdicts" aria-label="本题各组判分">'+comparison+'</div><div class="steps">'+names.map(function(n){return '<span>'+esc(n)+'</span>';}).join('')+'</div>'+(result.clarified?'<p>评测记录中，本题触发了口径反问。</p>':'')+'<div id="nlReplay"></div>';
     var ss=$$('.steps span',qd);
     for(var i=0;i<ss.length;i++){if(my!==runId)return;ss[i].className='act';await wait(140);ss[i].className='done';}
     if(my!==runId)return;

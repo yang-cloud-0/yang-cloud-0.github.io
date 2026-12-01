@@ -21,6 +21,7 @@ const projects = [
     "commitHistory": "https://github.com/yang-cloud-0/deepsearch-agents/compare/main...feat/guardrails-eval",
     "contributions": [
       { "number": 6, "label": "按证据来源派单", "url": "https://github.com/didilili/deepsearch-agents/pull/6" },
+      { "number": 7, "label": "取消任务时保留后台清理", "url": "https://github.com/didilili/deepsearch-agents/pull/7" },
       { "number": 3, "label": "研究报告证据核查技能", "url": "https://github.com/didilili/deepsearch-agents/pull/3" },
       { "number": 4, "label": "PDF 导出保留来源链接", "url": "https://github.com/didilili/deepsearch-agents/pull/4" },
       { "number": 5, "label": "RAGFlow 临时会话清理", "url": "https://github.com/didilili/deepsearch-agents/pull/5" }
@@ -50,7 +51,7 @@ const projects = [
       },
       {
         "label": "开源贡献：",
-        "text": "向上游提交证据核查技能、PDF 来源链接和 RAGFlow 会话清理。在 RAGFlow 1.0 上用真实知识库和 qwen-max 验证，正常问答与流中断后复查均无临时会话残留。"
+        "text": "在 RAGFlow 1.0 上用真实知识库和 qwen-max 验证会话清理。另向上游提交取消接口修复，用 ASGI 回归测试验证 HTTP 超时和重复取消都允许后台清理继续。"
       }
     ]
   },
@@ -61,32 +62,33 @@ const projects = [
     "categories": ["ai", "py"],
     "label": "核心项目 · AI Agent",
     "description": "参照开源课程的 shopkeeper-agent 设计重写。Agent 先召回元数据，再生成、校验和执行 SQL，通过 SSE 推送每步进度。",
-    "insight": "同版开关检查都答对 31 题。原漏条件的 4 题仍错，复跑定位到「订单量」被指标筛选丢掉。商品查询 #28 还因误套 GMV 条件，从可执行变成未执行。",
+    "insight": "旧版召回了「订单量」，但模型筛选把它丢掉。显式指标用元数据兜底后，4 道漏条件题全部修复。纯商品查询跳过订单指标，#28 恢复执行并答对。",
     "tags": ["Python", "LangGraph", "FastAPI", "SSE", "MySQL", "Qdrant", "Elasticsearch", "sqlglot", "MCP"],
     "metric": {
-      "context": "同一套 40 题 · 真实模型复测",
-      "value": "77.5%",
+      "context": "同一套 40 题 · 修复后复测",
+      "value": "90%",
       "unit": "结果正确率"
     },
     "comparison": [
-      { "label": "历史 v2", "correct": 31 },
-      { "label": "关闭检查", "correct": 31 },
-      { "label": "开启检查", "correct": 31 }
+      { "label": "修复前", "correct": 31 },
+      { "label": "修复后", "correct": 36 }
     ],
     "source": "https://github.com/yang-cloud-0/nl2sql-shop-agent",
     "development": "feat/metric-condition-check",
-    "revision": "aac0398",
-    "evidence": { "label": "逐题评测与复现", "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/tree/aac0398c3e316d2b03f5029a576311962adf3185/eval/records/2026-12-01-metric-ab" },
+    "revision": "5673675",
+    "evidence": { "label": "逐题评测与复现", "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/tree/56736754c3ba7d06848e6e60a3e921b863e89030/eval/records/2026-12-01-metric-selection" },
     "review": {
       "milestones": [
         { "sha": "1b309dc", "title": "从错题加回归检查", "result": "在已生成 SQL 上回放，拦下 4 道漏条件题，31 道正确题零误报。" },
         { "sha": "c61810c", "title": "归档 40 题实测", "result": "保存 qwen-plus 生成的 SQL、标准答案、判分与环境条件。" },
-        { "sha": "aac0398", "title": "真实模型同题对照", "result": "固定题集和代码，只切换指标检查。保留逐题 SQL 和拦截原因，另跑 6 题追查指标筛选。" }
+        { "sha": "aac0398", "title": "诊断指标筛选", "result": "同题开关检查均只答对 31 题。追踪发现漏条件题在进入校验前就丢了订单量指标。" },
+        { "sha": "5673675", "title": "修复并复跑原 40 题", "result": "保留显式订单量、遵守用户给出的状态范围、纯商品查询跳过订单指标。原题 36/40，新增 6 题单独评测 6/6。" }
       ],
       "questions": [
         { "question": "SQL 可执行，为何结果仍然错？", "answer": "语法正确和业务口径正确是两项验收。漏掉支付状态这类过滤条件时，SQL 仍能执行，但可能把范围外的数据算进去。浏览器可并排运行模型和标准 SQL，比较结果集。" },
-        { "question": "为什么离线拦住 4/4，真实流程却修复了 0/4？", "answer": "离线回放从题干识别「订单量」，直接把口径交给校验器。真实流程先召回指标，再用模型筛选。6 题诊断复现了这 4 题召回后又把「订单量」丢掉，校验器没收到已支付口径。" },
-        { "question": "两组都对 31 题，开启检查有副作用吗？", "answer": "#28 只查商品却套上了 GMV 的支付口径，重试两次后未执行。#23 强调不论订单状态，却被加上已支付条件。样例库中两种 SQL 都返回 60，逐题 SQL 才暴露了口径变化。" }
+        { "question": "为什么先改指标筛选？", "answer": "校验器只检查入选指标。只开校验时，#4、#25、#29、#34 都没收到「订单量」。修复后从元数据保留显式订单量及其依赖字段，四题的首条 SQL 都带已支付条件。" },
+        { "question": "#23 两次都判对，怎么证明口径修好了？", "answer": "原样例的 60 位下单用户都有已支付订单，两条 SQL 都返回 60。额外插入一位只有取消订单的用户后，旧 SQL 仍返回 60，新 SQL 和标准答案都是 61。实验在内存副本中执行。" },
+        { "question": "#28 为什么从未执行变成答对？", "answer": "它只需要查商品表和标价。新版识别这是目录查询，入选指标为空，SQL 只从 dim_product 返回四个商品名称。涉及商品 GMV 或销量的问题继续走指标筛选。" }
       ]
     },
     "details": [
@@ -104,11 +106,11 @@ const projects = [
       },
       {
         "label": "评测：",
-        "text": "同一份 SQLite 样例库和标准 SQL，qwen-plus 关闭与开启检查各跑 40 题，错题题号相同。开启组触发了 2 题纠错，SQL 可执行从 40 题降到 39 题。"
+        "text": "同一份 SQLite 样例库和标准 SQL，qwen-plus 评测 31→36 题正确，39→40 题可执行。旧正确题没有变错，独立的 6 道回归题全部通过。"
       },
       {
         "label": "二次开发：",
-        "text": "SQL 通过语法和 EXPLAIN 后，用抽象语法树检查指标过滤条件。实测定位到指标筛选边界：显式指标容易漏选，商品查询又可能误选订单指标。"
+        "text": "订单量和别名先从元数据兜底。用户明确不限状态时优先采用其范围。商品目录问题只用目录字段，SQL 通过语法和 EXPLAIN 后继续做指标校验。"
       }
     ]
   },

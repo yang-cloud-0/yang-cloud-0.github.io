@@ -24,7 +24,7 @@
   setInterval(function(){if(root.dataset.timeLock)return;var s=slot();if(root.dataset.time!==s)root.dataset.time=s;},60000);
 })();
 </script>
-<link rel="stylesheet" href="assets/style.css?v=63">
+<link rel="stylesheet" href="assets/style.css?v=64">
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
@@ -69,7 +69,7 @@
       <ul>
         <li><b>定义口径</b> 问数先明确指标、时间和过滤条件。</li>
         <li><b>约束边界</b> AI 给工单分派建议，最终状态由后端规则决定。</li>
-        <li><b>解释偏差</b> 问数在同一套 40 题上对照，定位到指标筛选漏掉了「订单量」。</li>
+        <li><b>解释偏差</b> 问数定位到筛选丢掉「订单量」，修复后用同一套 40 题复测。</li>
         <li><b>留下证据</b> 可查看逐题结果、复现命令与待评审的上游 PR。</li>
       </ul>
     </aside>
@@ -81,13 +81,13 @@
       <div class="stream-grid">
         <article class="stream-card sql-card">
           <span class="stream-label">核心项目 · 问数 Agent</span>
-          <h3>问数同题对照：开关检查均对 31 题</h3>
+          <h3>问数同题对照从 31 题到 36 题正确</h3>
           <div class="stream-visual sql-scene" aria-hidden="true">
             <div class="scene-row" data-scene-step="0.14"><span>检索字段</span><span>生成 SQL</span><span>核对结果</span></div>
-            <div class="hero-score" data-scene-step="0.31"><span>结果正确</span><strong>31 / 40</strong></div>
+            <div class="hero-score" data-scene-step="0.31"><span>结果正确</span><strong>36 / 40</strong></div>
             <div class="hero-score-track"><span></span></div>
           </div>
-          <p class="stream-line"><span class="stream-copy">40 题真实模型复测，漏条件的 4 题仍未修复。可逐题查看指标拦截、最终 SQL 和结果。</span></p>
+          <p class="stream-line"><span class="stream-copy">真实模型复测修复 4 道漏指标条件题。逐题可看入选指标、SQL 和查询结果。</span></p>
           <button type="button" class="stream-action" data-demo="nl2sql">打开问数评测</button>
         </article>
         <article class="stream-card agent-card">
@@ -172,7 +172,7 @@
             <div v-for="run in project.comparison" :key="run.label" class="nl-compare-row">
               <span>{{ run.label }}</span><span class="score-track" aria-hidden="true"><i :style="{width: run.correct / 40 * 100 + '%'}"></i></span><b>{{ run.correct }}/40</b>
             </div>
-            <div class="nl-compare-note"><b>漏条件修复 0/4</b><b>新增错题 0</b><span>可执行 40 → 39 题</span></div>
+            <div class="nl-compare-note"><b>漏条件修复 4/4</b><b>新增错题 0</b><span>可执行 39 → 40 题</span></div>
           </div>
           <div v-else-if="project.id === 'mewcode'" class="metric-preview trace-preview" aria-label="一次工具循环示例：读文件、改代码、跑测试">
             <span class="trace" aria-hidden="true">
@@ -207,7 +207,7 @@
             <span v-for="tag in project.tags.slice(0, 4)" :key="tag" class="tag">{{ tag }}</span>
           </div>
           <div class="card-actions">
-            <button type="button" class="btn demo" :data-demo="project.id">{{ project.id === 'deepsearch' ? '派单对照回放' : '交互演示' }}</button>
+            <button type="button" class="btn demo" :data-demo="project.id">{{ project.id === 'deepsearch' ? '派单对照回放' : project.id === 'nl2sql' ? '逐题对照回放' : '交互演示' }}</button>
             <a class="btn" :href="project.source" target="_blank" rel="noopener">源码</a>
             <a v-if="project.development" class="btn" :href="project.source + '/tree/' + project.development" target="_blank" rel="noopener">开发分支</a>
             <a v-if="project.evidence" class="btn" :href="project.evidence.url" target="_blank" rel="noopener">{{ project.evidence.label }}</a>
@@ -494,12 +494,12 @@
   <div class="dbody" id="demoBody"></div>
 </dialog>
 <script src="assets/vendor/vue.global.prod.js" defer></script>
-<script src="assets/projects.js?v=53" defer></script>
+<script src="assets/projects.js?v=54" defer></script>
 <script src="assets/practice.js?v=5" defer></script>
 <script src="assets/bg.js?v=52" defer></script>
-<script src="assets/edge.js?v=51" defer></script>
+<script src="assets/edge.js?v=52" defer></script>
 <script src="assets/ambient.js?v=46" defer></script>
-<script src="assets/app.js?v=46" defer></script>
+<script src="assets/app.js?v=47" defer></script>
 <script src="assets/activity.js?v=5" defer></script>
 <script src="assets/honors.js?v=6" defer></script>
 </body>
