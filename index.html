@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>郭朝阳 · AI Agent / AI 全栈开发实习</title>
-<meta name="description" content="郭朝阳的 AI Agent / AI 全栈实习作品集：问数 Agent（NL2SQL）与手写类 Claude Code 编码 Agent，重度使用 Claude Code / Codex，用测试和评测验证 AI 的产出。">
+<meta name="description" content="郭朝阳的 AI Agent / AI 全栈实习作品集，含智能问数 SQL 复算、深度研搜派单对照、Java 工单并发测试及源码。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="郭朝阳 · AI Agent / AI 全栈开发实习">
-<meta property="og:description" content="问数 Agent 与手写编码 Agent 两个核心项目，附评测回放、工具调用回放与源码。">
+<meta property="og:description" content="智能问数和深度研搜的逐题评测与交互回放，附项目源码及迭代记录。">
 <meta property="og:image" content="https://yang-cloud-0.github.io/assets/img/lr31-01.jpg">
 <link rel="icon" href="assets/img/lr-icon.png">
 <script>
@@ -24,7 +24,7 @@
   setInterval(function(){if(root.dataset.timeLock)return;var s=slot();if(root.dataset.time!==s)root.dataset.time=s;},60000);
 })();
 </script>
-<link rel="stylesheet" href="assets/style.css?v=61">
+<link rel="stylesheet" href="assets/style.css?v=62">
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
@@ -47,7 +47,7 @@
       <ul>
         <li>ICICML 会议最佳海报奖</li>
         <li>研究生二年级三等奖学金</li>
-        <li>研一 2025 级最高奖学金（年级第 4）</li>
+        <li>研一学业奖学金二等（2025 级研一最高可获，年级第 4）</li>
         <li>蓝桥杯研究生组省赛二等奖</li>
       </ul>
     </div>
@@ -57,21 +57,20 @@
       <p class="h1sub">AI Agent 开发实习 <span>/</span> AI 全栈</p>
       <p class="availability"><strong>寻找实习</strong><span>一周内到岗 · 每周 5 天 · 可实习 6 个月以上</span></p>
       <p class="intro-stack">LangGraph · RAG · Function Calling · FastAPI · Claude Code / Codex</p>
-      <p class="intro-summary">Claude Code 和 Codex 是我的主力开发方式。我先把需求拆成能单独验收的小任务，写清规则交给 AI，再读代码、跑测试和评测确认它真的对。两个核心项目：问数 Agent（NL2SQL，40 题评测）和不用框架手写的类 Claude Code 编码 Agent。</p>
+      <p class="intro-summary">主要用 Claude Code 和 Codex 开发 Agent 应用。问数项目把自然语言问题变成可核对的 SQL 结果，深度研搜用真实模型对照多智能体派单。两个项目都公开了测试条件和逐题记录。</p>
       <div class="btns">
-        <a class="btn primary" href="#projects">两个核心项目</a>
-        <a class="btn" href="#edge">我怎么和 AI 协作</a>
+        <a class="btn primary" href="#projects">核心项目与实测</a>
+        <a class="btn" href="#edge">项目怎么验收</a>
         <a class="btn plain" href="mailto:13013806823@163.com">邮件联系</a>
       </div>
     </div>
     <aside class="hero-aside" aria-labelledby="aside-title">
-      <p class="aside-kicker">AI 时代的定位</p>
-      <h3 id="aside-title">AI 负责快，<br>我负责对</h3>
+      <h3 id="aside-title">从需求到可验收<br>的结果</h3>
       <ul>
-        <li><b>拆得开：</b>工单平台拆成 T1–T16 共 16 个任务，问数 Agent 按召回、校验和执行拆分提交，能回到任一阶段。</li>
-        <li><b>讲得清：</b>给仓库写 CLAUDE.md 规则：事务边界、一次只改一个接口并说明怎么验证、并发改动必须附测试。</li>
-        <li><b>验得了：</b>“能跑”不算完成。Agent 项目全部能离线测试；问数 Agent 自建 40 题评测，逐题归类错因。</li>
-        <li><b>判断准：</b>评测里纠错回边一次没触发，就如实写“不能说成纠错提升了正确率”；宁可分数难看，也不放宽判分。</li>
+        <li><b>定义口径</b> 问数先明确指标、时间和过滤条件。</li>
+        <li><b>约束边界</b> AI 给工单分派建议，最终状态由后端规则决定。</li>
+        <li><b>解释偏差</b> 问数记录里纠错未触发，漏过滤条件被单独归类。</li>
+        <li><b>留下证据</b> 可查看逐题结果、复现命令与待评审的上游 PR。</li>
       </ul>
     </aside>
     <div class="hero-stream" id="hero-stream" aria-labelledby="stream-title">
@@ -92,15 +91,15 @@
           <button type="button" class="stream-action" data-demo="nl2sql">打开问数评测</button>
         </article>
         <article class="stream-card agent-card">
-          <span class="stream-label">核心项目 · 编码 Agent</span>
-          <h3>手写类 Claude Code 编码 Agent</h3>
+          <span class="stream-label">核心项目 · 深度研搜</span>
+          <h3>26 题派单对照，覆盖 26/26</h3>
           <div class="stream-visual agent-scene" aria-hidden="true">
-            <div class="scene-row" data-scene-step="0.08"><code>01</code><span>模型请求调用工具</span></div>
-            <div class="scene-row" data-scene-step="0.33"><code>02</code><span>拼接参数并执行</span></div>
-            <div class="scene-row" data-scene-step="0.57"><code>03</code><span>结果回到上下文</span></div>
+            <div class="scene-row" data-scene-step="0.08"><code>对照</code><span>同助手追加派单 7 次</span></div>
+            <div class="scene-row" data-scene-step="0.33"><code>优化</code><span>同助手追加派单 4 次</span></div>
+            <div class="scene-row" data-scene-step="0.57"><code>回归</code><span>按公告批次号回查库存</span></div>
           </div>
-          <p class="stream-line"><span class="stream-copy">不用 Agent 框架，手写读写文件、搜代码、跑命令的工具循环；termchat 把 OpenAI 和 Anthropic 的流式响应统一成 3 类事件。</span></p>
-          <button type="button" class="stream-action" data-demo="mewcode">回放工具调用</button>
+          <p class="stream-line"><span class="stream-copy">对照归档派单，看 AI 选了哪些助手、传了什么参数，以及什么时候需要续查。</span></p>
+          <button type="button" class="stream-action" data-demo="deepsearch">打开派单对照</button>
         </article>
         <article class="stream-card ticket-card">
           <span class="stream-label">其他 · Java 后端</span>
@@ -113,8 +112,8 @@
             <span class="scene-rail" data-scene-step="0.35"></span>
             <div class="request-result" data-scene-step="0.58"><strong>1 条</strong><span>写入数据库</span></div>
           </div>
-          <p class="stream-line"><span class="stream-copy">用请求 ID 去重，给并发抢单加锁，并用 RabbitMQ 做工单超时升级。32 个测试用例全部通过。</span></p>
-          <button type="button" class="stream-action" data-demo="ticket">运行并发实验</button>
+          <p class="stream-line"><span class="stream-copy">用请求 ID 去重，给并发抢单加锁，并用 RabbitMQ 做工单超时升级。</span></p>
+          <button type="button" class="stream-action" data-demo="ticket">回放并发验证</button>
         </article>
         <article class="stream-card stack-card">
           <span class="stream-label">早期 Java 项目</span>
@@ -135,37 +134,34 @@
 <main>
 <section id="edge" aria-labelledby="edge-title"><div class="wrap">
   <div class="edge-head">
-    <p class="edge-kicker">AI 时代的稀缺能力</p>
-    <h2 id="edge-title"><span class="grad">AI 写得越快，</span><br>越需要有人<span class="grad2">判断它写得对不对</span></h2>
-    <p class="sub">生成代码已经不稀缺。稀缺的是把问题定义清楚、把任务讲清楚给 AI、读懂并验证它的产出、在结果面前做判断，以及把新东西学扎实。下面每一条都对应这个页面里能点开验证的项目。</p>
+    <h2 id="edge-title">AI 协作中的<span class="grad">工程判断</span></h2>
+    <p class="sub">代码生成加快以后，仍要说清业务口径、验证结果、定位偏差，并交代改动的影响。下面每项都有可以打开核对的案例。</p>
   </div>
   <div class="edge-grid">
-    <div class="edge-term" aria-label="流式输出演示">
-      <div class="edge-term-bar"><i></i><i></i><i></i><span>stream · ability.md</span><b id="edge-tps">0 tok/s</b></div>
-      <div class="edge-term-body" id="edge-stream" aria-live="off"></div>
-      <div class="edge-term-foot"><span id="edge-tok">0 tokens</span><button type="button" id="edge-next">下一条 ↻</button></div>
+    <div class="edge-evidence">
+      <div class="edge-evidence-body" id="edge-stream" aria-live="polite"></div>
     </div>
     <ol class="edge-flow" id="edge-flow" aria-label="AI 协作开发流程，点击每一步查看对应证据">
-      <li><button type="button" data-step="0"><em>01</em><strong>拆需求</strong><span>拆成可验收的条目</span></button></li>
-      <li><button type="button" data-step="1"><em>02</em><strong>讲清楚给 AI</strong><span>CLAUDE.md · Claude Code · Codex</span></button></li>
-      <li><button type="button" data-step="2"><em>03</em><strong>审读产出</strong><span>读懂每一步在干什么</span></button></li>
-      <li><button type="button" data-step="3"><em>04</em><strong>测试与评测</strong><span>用数据说话</span></button></li>
-      <li><button type="button" data-step="4"><em>05</em><strong>交付上线</strong><span>部署 · 发布 · 交接</span></button></li>
+      <li><button type="button" data-step="0"><em aria-hidden="true">问</em><strong>定义可验收的需求</strong><span>业务口径与正确结果</span></button></li>
+      <li><button type="button" data-step="1"><em aria-hidden="true">限</em><strong>把边界写进程序</strong><span>工单幂等与状态机</span></button></li>
+      <li><button type="button" data-step="2"><em aria-hidden="true">溯</em><strong>用记录定位错因</strong><span>路由、调用与前序依赖</span></button></li>
+      <li><button type="button" data-step="3"><em aria-hidden="true">验</em><strong>做对照和回归</strong><span>真实模型与离线回放</span></button></li>
+      <li><button type="button" data-step="4"><em aria-hidden="true">交</em><strong>交付能被接手</strong><span>小范围提交与复现条件</span></button></li>
     </ol>
   </div>
-  <div class="edge-ticker" aria-hidden="true"><div class="edge-ticker-track" id="edge-ticker"></div></div>
+  <div class="edge-references"><span>参考</span><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Anthropic Agent 评测</a><a href="https://google.github.io/eng-practices/review/developer/small-cls.html" target="_blank" rel="noopener">Google 小变更评审</a></div>
 </div></section>
 
 <section id="projects"><div class="wrap">
   <div id="project-showcase" v-cloak>
     <div class="section-head">
-      <div><h2>核心项目</h2><p class="sub">点击提交次数可查看仓库记录。</p></div>
+      <div><h2>核心项目</h2><p class="sub">按迭代节点查看问题、验证结果和源码。</p></div>
       <div class="filters" role="group" aria-label="按技术方向筛选项目">
         <button v-for="filter in filters" :key="filter.id" type="button" :aria-pressed="active === filter.id" @click="active = filter.id">{{ filter.label }}</button>
       </div>
     </div>
     <div class="grid" id="cards">
-      <article v-for="project in projects" :key="project.id" v-show="matches(project)" class="card project-card">
+      <article v-for="project in projects" :key="project.id" v-show="matches(project)" :id="'project-' + project.id" class="card project-card">
         <div class="project-metric" :class="project.id">
           <div class="metric-value"><span>{{ project.metric.context }}</span><div><strong>{{ project.metric.value }}</strong> {{ project.metric.unit }}</div></div>
           <div v-if="project.id === 'ticket'" class="metric-preview request-preview" aria-label="10 个并发请求合并为 1 条记录">
@@ -196,7 +192,7 @@
           </div>
         </div>
         <div class="project-content">
-          <div class="card-top"><span class="cat" :class="project.category">{{ project.label }}</span><a class="project-commits" :href="project.commitHistory || project.source + '/commits' + (project.development ? '/' + project.development : '')" target="_blank" rel="noopener">{{ project.commits }} {{ project.commitLabel || '次提交' }}</a></div>
+          <div class="card-top"><span class="cat" :class="project.category">{{ project.label }}</span><a class="project-history" :href="project.commitHistory || project.source + '/commits' + (project.development ? '/' + project.development : '')" target="_blank" rel="noopener">提交历史</a></div>
           <h3>{{ project.title }}</h3>
           <p class="one">{{ project.description }}</p>
           <div v-if="project.contributions?.length" class="project-contributions">
@@ -207,16 +203,27 @@
               </a>
             </div>
           </div>
-          <p v-if="project.insight" class="insight"><b>AI 协作中我做的判断</b>{{ project.insight }}</p>
+          <p v-if="project.insight" class="insight"><b>工程判断</b>{{ project.insight }}</p>
           <div class="tags">
             <span v-for="tag in project.tags.slice(0, 4)" :key="tag" class="tag">{{ tag }}</span>
           </div>
           <div class="card-actions">
-            <button v-if="project.id !== 'deepsearch'" type="button" class="btn demo" :data-demo="project.id">交互演示</button>
+            <button type="button" class="btn demo" :data-demo="project.id">{{ project.id === 'deepsearch' ? '派单对照回放' : '交互演示' }}</button>
             <a class="btn" :href="project.source" target="_blank" rel="noopener">源码</a>
             <a v-if="project.development" class="btn" :href="project.source + '/tree/' + project.development" target="_blank" rel="noopener">开发分支</a>
             <a v-if="project.evidence" class="btn" :href="project.evidence.url" target="_blank" rel="noopener">{{ project.evidence.label }}</a>
           </div>
+          <details v-if="project.review" class="project-details project-review">
+            <summary>迭代与面试追问</summary>
+            <ol class="review-milestones">
+              <li v-for="item in project.review.milestones" :key="item.sha">
+                <a :href="project.source + '/commit/' + item.sha" target="_blank" rel="noopener">{{ item.title }}</a><span>{{ item.result }}</span>
+              </li>
+            </ol>
+            <details v-for="item in project.review.questions" :key="item.question" class="review-question">
+              <summary>{{ item.question }}</summary><p>{{ item.answer }}</p>
+            </details>
+          </details>
           <details class="project-details">
             <summary>技术细节</summary>
             <div v-if="project.tags.length > 4" class="tags">
@@ -420,7 +427,7 @@
   <div class="chips"><span class="chip">软件设计师（中级）</span><span class="chip">CET-6</span></div>
   <div class="skills skills-4">
     <div class="skill"><b>Agent 与大模型应用</b>LangGraph（条件边、并行召回、checkpointer、interrupt）；Function Calling 工具循环；RAG 元数据召回；MCP Server；OpenAI / Anthropic 流式协议；评测集设计与错因分析。</div>
-    <div class="skill"><b>AI 协作开发</b>Claude Code、Codex 为主力开发方式：拆任务、写 CLAUDE.md 规则、审读 AI 改动、用测试和评测验收。</div>
+    <div class="skill"><b>AI 协作开发</b>用 Claude Code 和 Codex 实现任务，以用例、评测和提交记录核对结果与改动范围。</div>
     <div class="skill"><b>Python 与后端</b>FastAPI、SSE、Pydantic、pytest；MySQL；项目中用过 Spring Boot、Redis、RabbitMQ（见工单平台）。</div>
     <div class="skill"><b>排障与部署</b>遇到问题先复现，再定位原因、记录处理过程。用 Git 管理变更，使用 Docker Compose 和 Nginx 部署服务。</div>
   </div>
@@ -428,11 +435,11 @@
 
 <section id="honors"><div class="wrap">
   <h2>荣誉证书</h2>
-  <p class="sec-lead">本科连续三年获校级奖学金并两次获评三好学生；研一获 2025 级最高等级的硕士二等学业奖学金（综合排名年级第 4），并获蓝桥杯省赛二等奖与 ICICML 最佳海报奖。点开可看证书原件，身份证号等个人信息已打码。</p>
+  <p class="sec-lead">本科连续三年获校级奖学金并两次获评三好学生。2025 级研一学业奖学金最高可获二等，我获硕士二等学业奖学金，综合排名年级第 4。另获蓝桥杯省赛二等奖与 ICICML 最佳海报奖。点开可看证书原件，身份证号等个人信息已打码。</p>
   <div class="cert-grid">
     <button class="cert" type="button" data-src="assets/img/certs/icicml-2026.jpg"><img src="assets/img/certs/icicml-2026.jpg" alt="ICICML 2026 最佳海报展示奖证书" loading="lazy" width="372" height="562"><span class="cert-tag">研究生</span><b>ICICML 2026 最佳海报展示奖</b><small>Excellent Poster Presentation，论文《Partial Large-Kernel Features and Coordinate-Guided Dynamic Sampling for Thangka Object Detection》</small><em>2026.11 · 长沙</em></button>
     <button class="cert" type="button" data-src="assets/img/certs/lanqiao-2026.jpg"><img src="assets/img/certs/lanqiao-2026.jpg" alt="第十七届蓝桥杯 Python 研究生组 宁夏赛区二等奖证书" loading="lazy" width="635" height="908"><span class="cert-tag">研究生</span><b>第十七届蓝桥杯 Python 研究生组 宁夏赛区二等奖</b><small>全国大学生软件和信息技术大赛 · 软件赛</small><em>2026.05</em></button>
-    <button class="cert" type="button" data-src="assets/img/certs/nxu-scholarship-2025.jpg"><img src="assets/img/certs/nxu-scholarship-2025.jpg" alt="硕士二等学业奖学金证书" loading="lazy" width="409" height="602"><span class="cert-tag">研究生</span><b>硕士二等学业奖学金</b><small>研一（2025 级）所获最高等级奖学金，入学年级综合排名第 4</small><em>2025.12 · 宁夏大学</em></button>
+    <button class="cert" type="button" data-src="assets/img/certs/nxu-scholarship-2025.jpg"><img src="assets/img/certs/nxu-scholarship-2025.jpg" alt="硕士二等学业奖学金证书" loading="lazy" width="409" height="602"><span class="cert-tag">研究生</span><b>硕士二等学业奖学金</b><small>2025 级研一最高可获二等，综合排名年级第 4</small><em>2025.12 · 宁夏大学</em></button>
     <button class="cert" type="button" data-src="assets/img/certs/ruankao-2024.jpg"><img src="assets/img/certs/ruankao-2024.jpg" alt="软件设计师（中级）证书" loading="lazy" width="984" height="687"><span class="cert-tag">证书</span><b>软件设计师（中级）</b><small>计算机技术与软件专业技术资格，人社部、工信部联合颁发</small><em>2024.05</em></button>
     <button class="cert" type="button" data-src="assets/img/certs/challenge-cup-2026.jpg"><img src="assets/img/certs/challenge-cup-2026.jpg" alt="宁夏大学“挑战杯”创业计划竞赛 优秀奖证书" loading="lazy" width="996" height="671"><span class="cert-tag">研究生</span><b>宁夏大学“挑战杯”创业计划竞赛 优秀奖</b><small>团队项目《医用甲壳质缝合线创业计划》，4 名成员之一</small><em>2026.06</em></button>
     <button class="cert" type="button" data-src="assets/img/certs/ujs-2022-scholarship-1.jpg"><img src="assets/img/certs/ujs-2022-scholarship-1.jpg" alt="学习优秀奖学金 一等奖证书" loading="lazy" width="995" height="696"><span class="cert-tag">本科</span><b>学习优秀奖学金 一等奖</b><small>2021–2022 学年</small><em>2022.10 · 江苏大学</em></button>
@@ -488,12 +495,12 @@
   <div class="dbody" id="demoBody"></div>
 </dialog>
 <script src="assets/vendor/vue.global.prod.js" defer></script>
-<script src="assets/projects.js?v=51" defer></script>
+<script src="assets/projects.js?v=52" defer></script>
 <script src="assets/practice.js?v=5" defer></script>
-<script src="assets/bg.js?v=51" defer></script>
-<script src="assets/edge.js?v=49" defer></script>
-<script src="assets/ambient.js?v=45" defer></script>
-<script src="assets/app.js?v=44" defer></script>
+<script src="assets/bg.js?v=52" defer></script>
+<script src="assets/edge.js?v=50" defer></script>
+<script src="assets/ambient.js?v=46" defer></script>
+<script src="assets/app.js?v=45" defer></script>
 <script src="assets/activity.js?v=5" defer></script>
 <script src="assets/honors.js?v=6" defer></script>
 </body>

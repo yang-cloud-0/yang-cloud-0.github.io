@@ -25,10 +25,20 @@ const projects = [
       { "number": 4, "label": "PDF 导出保留来源链接", "url": "https://github.com/didilili/deepsearch-agents/pull/4" },
       { "number": 5, "label": "RAGFlow 临时会话清理", "url": "https://github.com/didilili/deepsearch-agents/pull/5" }
     ],
-    "commits": 11,
-    "commitLabel": "次二开提交",
     "revision": "841bbc7",
     "evidence": { "label": "派单与续查实测", "url": "https://github.com/yang-cloud-0/deepsearch-agents/blob/841bbc7e0ff619b7c40895cf1f37bbe715bdf330/evals/records/2026-11-30-subagent-followup/README.md" },
+    "review": {
+      "milestones": [
+        { "sha": "20e6c71", "title": "建立路由基线", "result": "20 题实测，有一道药品题多派了网络搜索。" },
+        { "sha": "97faba3", "title": "收紧来源选择", "result": "加入 6 道易混题，精确命中从 25/26 变为 26/26。" },
+        { "sha": "841bbc7", "title": "核对冗余与必要续查", "result": "追加派单 7 → 4，两版都覆盖 26/26。用夹具另验需要带上批次号的续查。" }
+      ],
+      "questions": [
+        { "question": "覆盖 26/26，为什么精确命中是 25/26？", "answer": "覆盖只要求所有标注来源都被调用。精确命中要求来源集合完全相等。新版在 edge1 既调用了标注内的数据库，又多派了网络搜索。" },
+        { "question": "同一个助手调用两次一定是重复工作吗？", "answer": "要看第二次是否有新的必要条件。例如先从公告取得召回批次号，再按该批次回查库存，后一次数据库调用有用途。回放中可以看到传入的具体批次号。" },
+        { "question": "为什么续查改动没单独提交上游？", "answer": "在 fork 上覆盖符合预期。单独套到上游主分支后，8 题有 1 题漏派数据库，因此先留在 fork。待评审的 PR #6 提交的是来源优先级规则。" }
+      ]
+    },
     "details": [
       {
         "label": "",
@@ -51,7 +61,7 @@ const projects = [
     "categories": ["ai", "py"],
     "label": "核心项目 · AI Agent",
     "description": "参照开源课程的 shopkeeper-agent 设计重写。Agent 先召回元数据，再生成、校验和执行 SQL，通过 SSE 推送每步进度。",
-    "insight": "AI 负责生成 SQL，我负责判断对错：自建 40 道评测题按结果集严格判分，9 道错题逐题归类（4 题漏指标条件、1 题去重口径错、4 题结果形式不同），据此决定下一步改哪里；纠错回边没被触发，就如实写明。",
+    "insight": "评测按结果集判分。9 道错题有 4 道缺指标条件、1 道去重口径有误，另外 4 道结果形式不同。漏条件这一类有对应的校验改造和回放记录。",
     "tags": ["Python", "LangGraph", "FastAPI", "SSE", "MySQL", "Qdrant", "Elasticsearch", "sqlglot", "MCP"],
     "metric": {
       "context": "40 题评测 · v2",
@@ -60,9 +70,19 @@ const projects = [
     },
     "source": "https://github.com/yang-cloud-0/nl2sql-shop-agent",
     "development": "feat/metric-condition-check",
-    "commits": 29,
     "revision": "80eef38",
     "evidence": { "label": "逐题评测记录", "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/tree/c61810c7c3d093f6ca6658fbd01cf62356274fe6/eval/records" },
+    "review": {
+      "milestones": [
+        { "sha": "1b309dc", "title": "从错题加回归检查", "result": "在已生成 SQL 上回放，拦下 4 道漏条件题，31 道正确题零误报。" },
+        { "sha": "c61810c", "title": "归档 40 题实测", "result": "保存 qwen-plus 生成的 SQL、标准答案、判分与环境条件。" },
+        { "sha": "80eef38", "title": "记录远端联调", "result": "归档如何连接实验室依赖以及如何复核服务与前端链路。" }
+      ],
+      "questions": [
+        { "question": "SQL 可执行，为何结果仍然错？", "answer": "语法正确和业务口径正确是两项验收。漏掉支付状态这类过滤条件时，SQL 仍能执行，但可能把范围外的数据算进去。浏览器可并排运行模型和标准 SQL，比较结果集。" },
+        { "question": "77.5% 能归因于自动纠错吗？", "answer": "两轮真实模型跑分的纠错次数均为零，当前数据无法做这个因果归因。指标条件检查另用已生成的 SQL 做离线回放。" }
+      ]
+    },
     "details": [
       {
         "label": "先检索后生成：",
@@ -93,17 +113,26 @@ const projects = [
     "categories": ["java", "ai"],
     "label": "Java 后端",
     "description": "员工提交 IT 工单，大模型判断分类、优先级并推荐处理坐席，坐席在网页工作台实时看到新单并领取；超过 SLA 的工单自动升级。",
-    "insight": "大模型只给分派建议，一致性由代码兜底：请求 ID 幂等、Redisson 锁加乐观锁、死信队列做 SLA 升级，32 个测试用例全部通过。",
+    "insight": "大模型给出分派建议。请求 ID、数据库约束和状态校验负责保证写入与流转的一致性。",
     "tags": ["Java 17", "Spring Boot 3.4", "Spring Security + JWT", "MyBatis-Plus", "MySQL", "Redis / Redisson", "RabbitMQ", "Spring AI", "Vue 3", "Testcontainers"],
     "metric": {
-      "context": "实测通过",
+      "context": "仓库历史测试",
       "value": "32",
       "unit": "个用例全绿 / 14 个测试类"
     },
     "source": "https://github.com/yang-cloud-0/it-ticket-agent",
-    "commits": 19,
     "revision": "3980c98",
     "evidence": { "label": "并发与缓存实验", "url": "https://github.com/yang-cloud-0/it-ticket-agent/blob/3980c9801bd9bbbd3967d85098ed4df5a28aa112/docs/test-evidence.md" },
+    "review": {
+      "milestones": [
+        { "sha": "c4f2db2", "title": "隔离限流测试状态", "result": "用例开始前清理共享 Redis 计数，避免运行顺序影响结果。" },
+        { "sha": "3980c98", "title": "归档并发与缓存条件", "result": "记录同请求并发、同工单抢单的断言与缓存实验复跑命令。" }
+      ],
+      "questions": [
+        { "question": "Redis 去重后，为什么数据库还要唯一索引？", "answer": "Redis 窗口减少重复处理，数据库唯一约束保护最终写入。用同一用户和 requestId 并发提交，验收看入库是否始终只有一条。" },
+        { "question": "延迟双删一次不一致意味着什么？", "answer": "这是注入延时、刻意放大竞争窗口的 500 轮实验观测。可比较该实验里的三种策略，业务环境的概率需要用实际流量测量。" }
+      ]
+    },
     "details": [
       {
         "label": "幂等：",
@@ -129,11 +158,11 @@ const projects = [
   },
   {
     "id": "mewcode",
-    "title": "MewCode · 手写类 Claude Code 终端编码 Agent",
+    "title": "MewCode · 终端编码 Agent",
     "category": "ai",
     "categories": ["ai", "py"],
     "label": "核心项目 · 编码 Agent",
-    "description": "用 Python 手写终端编码 Agent 的工具循环。v0.2 开发分支增加上下文压缩、独立上下文的只读子 Agent，以及 10 道可自动判分的编码任务。",
+    "description": "用 Python 实现终端编码 Agent 的工具循环。v0.2 开发分支加入上下文压缩、只读子 Agent 和 10 道可自动判分的编码任务。",
     "insight": "压缩旧工具输出时保留工具调用和结果的配对。子 Agent 的工具从注册入口限制为读文件和搜索。评测用未修改文件和参考解分别检查判分逻辑。",
     "tags": ["Python 标准库", "Function Calling", "ReAct", "pytest"],
     "metric": {
@@ -143,9 +172,18 @@ const projects = [
     },
     "source": "https://github.com/yang-cloud-0/mewcode",
     "development": "feat/eval-compress-anthropic",
-    "commits": 15,
     "revision": "05eaa67",
     "evidence": { "label": "题集和判分", "url": "https://github.com/yang-cloud-0/mewcode/blob/05eaa67433c860239969c1a051348c77bdd9268a/README.md#任务评测集v02" },
+    "review": {
+      "milestones": [
+        { "sha": "85966d6", "title": "限定子 Agent 工具", "result": "注册入口仅提供只读工具，补充离线验收。" },
+        { "sha": "05eaa67", "title": "保存评测失败批次", "result": "把环境或模型请求失败留作诊断，有效的真实模型跑分仍待验证。" }
+      ],
+      "questions": [
+        { "question": "怎么确认编码任务真的完成了？", "answer": "用外部判分脚本检查文件和测试结果。题集对每题验证未改代码会失败、参考解会通过。演示回放用固定模型回复触发真实的本地工具循环。" },
+        { "question": "压缩上下文时哪些消息要一起保留？", "answer": "工具请求和对应结果要成对处理。回放可观察收到工具调用、执行工具、把结果交回模型的顺序。" }
+      ]
+    },
     "details": [
       {
         "label": "",
@@ -176,7 +214,6 @@ const projects = [
       "unit": "类统一事件"
     },
     "source": "https://github.com/yang-cloud-0/llm-terminal-chat",
-    "commits": 9,
     "revision": "da26a44",
     "details": [
       {

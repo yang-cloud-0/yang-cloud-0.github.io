@@ -10,9 +10,9 @@
   /* ---------------- 状态 ---------------- */
   var SEASONS = [
     { id: 'spring', name: '春', desc: '粉绿花瓣', icon: '✿' },
-    { id: 'summer', name: '夏', desc: '冰蓝微光', icon: '◇' },
+    { id: 'summer', name: '夏', desc: '日光水纹', icon: '≈' },
     { id: 'autumn', name: '秋', desc: '琥珀落叶', icon: '❧' },
-    { id: 'winter', name: '冬', desc: '霜蓝星光', icon: '❄︎' }
+    { id: 'winter', name: '冬', desc: '冰晶冷光', icon: '❄︎' }
   ];
   var TIMES = [
     { id: 'dawn', name: '清晨', desc: '朝霞' },
@@ -26,6 +26,7 @@
   ];
   var W_NAME = { clear: '晴', cloudy: '多云', fog: '雾', rain: '雨', snow: '雪', storm: '雷雨' };
   var W_ICON = { auto: '↻', clear: '☀︎', cloudy: '☁︎', fog: '≋', rain: '☂︎', snow: '❄︎', storm: 'ϟ' };
+  var W_DETAIL = { clear: '晴光', cloudy: '层叠云带', fog: '低空薄雾', rain: '斜雨与涟漪', snow: '飘雪', storm: '积雨云与闪电' };
   function autoSeason(m) { return m >= 2 && m <= 4 ? 'spring' : m >= 5 && m <= 7 ? 'summer' : m >= 8 && m <= 9 ? 'autumn' : 'winter'; }
   function autoTime(h) { return h >= 5 && h < 8 ? 'dawn' : h >= 8 && h < 17 ? 'day' : h >= 17 && h < 20 ? 'dusk' : 'night'; }
   var st = { season: null, time: null, weather: 'auto', hour: null };   // null = 自动
@@ -60,7 +61,9 @@
       '<span class="amb-txt"><b class="amb-time">--:--</b><span class="amb-wx">定位中</span></span><span class="amb-ico" aria-hidden="true">☀</span>' +
     '</button>' +
     '<div class="amb-panel" id="amb-panel" role="dialog" aria-label="氛围控制台" hidden>' +
-      '<div class="amb-head"><b>氛围控制台</b><span>拖动光标调节时间，点选下方的季节、天气和声音</span></div>' +
+      '<div class="amb-head"><div><b>氛围控制台</b><span>拖动弧线光标调时间，下方切换季节、天气和声音</span></div><button type="button" class="amb-close" aria-label="关闭氛围控制台">×</button></div>' +
+      '<div class="amb-scene"><div class="amb-scene-art" aria-hidden="true"><i class="amb-horizon"></i><i class="amb-clouds"></i><i class="amb-precip"></i><i class="amb-bolt"></i><i class="amb-season-mark"></i></div>' +
+        '<div class="amb-scene-copy" role="status"><b class="amb-scene-name"></b><small class="amb-scene-detail"></small></div></div>' +
       '<div class="amb-dial"><svg viewBox="0 0 240 92" role="slider" tabindex="0" aria-label="拖动太阳调节时间" aria-valuemin="0" aria-valuemax="24" aria-valuenow="12"><defs><linearGradient id="ambg" x1="0" x2="1"><stop offset="0" stop-color="#3b4a7a"/><stop offset=".22" stop-color="#f3a46b"/><stop offset=".33" stop-color="#ffd36b"/><stop offset=".7" stop-color="#ffd36b"/><stop offset=".8" stop-color="#f08a5d"/><stop offset=".92" stop-color="#5b4f8f"/><stop offset="1" stop-color="#3b4a7a"/></linearGradient></defs>' +
         '<path d="M14 82 A106 72 0 0 1 226 82" fill="none" stroke="url(#ambg)" stroke-width="7" stroke-linecap="round" opacity=".9"/>' +
         '<path class="amb-hit" d="M14 82 A106 72 0 0 1 226 82" fill="none" stroke="transparent" stroke-width="34"/><g class="amb-ticks"></g><circle class="amb-sun-halo" r="15" cx="120" cy="10"/><circle class="amb-sun" r="9" cx="120" cy="10"/><text class="amb-clock" x="120" y="80" text-anchor="middle">--:--</text></svg></div>' +
@@ -72,6 +75,7 @@
     '</div>';
   document.body.appendChild(box);
   var pill = $('.amb-pill', box), panel = $('.amb-panel', box);
+  var sceneName = $('.amb-scene-name', box), sceneDetail = $('.amb-scene-detail', box);
   var fx = null;
 
   function chips(k, list) {
@@ -132,7 +136,12 @@
     var d = new Date(), k = scene(), ss = season();
     var hh = st.hour != null ? st.hour : st.time ? MID[st.time] : d.getHours() + d.getMinutes() / 60;
     $('.amb-time', box).textContent = pad(d.getHours()) + ':' + pad(d.getMinutes());
-    var name = { spring: '春', summer: '夏', autumn: '秋', winter: '冬' }[ss];
+    var selectedSeason = SEASONS.find(function (item) { return item.id === ss; });
+    var name = selectedSeason.name;
+    var label = name + ' · ' + W_NAME[k];
+    var detail = selectedSeason.desc + ' / ' + W_DETAIL[k];
+    if (sceneName.textContent !== label) sceneName.textContent = label;
+    if (sceneDetail.textContent !== detail) sceneDetail.textContent = detail;
     var tn = TIMES.filter(function (x) { return x.id === timeK(); })[0].name;
     $('.amb-wx', box).textContent = (W_NAME[k] || '晴') + ' · ' + name + ' · ' + tn + (live.ok && st.weather === 'auto' ? ' · ' + Math.round(live.temp) + '°C' : '');
     $('.amb-ico', box).textContent = W_ICON[k] || '☀';
@@ -142,7 +151,7 @@
     svg.setAttribute('aria-valuenow', hh.toFixed(1)); svg.setAttribute('aria-valuetext', fmtH(hh) + ' ' + tn);
     sun.setAttribute('class', 'amb-sun' + (timeK() === 'night' ? ' moon' : ''));
     clock.textContent = st.hour != null ? fmtH(st.hour) + ' · ' + tn + '（手动）' : st.time ? tn + '（手动）' : pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' · ' + tn;
-    $('.amb-live', box).textContent = live.ok ? (live.city || '当地') + '实时：' + W_NAME[live.kind] + ' ' + Math.round(live.temp) + '°C · Open-Meteo' : '实时天气暂不可用，按晴天显示';
+    $('.amb-live', box).textContent = live.ok ? (live.city || '当地') + '实时：' + W_NAME[live.kind] + ' ' + Math.round(live.temp) + '°C · Open-Meteo' : '实时天气暂不可用';
     $$('.amb-chips', box).forEach(function (host) {
       if (host.dataset.k === 'sound') return;
       var kk = host.dataset.k, cur = kk === 'weather' ? st.weather : (st[kk] || '');
@@ -155,9 +164,11 @@
   function openPanel(v) {
     panel.hidden = !v; pill.setAttribute('aria-expanded', String(v)); box.classList.toggle('open', v);
   }
+  function closePanel() { openPanel(false); pill.focus(); }
   pill.addEventListener('click', function () { openPanel(panel.hidden); });
+  $('.amb-close', box).addEventListener('click', closePanel);
   document.addEventListener('pointerdown', function (e) { if (!panel.hidden && !box.contains(e.target)) openPanel(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { openPanel(false); pill.focus(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) closePanel(); });
   $('.amb-reset', box).addEventListener('click', function () { st.season = null; st.time = null; st.hour = null; st.weather = 'auto'; refresh(true); });
 
   /* ---------------- 声音：WebAudio 合成的细雨 / 助眠雷雨 / 白噪音，无采样文件，点击后才播放 ---------------- */
@@ -278,31 +289,35 @@
     var bg = document.getElementById('bgfx');
     if (bg && bg.parentNode) bg.parentNode.insertBefore(cv, bg); else document.body.insertBefore(cv, document.body.firstChild);
     var ctx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), W = 0, H = 0;
-    var parts = [], deco = [], stars = [], splash = [], flash = 0, curSeason = '';
+    var parts = [], deco = [], stars = [], splash = [];
+    var curSeason = '', curWeather = '', bolt = null, nextBolt = 0;
     function dark() { return root.dataset.theme === 'dark'; }
     function rnd(a, b) { return a + Math.random() * (b - a); }
 
     function newPart(k, init) {
       if (k === 'snow') return { x: Math.random() * W, y: init ? Math.random() * H : -10, r: rnd(1, 3.2), vy: rnd(0.4, 1.1), ph: Math.random() * 6.28 };
-      return { x: Math.random() * (W + 200) - 100, y: init ? Math.random() * H : rnd(-H * 0.3, -10), len: rnd(10, 22), vy: rnd(9, 15) };
+      var storm = k === 'storm';
+      return { x: rnd(-H * (storm ? 0.44 : 0.22), W), y: init ? rnd(0, H) : rnd(-H * 0.22, -10),
+        len: storm ? rnd(22, 42) : rnd(12, 25), vy: storm ? rnd(14, 22) : rnd(8, 13) };
     }
     var LEAF = ['232,120,48', '214,82,52', '238,170,60', '196,112,40'];
     var PETAL = ['255,182,206', '255,214,226', '252,160,190', '255,236,240'];
     function newDeco(init) {
       var s = curSeason;
-      var d = { x: Math.random() * W, y: init ? Math.random() * H : (s === 'winter' ? H + 10 : -14), s: rnd(4, 8), ph: Math.random() * 6.28, rot: Math.random() * 6.28, vr: rnd(-0.03, 0.03) };
-      if (s === 'winter') { d.vy = -rnd(0.2, 0.45); d.s = rnd(2, 4); }
-      else if (s === 'summer') { d.vy = rnd(0.1, 0.3); }
+      var d = { x: Math.random() * W, y: init ? Math.random() * H : (s === 'summer' ? H + 16 : -14), s: rnd(4, 8), ph: Math.random() * 6.28, rot: Math.random() * 6.28, vr: rnd(-0.03, 0.03) };
+      if (s === 'winter') { d.vy = rnd(0.3, 0.62); d.s = rnd(4.5, 8); }
+      else if (s === 'summer') { d.vy = -rnd(0.18, 0.5); d.s = rnd(4, 10); d.rot = d.vr = 0; }
       else if (s === 'autumn') { d.vy = rnd(0.5, 1.0); d.c = LEAF[Math.floor(Math.random() * LEAF.length)]; d.s = rnd(6, 10); }
       else { d.vy = rnd(0.35, 0.75); d.c = PETAL[Math.floor(Math.random() * PETAL.length)]; }
       return d;
     }
     function rebuild() {
       curSeason = season();
-      parts = []; deco = []; stars = [];
+      parts = []; deco = []; stars = []; splash = [];
       var k = scene(), small = W < 720;
-      var n = k === 'rain' || k === 'storm' ? (small ? 70 : 150) : k === 'snow' ? (small ? 50 : 110) : 0;
-      for (var i = 0; i < n; i++) parts.push(newPart(k === 'snow' ? 'snow' : 'rain', true));
+      if (curWeather !== k) { curWeather = k; bolt = null; nextBolt = performance.now() / 1000 + 0.45; }
+      var counts = { rain: small ? 78 : 158, storm: small ? 112 : 216, snow: small ? 50 : 110 };
+      for (var i = 0; i < (counts[k] || 0); i++) parts.push(newPart(k, true));
       for (var s = 0; s < (small ? 40 : 90); s++) stars.push({ x: Math.random() * W, y: Math.random() * H * 0.6, r: rnd(0.4, 1.4), ph: Math.random() * 6.28 });
       for (var j = 0; j < (small ? 10 : 22); j++) deco.push(newDeco(true));
     }
@@ -333,11 +348,35 @@
       ctx.beginPath(); ctx.moveTo(0, -d.s); ctx.lineTo(0, d.s * 1.3); ctx.stroke();
     }
 
+    function strike(t) {
+      if (scene() !== 'storm' || (bolt && t - bolt.started < 8)) return;
+      var x = W * rnd(0.52, 0.86);
+      var y = Math.min(110, H * 0.15);
+      var length = Math.min(150, H * 0.28);
+      bolt = { x: x, y: y, length: length, started: t };
+      nextBolt = t + rnd(12, 21);
+    }
+
+    function drawBolt(t, dk) {
+      if (t >= nextBolt) strike(t);
+      if (!bolt || t - bolt.started >= 0.65) return;
+      var x = bolt.x, y = bolt.y, h = bolt.length;
+      ctx.save();
+      ctx.globalAlpha = (1 - (t - bolt.started) / 0.65) * 0.75;
+      ctx.strokeStyle = dk ? '#e6eeff' : '#fff8dc';
+      ctx.shadowColor = dk ? '#748eff' : '#536696';
+      ctx.shadowBlur = 11; ctx.lineWidth = 2.3; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 20, y + h * 0.4);
+      ctx.lineTo(x - 2, y + h * 0.45); ctx.lineTo(x - 29, y + h);
+      ctx.moveTo(x - 14, y + h * 0.67); ctx.lineTo(x - 41, y + h * 0.72); ctx.stroke();
+      ctx.restore();
+    }
+
     function draw(now) {
       var t = now / 1000, k = scene(), dk = dark(), tk = root.dataset.time || 'day', ss = curSeason;
       ctx.clearRect(0, 0, W, H);
 
-      var tint = ss === 'summer' ? '120,210,240' : ss === 'winter' ? '165,199,244' : ss === 'spring' ? '255,170,200' : '240,160,80';
+      var tint = ss === 'summer' ? '117,221,192' : ss === 'winter' ? '165,199,244' : ss === 'spring' ? '255,170,200' : '240,160,80';
       var tg = ctx.createLinearGradient(0, 0, 0, H);
       tg.addColorStop(0, 'rgba(' + tint + ',' + (dk ? 0.07 : 0.09) + ')');
       tg.addColorStop(0.5, 'rgba(' + tint + ',0)');
@@ -372,7 +411,7 @@
         }
       } else if (k === 'clear') {
         var sx = tk === 'dawn' ? 160 : tk === 'dusk' ? W - 160 : W - 120, sy = tk === 'day' ? 90 : H * 0.62, srad = ss === 'summer' ? 260 : 300;
-        var sc = ss === 'summer' ? '170,230,255' : tk === 'day' ? '255,205,120' : '255,160,110';
+        var sc = ss === 'summer' ? '255,212,119' : ss === 'winter' ? '198,228,255' : tk === 'day' ? '255,205,120' : '255,160,110';
         var sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, srad);
         sg.addColorStop(0, 'rgba(' + sc + ',.32)'); sg.addColorStop(1, 'rgba(' + sc + ',0)');
         ctx.fillStyle = sg; ctx.fillRect(sx - srad, sy - srad, srad * 2, srad * 2);
@@ -389,7 +428,9 @@
           var cx = ((t * (8 + c * 3) + c * 400) % (W + 600)) - 300, cy = 80 + c * 60;
           ctx.save(); ctx.translate(cx, cy); ctx.scale(1.65, 0.46);
           var cg = ctx.createRadialGradient(0, 0, 0, 0, 0, 240);
-          cg.addColorStop(0, dk ? 'rgba(164,184,213,.12)' : 'rgba(115,137,163,.19)'); cg.addColorStop(1, 'rgba(150,165,185,0)');
+          cg.addColorStop(0, k === 'storm' ? (dk ? 'rgba(127,139,186,.29)' : 'rgba(95,107,147,.27)') :
+            (dk ? 'rgba(164,184,213,.17)' : 'rgba(115,137,163,.21)'));
+          cg.addColorStop(1, 'rgba(150,165,185,0)');
           ctx.fillStyle = cg; ctx.fillRect(-240, -240, 480, 480); ctx.restore();
         }
       }
@@ -404,30 +445,41 @@
 
       for (var i = 0; i < deco.length; i++) {
         var d = deco[i];
-        d.y += d.vy; d.x += Math.sin(t * 0.8 + d.ph) * (ss === 'autumn' ? 0.9 : 0.4); d.rot += d.vr || 0.01;
+        d.y += d.vy; d.x += Math.sin(t * 0.8 + d.ph) * (ss === 'autumn' ? 0.9 : 0.4); d.rot += d.vr;
         if (d.y > H + 20 || d.y < -20) { deco[i] = newDeco(false); continue; }
         ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.rot);
         if (ss === 'summer') {
-          var ia = 0.25 + 0.25 * Math.sin(t * 2 + d.ph);
-          ctx.strokeStyle = dk ? 'rgba(170,235,255,' + ia + ')' : 'rgba(40,150,200,' + ia + ')'; ctx.lineWidth = 1;
-          for (var a6 = 0; a6 < 3; a6++) { ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.moveTo(-d.s, 0); ctx.lineTo(d.s, 0); ctx.stroke(); }
+          var ia = 0.31 + 0.18 * Math.sin(t * 1.6 + d.ph);
+          ctx.strokeStyle = (dk ? 'rgba(121,237,218,' : 'rgba(28,148,131,') + ia + ')'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.ellipse(0, 0, d.s * 1.6, d.s * 0.52, 0, 0, 6.283); ctx.stroke();
+          ctx.fillStyle = dk ? '#ffd18b82' : '#dc861978';
+          ctx.beginPath(); ctx.arc(d.s * 0.55, -d.s * 0.65, 1.4, 0, 6.283); ctx.fill();
         } else if (ss === 'winter') {
-          var ea = 0.34 + 0.23 * Math.sin(t * 2 + d.ph);
+          var ea = 0.43 + 0.14 * Math.sin(t * 1.7 + d.ph);
           ctx.strokeStyle = (dk ? 'rgba(204,227,252,' : 'rgba(88,132,181,') + ea + ')'; ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(-d.s, 0); ctx.lineTo(d.s, 0); ctx.moveTo(0, -d.s); ctx.lineTo(0, d.s); ctx.stroke();
+          for (var arm = 0; arm < 6; arm++) {
+            ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(d.s, 0);
+            ctx.moveTo(d.s * 0.45, -d.s * 0.26); ctx.lineTo(d.s * 0.72, 0); ctx.lineTo(d.s * 0.45, d.s * 0.26); ctx.stroke();
+          }
         } else if (ss === 'autumn') leaf(d, t);
         else petal(d);
         ctx.restore();
       }
 
       if (k === 'rain' || k === 'storm') {
-        ctx.strokeStyle = dk ? 'rgba(180,205,235,.42)' : 'rgba(70,100,145,.4)'; ctx.lineWidth = 1.2;
+        var heavy = k === 'storm', lean = heavy ? 0.44 : 0.22;
+        ctx.strokeStyle = heavy ? (dk ? 'rgba(201,212,255,.52)' : 'rgba(87,105,154,.48)') :
+          (dk ? 'rgba(157,219,235,.44)' : 'rgba(46,109,137,.42)');
+        ctx.lineWidth = heavy ? 1.55 : 1.15;
         ctx.beginPath();
         for (var p = 0; p < parts.length; p++) {
           var q = parts[p];
-          q.y += q.vy; q.x += q.vy * 0.18;
-          if (q.y > H) { if (splash.length < 60) splash.push({ x: q.x, y: H - rnd(2, 30), r: 1, a: 0.5 }); parts[p] = newPart('rain', false); continue; }
-          ctx.moveTo(q.x, q.y); ctx.lineTo(q.x - q.len * 0.18, q.y - q.len);
+          q.y += q.vy; q.x += q.vy * lean;
+          if (q.y > H || q.x > W + 30) {
+            if (q.y > H && q.x > 0 && q.x < W && splash.length < 55) splash.push({ x: q.x, y: H - rnd(5, 45), r: 1, a: 0.5 });
+            parts[p] = newPart(k, false); continue;
+          }
+          ctx.moveTo(q.x, q.y); ctx.lineTo(q.x - q.len * lean, q.y - q.len);
         }
         ctx.stroke();
         for (var sp = splash.length - 1; sp >= 0; sp--) {
@@ -436,10 +488,7 @@
           ctx.strokeStyle = (dk ? 'rgba(180,200,230,' : 'rgba(80,110,150,') + o.a + ')';
           ctx.beginPath(); ctx.ellipse(o.x, o.y, o.r * 2, o.r * 0.6, 0, 0, 6.283); ctx.stroke();
         }
-        if (k === 'storm') {
-          if (Math.random() < 0.003) flash = 1;
-          if (flash > 0) { ctx.fillStyle = 'rgba(255,255,255,' + flash * 0.25 + ')'; ctx.fillRect(0, 0, W, H); flash -= 0.06; }
-        }
+        if (heavy) drawBolt(t, dk);
       } else if (k === 'snow') {
         ctx.fillStyle = dk ? 'rgba(240,246,255,.75)' : 'rgba(120,140,175,.6)';
         for (var n2 = 0; n2 < parts.length; n2++) {
@@ -460,6 +509,6 @@
     window.addEventListener('resize', resize, { passive: true });
     resize();
     requestAnimationFrame(loop);
-    return { rebuild: rebuild, flash: function () { flash = 1; } };
+    return { rebuild: rebuild, flash: function () { strike(performance.now() / 1000); } };
   }
 })();
