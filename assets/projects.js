@@ -62,30 +62,32 @@ const projects = [
     "categories": ["ai", "py"],
     "label": "核心项目 · AI Agent",
     "description": "参照开源课程的 shopkeeper-agent 设计重写。Agent 先召回元数据，再生成、校验和执行 SQL，通过 SSE 推送每步进度。",
-    "insight": "旧版召回了「订单量」，但模型筛选把它丢掉。显式指标用元数据兜底后，4 道漏条件题全部修复。纯商品查询跳过订单指标，#28 恢复执行并答对。",
+    "insight": "#24 的 SQL 能执行，但把 43 笔订单算成了用户数。按 user_id 去重后得到 34 位用户。校验器会拦下常见的直接数订单写法，交给模型纠错。",
     "tags": ["Python", "LangGraph", "FastAPI", "SSE", "MySQL", "Qdrant", "Elasticsearch", "sqlglot", "MCP"],
     "metric": {
       "context": "同一套 40 题 · 修复后复测",
-      "value": "90%",
+      "value": "100%",
       "unit": "结果正确率"
     },
     "comparison": [
-      { "label": "修复前", "correct": 31 },
-      { "label": "修复后", "correct": 36 }
+      { "label": "上一轮", "correct": 36 },
+      { "label": "本轮", "correct": 40 }
     ],
     "source": "https://github.com/yang-cloud-0/nl2sql-shop-agent",
     "development": "feat/metric-condition-check",
-    "revision": "5673675",
-    "evidence": { "label": "逐题评测与复现", "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/tree/56736754c3ba7d06848e6e60a3e921b863e89030/eval/records/2026-12-01-metric-selection" },
+    "revision": "2b14b40",
+    "evidence": { "label": "逐题评测与复现", "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/tree/2b14b40a582962c7cd55af9c7af3136fc234728c/eval/records/2026-12-01-result-shape" },
     "review": {
       "milestones": [
         { "sha": "1b309dc", "title": "从错题加回归检查", "result": "在已生成 SQL 上回放，拦下 4 道漏条件题，31 道正确题零误报。" },
         { "sha": "c61810c", "title": "归档 40 题实测", "result": "保存 qwen-plus 生成的 SQL、标准答案、判分与环境条件。" },
         { "sha": "aac0398", "title": "诊断指标筛选", "result": "同题开关检查均只答对 31 题。追踪发现漏条件题在进入校验前就丢了订单量指标。" },
-        { "sha": "5673675", "title": "修复并复跑原 40 题", "result": "保留显式订单量、遵守用户给出的状态范围、纯商品查询跳过订单指标。原题 36/40，新增 6 题单独评测 6/6。" }
+        { "sha": "5673675", "title": "修复指标筛选", "result": "保留显式订单量、遵守用户给出的状态范围，让纯商品查询跳过订单指标。原 40 题从 31 提升到 36 题正确。" },
+        { "sha": "2b14b40", "title": "按买家去重，核对结果格式", "result": "修复剩余四题。原题 40/40，独立回归 6/6。" }
       ],
       "questions": [
-        { "question": "SQL 可执行，为何结果仍然错？", "answer": "语法正确和业务口径正确是两项验收。漏掉支付状态这类过滤条件时，SQL 仍能执行，但可能把范围外的数据算进去。浏览器可并排运行模型和标准 SQL，比较结果集。" },
+        { "question": "#24 如何区分用户数和订单数？", "answer": "华为 Mate 70 有 43 笔已支付订单，但买过它的只有 34 位独立用户。明确问购买用户时用 user_id 去重，再用同商品的订单数回归题确认订单计数仍返回 43。" },
+        { "question": "另外三题为什么 SQL 能执行还判错？", "answer": "#19 需要按性别分行，#30 只返回城市，#40 的月份需要包含年份。保留原来的结果集判分规则，通过逐题回放能看到多列、少维度和格式差异。" },
         { "question": "为什么先改指标筛选？", "answer": "校验器只检查入选指标。只开校验时，#4、#25、#29、#34 都没收到「订单量」。修复后从元数据保留显式订单量及其依赖字段，四题的首条 SQL 都带已支付条件。" },
         { "question": "#23 两次都判对，怎么证明口径修好了？", "answer": "原样例的 60 位下单用户都有已支付订单，两条 SQL 都返回 60。额外插入一位只有取消订单的用户后，旧 SQL 仍返回 60，新 SQL 和标准答案都是 61。实验在内存副本中执行。" },
         { "question": "#28 为什么从未执行变成答对？", "answer": "它只需要查商品表和标价。新版识别这是目录查询，入选指标为空，SQL 只从 dim_product 返回四个商品名称。涉及商品 GMV 或销量的问题继续走指标筛选。" }
@@ -106,11 +108,11 @@ const projects = [
       },
       {
         "label": "评测：",
-        "text": "同一份 SQLite 样例库和标准 SQL，qwen-plus 评测 31→36 题正确，39→40 题可执行。旧正确题没有变错，独立的 6 道回归题全部通过。"
+        "text": "同一份 SQLite 样例库和标准 SQL，qwen-plus 复测从 36/40 到 40/40，原正确题无退化。新增 6 道回归题独立计分，全部通过。"
       },
       {
         "label": "二次开发：",
-        "text": "订单量和别名先从元数据兜底。用户明确不限状态时优先采用其范围。商品目录问题只用目录字段，SQL 通过语法和 EXPLAIN 后继续做指标校验。"
+        "text": "从元数据保留显式指标。SQL 通过 EXPLAIN 后，继续检查指标过滤与买家计数。分组维度、排名返回列和月份格式也写入生成提示。"
       }
     ]
   },

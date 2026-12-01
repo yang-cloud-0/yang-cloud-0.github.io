@@ -388,9 +388,9 @@ ticket:{title:'工单平台 · 并发与一致性实验回放',render:function(h
 
 /* ======== NL2SQL ======== */
 nl2sql:{title:'问数 Agent · 同一套 40 题前后对照',render:function(h){
-  h.innerHTML=honest('<b>对照修复前后真实模型生成的 SQL。</b>四组均使用同一套 40 题和样例库。切换版本可查看最终 SQL、实际入选指标（新版）和执行结果。')+
+  h.innerHTML=honest('<b>对照真实模型生成的 SQL。</b>各版本使用同一套 40 题和样例库。可切换查看计数对象、结果列和查询结果。')+
     '<div class="kpis nl-runs" id="nlRuns" role="group" aria-label="选择评测轮次"></div>'+
-    '<div class="nl-filter"><label for="nlFilter">筛选题目</label><select id="nlFilter" disabled><option value="metric" selected>重点对照 6 题</option><option value="all">全部题目</option><option value="failed">本组错题</option><option value="checked">曾被指标检查拦截</option></select><span id="nlCount" aria-live="polite"></span></div>'+
+    '<div class="nl-filter"><label for="nlFilter">筛选题目</label><select id="nlFilter" disabled><option value="shape" selected>计数与结果形状 · 4 题</option><option value="metric">指标筛选对照 · 6 题</option><option value="all">全部题目</option><option value="failed">本组错题</option><option value="checked">曾被指标检查拦截</option></select><span id="nlCount" aria-live="polite"></span></div>'+
     '<div class="nl"><div class="qlist" id="ql"><p>加载评测记录…</p></div><div id="qd"></div></div>'+
     '<h4 style="margin:18px 0 6px">自己写一条 SELECT（只在你的浏览器里执行）</h4><textarea class="code" id="free" spellcheck="false">SELECT u.region AS 大区, ROUND(SUM(o.amount),2) AS GMV, COUNT(*) AS 订单数\nFROM fact_order o JOIN dim_user u ON o.user_id = u.user_id\nWHERE o.status = \'已支付\'\nGROUP BY u.region ORDER BY GMV DESC</textarea><div class="row" style="margin:8px 0"><button class="mini-btn" id="runFree">▶ 执行</button><span class="log" id="fl">表：dim_user / dim_product / fact_order</span></div><div class="tw" id="fr"></div>';
   var my=runId;
@@ -400,16 +400,17 @@ nl2sql:{title:'问数 Agent · 同一套 40 题前后对照',render:function(h){
       return r.json();
     });
   }
-  Promise.all([loadSql(),loadRecord('eval-v2'),loadRecord('eval-metric-ab-v1'),loadRecord('eval-metric-selection-v1')]).then(function(rs){
+  Promise.all([loadSql(),loadRecord('eval-v2'),loadRecord('eval-metric-ab-v1'),loadRecord('eval-metric-selection-v1'),loadRecord('eval-result-shape-v1')]).then(function(rs){
     if(my!==runId)return;
-    var db=rs[0],ev=rs[1],ab=rs[2],fixed=rs[3],ql=$('#ql',h),qd=$('#qd',h),filter=$('#nlFilter',h);
-    var labels={v2:'历史 v2',off:'修复前 · 关闭检查',on:'修复前 · 开启检查',fixed:'修复后 · 开启检查'};
+    var db=rs[0],ev=rs[1],ab=rs[2],fixed=rs[3],shape=rs[4],ql=$('#ql',h),qd=$('#qd',h),filter=$('#nlFilter',h);
+    var labels={v2:'历史 v2',off:'关闭指标检查',on:'开启指标检查',fixed:'指标筛选修复',shape:'计数与结果形状修复'};
     var groups={
       v2:new Map(ev.cases.map(function(c){return [c.id,Object.assign({executable:true},c)];})),
-      fixed:new Map(fixed.cases.map(function(c){return [c.id,c];}))
+      fixed:new Map(fixed.cases.map(function(c){return [c.id,c];})),
+      shape:new Map(shape.cases.map(function(c){return [c.id,c];}))
     };
     ['off','on'].forEach(function(key){groups[key]=new Map(ab[key].map(function(c){return [c.id,c];}));});
-    var active='fixed', selected=fixed.focus[0], runs=$('#nlRuns',h);
+    var active='shape', selected=shape.focus[0], runs=$('#nlRuns',h);
     Object.keys(labels).forEach(function(key){
       var cases=Array.from(groups[key].values());
       var count=cases.filter(function(c){return c.correct;}).length;
@@ -424,9 +425,10 @@ nl2sql:{title:'问数 Agent · 同一套 40 题前后对照',render:function(h){
     });
     function filterCases(){
       var cases=ev.cases.filter(function(c){
+        if(filter.value==='shape')return shape.focus.includes(c.id);
         if(filter.value==='metric')return fixed.focus.includes(c.id);
         if(filter.value==='failed')return !groups[active].get(c.id).correct;
-        if(filter.value==='checked')return groups.on.get(c.id).metric_blocks.length>0||groups.fixed.get(c.id).metric_blocks.length>0;
+        if(filter.value==='checked')return ['on','fixed','shape'].some(function(key){return groups[key].get(c.id).metric_blocks.length>0;});
         return true;
       });
       ql.replaceChildren();ql.scrollTop=0;
@@ -447,7 +449,7 @@ nl2sql:{title:'问数 Agent · 同一套 40 题前后对照',render:function(h){
       });
       var first=$('[data-case="'+selected+'"]',ql)||ql.firstElementChild;
       if(first){first.click();ql.scrollTop=Math.max(0,first.offsetTop-ql.clientHeight/2);}
-      else{++runId;qd.textContent='这个筛选条件下没有题目。';}
+      else{++runId;qd.textContent=filter.value==='failed'?'本组没有错题。':'这个筛选条件下没有题目。';}
     }
     filter.disabled=false;filter.onchange=filterCases;filterCases();
     $('#runFree',h).onclick=function(){

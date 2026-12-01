@@ -27,10 +27,10 @@
     },
     {
       title: '用对照实验证明改变了什么',
-      text: '问数固定题集、样例库和真实模型。修复指标筛选后答对 36/40，原来漏条件的四题全部修复。',
-      proof: '#28 恢复执行并答对。给 #23 的样例库加一位仅有取消订单的用户后，旧 SQL 返回 60，新 SQL 返回正确的 61。',
+      text: '问数固定题集、样例库和真实模型。修复计数对象与结果格式后，正确数从 36 提升到 40，原正确题全部保持。',
+      proof: '#24 同一个商品有 43 笔已支付订单和 34 位去重用户。分别执行用户数与订单数 SQL，可核对两个指标。',
       action: '查看逐题评测与条件',
-      href: 'https://github.com/yang-cloud-0/nl2sql-shop-agent/tree/56736754c3ba7d06848e6e60a3e921b863e89030/eval/records/2026-12-01-metric-selection'
+      href: 'https://github.com/yang-cloud-0/nl2sql-shop-agent/tree/2b14b40a582962c7cd55af9c7af3136fc234728c/eval/records/2026-12-01-result-shape'
     },
     {
       title: '把变更和验收放在一起',
