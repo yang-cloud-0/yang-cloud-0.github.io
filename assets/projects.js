@@ -22,6 +22,8 @@ const projects = [
     "contributions": [
       { "number": 6, "label": "按证据来源派单", "proof": "独立来源对照 · 25/26 → 26/26", "url": "https://github.com/didilili/deepsearch-agents/pull/6" },
       { "number": 7, "label": "取消任务时保留后台清理", "proof": "FastAPI ASGI · 3 项回归通过", "url": "https://github.com/didilili/deepsearch-agents/pull/7" },
+      { "number": 9, "label": "读取 Word 附件中的表格，保留段落顺序", "url": "https://github.com/didilili/deepsearch-agents/pull/9" },
+      { "number": 8, "label": "导出 PDF 时保留空列，避免数值错位", "url": "https://github.com/didilili/deepsearch-agents/pull/8" },
       { "number": 3, "label": "研究报告证据核查技能", "url": "https://github.com/didilili/deepsearch-agents/pull/3" },
       { "number": 4, "label": "PDF 导出保留来源链接", "url": "https://github.com/didilili/deepsearch-agents/pull/4" },
       { "number": 5, "label": "RAGFlow 临时会话清理", "url": "https://github.com/didilili/deepsearch-agents/pull/5" }
