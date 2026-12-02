@@ -57,16 +57,22 @@ def main() -> None:
             "id": case, "question": old["question"], "expected": old["expected"],
             "before": compact(old), "after": compact(new),
         })
+    followup_before = load(args.record_dir / "dep-before.json")
     followup = load(args.record_dir / "dep-strong-2.json")
-    if not followup["valid"] or followup["events"] != ["sales-rank", "public-notice", "batch-stock"]:
+    if followup_before["valid"] or not followup["valid"] or followup["events"] != ["sales-rank", "public-notice", "batch-stock"]:
         raise ValueError("Incomplete follow-up evidence")
     row = followup["result"]
+    old = followup_before["result"]
+    if any(old[field] != row[field] for field in ("question", "expected")):
+        raise ValueError("Question or annotation differs for the dependent follow-up")
     data = {
         "source": SOURCE + "README.md",
         "cases": cases,
         "followup": {
             "question": row["question"], "expected": row["expected"],
-            "run": compact(dict(row, extra=[], missing=[])),
+            "before": compact(dict(old, extra=[], missing=[])),
+            "after": compact(dict(row, extra=[], missing=[])),
+            "beforeSource": SOURCE + "dep-before.json",
             "source": SOURCE + "dep-strong-2.json",
         },
     }

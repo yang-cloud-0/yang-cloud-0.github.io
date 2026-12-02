@@ -274,16 +274,6 @@ h1 { font-size: clamp(56px, 7.6vw, 92px); line-height: 1; margin: 0 0 2px; lette
 .hero-caption span { font-size: 12px; color: #d2e4d7; }
 .hero-caption .hero-jump { padding: 5px 10px; border-radius: 8px; background: #101e17b0; border: 1px solid #ffffff54; white-space: nowrap; }
 .hero-art:hover .hero-jump { background: #edfaef; color: #173426 }
-.stats {
-  grid-column: 1 / -1;
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  margin: 0 0 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper);
-}
-.stat { display: grid; align-content: center; gap: 1px; padding: 13px clamp(12px, 2vw, 22px); }
-.stat + .stat { border-left: 1px solid var(--line) }
-.stat dd { margin: 0; font-size: 28px; font-weight: 780; line-height: 1.2; letter-spacing: -.02em; font-variant-numeric: tabular-nums }
-.stat dt { color: var(--ink-3); font-size: 14px; line-height: 1.3 }
-.stat small { display: block; margin-top: 2px; white-space: nowrap; font-size: 11.5px; color: var(--ink-3); opacity: .85 }
 
 section { padding: 54px 0; scroll-margin-top: 80px }
 #practice { padding-top: 34px }
@@ -319,21 +309,76 @@ h2 { margin: 0 0 10px; font-size: clamp(27px, 3.4vw, 40px); line-height: 1.22; f
 .project-card { padding: 0 }
 .project-content { padding: clamp(17px, 2.3vw, 28px); min-width: 0 }
 .project-history { font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums }
-.project-contributions {
-  margin-bottom: 14px; padding: 12px 14px;
-  border: 1px solid var(--line); border-inline-start: 4px solid var(--accent);
-  border-radius: 10px; background: var(--accent-soft);
+#project-deepsearch .project-content { container-type: inline-size }
+.route-lab { display: grid; gap: 12px; margin: 18px 0; scroll-margin-top: 92px }
+.route-stage {
+  --route-base: #102825; --route-line: #3d5c55; --route-ink: #f0fbf6;
+  --route-muted: #bfdbd2; --route-highlight: #a2edc1;
+  min-width: 0; padding: clamp(12px, 2.1vw, 21px); border-radius: 15px;
+  background: radial-gradient(ellipse at 95% 0, #204741, transparent 61%), var(--route-base);
+  color: var(--route-ink);
 }
-.project-contributions h4 { margin: 0 0 8px; color: var(--accent); font-size: 14px }
-.project-pr-links { display: flex; flex-wrap: wrap; gap: 8px 12px }
-.project-pr-links a {
-  display: inline-flex; align-items: center; gap: 7px; min-height: 40px; max-width: 100%;
-  padding: 6px 10px; border: 1px solid var(--line); border-radius: 7px;
-  background: var(--paper); color: var(--accent); font-size: 14px; font-weight: 700;
-  text-underline-offset: 3px;
+.route-stage :focus-visible { outline-color: var(--route-highlight) }
+.route-lab-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px }
+.route-lab-head h4, .route-evidence h4 { margin: 0; font-size: 17px; line-height: 1.45 }
+.route-lab-head span { color: var(--route-highlight); font: 700 12px var(--mono) }
+.route-picks { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 }
+.route-picks button, .route-lab-actions button, .route-load button {
+  min-height: 36px; padding: 5px 9px; border: 1px solid var(--route-line); border-radius: 7px;
+  background: #1a3a35; color: var(--route-ink); font: inherit; font-size: 13px; cursor: pointer;
 }
-.project-pr-links a:hover, .project-pr-links a:focus-visible { border-color: var(--accent) }
-.project-pr-links a span { font-family: var(--mono) }
+.route-picks button:hover, .route-lab-actions button:hover, .route-load button:hover { border-color: var(--route-highlight) }
+.route-picks button[aria-pressed="true"] { background: var(--route-highlight); border-color: var(--route-highlight); color: #14322a; font-weight: 750 }
+.route-prompt { padding: 9px 11px; border: 1px solid var(--route-line); border-radius: 9px; background: #142e2a }
+.route-prompt p { margin: 0; font-size: 14px; font-weight: 700 }
+.route-prompt span, .route-takeaway, .route-load { color: var(--route-muted); font-size: 13px }
+.route-traces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 9px }
+.route-trace { min-width: 0; padding: 9px; border: 1px solid var(--route-line); border-radius: 9px; background: #142f2b }
+.route-trace.after { border-color: #679481 }
+.route-trace h5 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 8px; margin: 0 0 8px; font-size: 13px }
+.route-trace h5 span { color: var(--route-muted); font: 12px var(--mono) }
+.route-trace ol { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none }
+.route-trace li {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 2px 6px;
+  min-height: 30px; margin: 0; padding: 4px 6px; border-radius: 5px; background: #23413b;
+  animation: route-dispatch .30s ease-out both; animation-delay: calc(90ms + var(--step) * 165ms);
+}
+.route-step { color: var(--route-muted); font: 11px var(--mono) }
+.route-assistant { font-size: 12px; font-weight: 700; overflow-wrap: anywhere }
+.route-assistant[data-type="db"] { color: #b4edca }
+.route-assistant[data-type="web"] { color: #b8e1fe }
+.route-assistant[data-type="kb"] { color: #e2d4ff }
+.route-trace li small { grid-column: 2; color: #ffe4b1; font-size: 11px; line-height: 1.25 }
+.route-trace li.needed small, .route-trace.after .route-handoff { color: var(--route-highlight) }
+.route-trace li.extra small, .route-missing { color: #ffc4c7 }
+.route-handoff, .route-missing { margin: 8px 0 0; font-size: 12px; overflow-wrap: anywhere }
+.route-takeaway { margin: 10px 0 }
+.route-lab-actions { display: flex; flex-wrap: wrap; gap: 6px }
+.route-lab-actions button:first-child { font-weight: 720; color: var(--route-highlight) }
+.route-evidence { display: grid; min-width: 0; align-content: start; gap: 9px }
+.route-eval, .route-prs { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-2) }
+.route-evidence h4 { font-size: 14px }
+.route-eval p { margin: 4px 0 9px; color: var(--ink-2); font-size: 12px }
+.route-eval dl { display: grid; gap: 4px; margin: 0 0 8px }
+.route-eval dl div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 6px; border-bottom: 1px solid var(--line); padding-bottom: 3px; font-size: 12px }
+.route-eval dd { margin: 0; color: var(--accent); font-weight: 800; font-variant-numeric: tabular-nums }
+.route-evidence a { color: var(--accent); text-underline-offset: 3px; font-size: 12px }
+.route-prs > a { display: grid; gap: 2px; padding: 7px 8px; margin-top: 6px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); text-decoration: none }
+.route-prs > a:hover, .route-prs > a:focus-visible { border-color: var(--accent) }
+.route-prs > a small { color: var(--ink-2); font-size: 11px }
+.route-more-prs { margin-top: 6px }
+.route-more-prs summary { padding: 4px 0; color: var(--ink-2); font-size: 12px; cursor: pointer }
+.route-more-prs a { display: block; margin: 4px 0 }
+@keyframes route-dispatch {
+  from { opacity: .33; transform: translateY(5px) }
+  to { opacity: 1; transform: translateY(0) }
+}
+@media (prefers-reduced-motion: reduce) { .route-trace li { animation: none } }
+@container (min-width: 480px) { .route-evidence { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@container (min-width: 690px) {
+  .route-lab { grid-template-columns: minmax(0, 1fr) minmax(190px, .37fr); align-items: start }
+  .route-evidence { grid-template-columns: minmax(0, 1fr) }
+}
 .project-metric {
   position: relative; overflow: hidden; z-index: 0;
   padding: 17px 20px;
@@ -453,6 +498,7 @@ h2 { margin: 0 0 10px; font-size: clamp(27px, 3.4vw, 40px); line-height: 1.22; f
 .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 322px), 1fr)); gap: 12px; margin-top: 16px }
 .skill { padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink-2); font-size: 15px; line-height: 1.72; text-wrap: pretty }
 .skill b { display: block; color: var(--ink); margin-bottom: 4px; font-size: 16px }
+.skill a { display: table; margin-top: 7px; color: var(--accent); font-size: 13px; font-weight: 700; text-underline-offset: 3px }
 .contact-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; padding: clamp(20px, 4vw, 36px); border: 1px solid var(--line); border-radius: var(--r); background: var(--accent-soft); }
 .contact-box h2 { margin-bottom: 5px; }
 .contact-box p { margin: 0; color: var(--ink-2) }
@@ -502,10 +548,6 @@ footer a { text-underline-offset: 3px }
   .intro .btns { margin-top: 11px }
   .stream-card { padding: 10px }
   .stream-card h3 { font-size: 15px }
-  .stat { display: block; padding: 8px 5px; text-align: center }
-  .stat dd { font-size: 23px }
-  .stat dt { font-size: 12px }
-  .stat small { display: block; white-space: normal; font-size: 10px }
   section { padding: 31px 0; }
   #practice { padding-top: 24px }
   #lightrope { scroll-margin-top: 105px }
@@ -565,7 +607,7 @@ dialog:is(#demo,#practice-dialog)::backdrop{background:rgba(12,20,17,.65);backdr
 .route-question small { display: block; font-weight: 500; color: var(--ink-2); margin: 3px 0 8px }
 .route-lanes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px }
 .route-lane { min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 10px; background: var(--paper-2) }
-.route-lane:has(+ .route-outcome), .route-outcome { grid-column: 1 / -1 }
+.route-outcome { grid-column: 1 / -1 }
 .route-lane h4, .route-lane p { margin: 0 0 7px }
 .route-lane ol { display: grid; gap: 6px; margin: 0; padding-left: 23px }
 .route-call { padding: 5px 7px; border-left: 2px solid var(--line); overflow-wrap: anywhere }
@@ -767,7 +809,6 @@ main section > .wrap > h2::after, main .section-head h2::after { content: ""; po
 .project-card, .practice-card, .card { transition: transform .3s, box-shadow .3s, border-color .3s }
 .project-card:hover { border-color: color-mix(in srgb, var(--accent) 32%, var(--line)) }
 .practice-card:hover { transform: translateY(-3px); box-shadow: 0 22px 50px rgba(20, 40, 60, .14) }
-.stats dd { background: linear-gradient(92deg, var(--c1), var(--c2), var(--c3)); -webkit-background-clip: text; background-clip: text; color: transparent }
 
 /* 滚动显现 */
 .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease }

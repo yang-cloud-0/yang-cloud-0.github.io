@@ -24,7 +24,7 @@
   setInterval(function(){if(root.dataset.timeLock)return;var s=slot();if(root.dataset.time!==s)root.dataset.time=s;},60000);
 })();
 </script>
-<link rel="stylesheet" href="assets/style.css?v=68">
+<link rel="stylesheet" href="assets/style.css?v=69">
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
@@ -57,12 +57,12 @@
       <h1>郭朝阳</h1>
       <p class="h1sub">AI Agent 开发实习 <span>/</span> AI 全栈</p>
       <p class="availability"><strong>寻找实习</strong><span>一周内到岗 · 每周 5 天 · 可实习 6 个月以上</span></p>
-      <p class="intro-stack">LangGraph · RAG · Function Calling · FastAPI · Claude Code / Codex</p>
-      <p class="intro-summary">用 Claude Code 和 Codex 协作开发 Agent 应用。问数可以逐题复算 SQL，深度研搜可以回放真实模型的助手派单。两项都公开测试条件与逐题记录。</p>
+      <p class="intro-stack">Python · LangGraph · FastAPI · Spring Boot / Vue 3</p>
+      <p class="intro-summary">用 Claude Code 和 Codex 协作开发 Agent 应用。我把需求拆成可验收的用例，再用逐题结果定位问题。问数演示可复算 SQL，深度研搜演示可回放助手派单。</p>
       <div class="btns">
         <a class="btn primary" href="#query-lab">试运行问数 <span aria-hidden="true">↗</span></a>
-        <a class="btn" href="#projects">核心项目与实测</a>
-        <a class="btn plain" href="mailto:13013806823@163.com">邮件联系</a>
+        <a class="btn" href="#route-lab">试播助手派单</a>
+        <a class="btn plain" href="#projects">全部核心项目</a>
       </div>
     </div>
     <div class="query-lab" id="query-lab" aria-labelledby="lab-title">
@@ -119,7 +119,7 @@
             <div class="scene-row" data-scene-step="0.57"><code>回归</code><span>按公告批次号回查库存</span></div>
           </div>
           <p class="stream-line"><span class="stream-copy">对照归档派单，看 AI 选了哪些助手、传了什么参数，以及什么时候需要续查。</span></p>
-          <button type="button" class="stream-action" data-demo="deepsearch">打开派单对照</button>
+          <a class="stream-action" href="#route-lab">试播助手派单 <span aria-hidden="true">↗</span></a>
         </article>
         <article class="stream-card ticket-card">
           <span class="stream-label">其他 · Java 后端</span>
@@ -214,13 +214,61 @@
           <div class="card-top"><span class="cat" :class="project.category">{{ project.label }}</span><a class="project-history" :href="project.commitHistory || project.source + '/commits' + (project.development ? '/' + project.development : '')" target="_blank" rel="noopener">提交历史</a></div>
           <h3>{{ project.title }}</h3>
           <p class="one">{{ project.description }}</p>
-          <div v-if="project.contributions?.length" class="project-contributions">
-            <h4>上游 Pull Request</h4>
-            <div class="project-pr-links">
-              <a v-for="contribution in project.contributions" :key="contribution.url" :href="contribution.url" target="_blank" rel="noopener">
-                <span>#{{ contribution.number }}</span>{{ contribution.label }}
-              </a>
-            </div>
+          <div v-if="project.id === 'deepsearch'" id="route-lab" class="route-lab">
+            <section class="route-stage" aria-labelledby="route-lab-title">
+              <div class="route-lab-head"><h4 id="route-lab-title">助手派单回放</h4><span>qwen-max 实测</span></div>
+              <div class="route-picks" role="group" aria-label="切换派单示例">
+                <button v-for="example in routeExamples" :key="example.id" type="button" :aria-pressed="routeId === example.id" @click="selectRoute(example.id)">{{ example.label }}</button>
+              </div>
+              <template v-if="routeCase">
+                <div class="route-prompt" aria-live="polite">
+                  <p>{{ routeCase.question }}</p>
+                  <span>{{ routeId === 'followup' ? '夹具验证' : '标注来源' }} · {{ routeCase.expected.join('、') }}</span>
+                </div>
+                <div :key="playback" class="route-traces" aria-label="两版派单顺序">
+                  <div v-for="run in routeRuns" :key="run.phase" class="route-trace" :class="run.phase">
+                    <h5>{{ run.label }} <span>{{ run.calls.length }} 次派单</span></h5>
+                    <ol>
+                      <li v-for="call in run.calls" :key="call.index" :class="call.tone" :style="{'--step': call.index}" :title="call.description">
+                        <span class="route-step">{{ call.index + 1 }}</span>
+                        <span class="route-assistant" :data-type="call.type">{{ call.assistant }}</span>
+                        <small v-if="call.flag">{{ call.flag }}</small>
+                      </li>
+                    </ol>
+                    <p v-if="run.missing.length" class="route-missing">漏派 {{ run.missing.join('、') }}</p>
+                    <p v-if="routeId === 'followup'" class="route-handoff">{{ run.phase === 'before' ? '未传实际批次号 · 未查到库存' : '传入 BATCH-D4S-71 · 查到 42 盒' }}</p>
+                  </div>
+                </div>
+                <p class="route-takeaway" aria-live="polite">{{ routeExample.takeaway }}</p>
+                <div class="route-lab-actions">
+                  <button type="button" @click="replayRoute">重播派单</button>
+                  <button type="button" data-demo="deepsearch" :data-route-case="routeId">看任务描述与全部 26 题 <span aria-hidden="true">↗</span></button>
+                </div>
+              </template>
+              <p v-else-if="routeError" class="route-load" role="status">暂时无法加载派单记录。<button type="button" @click="loadRoutes">重试</button></p>
+              <p v-else class="route-load" role="status">正在加载派单记录…</p>
+            </section>
+            <aside class="route-evidence" aria-labelledby="route-evidence-title">
+              <div class="route-eval">
+                <h4 id="route-evidence-title">真实模型评测</h4>
+                <p>在 fork 上用 qwen-max 对照同一套 26 题，检索工具使用固定夹具。</p>
+                <dl v-if="routeStats.length">
+                  <div v-for="metric in routeStats" :key="metric.label"><dt>{{ metric.label }}</dt><dd>{{ metric.value }}</dd></div>
+                </dl>
+                <a :href="project.evidence.url" target="_blank" rel="noopener">测试条件与逐题原始记录 <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="route-prs">
+                <h4>上游 Pull Request</h4>
+                <a v-for="contribution in project.contributions.slice(0, 2)" :key="contribution.url" :href="contribution.url" target="_blank" rel="noopener">
+                  <strong><span>#{{ contribution.number }}</span> {{ contribution.label }} <span aria-hidden="true">↗</span></strong>
+                  <small>{{ contribution.proof }}</small>
+                </a>
+                <details class="route-more-prs">
+                  <summary>更多上游 PR</summary>
+                  <a v-for="contribution in project.contributions.slice(2)" :key="contribution.url" :href="contribution.url" target="_blank" rel="noopener">#{{ contribution.number }} {{ contribution.label }}</a>
+                </details>
+              </div>
+            </aside>
           </div>
           <p v-if="project.insight" class="insight"><b>工程判断</b>{{ project.insight }}</p>
           <div v-if="project.holdout" class="project-holdout">
@@ -235,10 +283,10 @@
             <span v-for="tag in project.tags.slice(0, 4)" :key="tag" class="tag">{{ tag }}</span>
           </div>
           <div class="card-actions">
-            <button type="button" class="btn demo" :data-demo="project.id">{{ project.id === 'deepsearch' ? '派单对照回放' : project.id === 'nl2sql' ? '逐题对照回放' : '交互演示' }}</button>
+            <button v-if="project.id !== 'deepsearch'" type="button" class="btn demo" :data-demo="project.id">{{ project.id === 'nl2sql' ? '逐题对照回放' : '交互演示' }}</button>
             <a class="btn" :href="project.source" target="_blank" rel="noopener">源码</a>
             <a v-if="project.development" class="btn" :href="project.source + '/tree/' + project.development" target="_blank" rel="noopener">开发分支</a>
-            <a v-if="project.evidence" class="btn" :href="project.evidence.url" target="_blank" rel="noopener">{{ project.evidence.label }}</a>
+            <a v-if="project.evidence && project.id !== 'deepsearch'" class="btn" :href="project.evidence.url" target="_blank" rel="noopener">{{ project.evidence.label }}</a>
           </div>
           <details v-if="project.review" class="project-details project-review">
             <summary>迭代与面试追问</summary>
@@ -376,7 +424,7 @@
 
 <section id="games"><div class="wrap">
   <h2>游戏作品</h2>
-  <p class="sub">从玩法构思到发布的 AI 协作案例。我拆解玩法需求，借助 AI 实现功能，通过试玩和测试验收版本并发布。</p>
+  <p class="sub">我把玩法拆成可试玩的版本，借助 AI 实现，再根据试玩结果调整。两款游戏都可以在线体验。</p>
 
   <article class="card featured" id="lightrope" tabindex="-1">
     <div class="game">
@@ -453,10 +501,10 @@
   <div class="edu"><div><b>江苏大学京江学院</b> · 软件工程 · 本科</div><span>2019.09 – 2023.06</span></div>
   <div class="chips"><span class="chip">软件设计师（中级）</span><span class="chip">CET-6</span></div>
   <div class="skills skills-4">
-    <div class="skill"><b>Agent 与大模型应用</b>LangGraph（条件边、并行召回、checkpointer、interrupt）；Function Calling 工具循环；RAG 元数据召回；MCP Server；OpenAI / Anthropic 流式协议；评测集设计与错因分析。</div>
-    <div class="skill"><b>AI 协作开发</b>用 Claude Code 和 Codex 实现任务，以用例、评测和提交记录核对结果与改动范围。</div>
-    <div class="skill"><b>Python 与后端</b>FastAPI、SSE、Pydantic、pytest；MySQL；项目中用过 Spring Boot、Redis、RabbitMQ（见工单平台）。</div>
-    <div class="skill"><b>排障与部署</b>遇到问题先复现，再定位原因、记录处理过程。用 Git 管理变更，使用 Docker Compose 和 Nginx 部署服务。</div>
+    <div class="skill"><b>Agent 与数据检索</b>用 LangGraph 编排多轮流程，先召回字段、指标和维度值，再生成及校验 SQL。<a href="#project-nl2sql">问数流程与错题记录 <span aria-hidden="true">↗</span></a></div>
+    <div class="skill"><b>AI 协作与评测</b>用 Claude Code 和 Codex 协作实现，固定题集和验收条件，逐题比较派单变化。<a href="#route-lab">路由评测与上游 PR <span aria-hidden="true">↗</span></a></div>
+    <div class="skill"><b>Python 与 Java 后端</b>用过 FastAPI、SSE 和 pytest，做过 Spring Boot 与 MySQL 业务接口，并用并发用例验证工单幂等和抢单。<a href="#project-ticket">工单并发验证 <span aria-hidden="true">↗</span></a></div>
+    <div class="skill"><b>前端与交付</b>练习过 Vue 3、Pinia 和 Axios，用 Git 留存变更和验证记录。<a href="#practice">查看前后端练习与源码 <span aria-hidden="true">↗</span></a></div>
   </div>
 </div></section>
 
@@ -480,12 +528,6 @@
 </div></section>
 
 <section id="contact"><div class="wrap">
-  <dl class="stats" aria-label="作品统计">
-    <div class="stat"><dd>7</dd><dt>交互演示</dt></div>
-    <div class="stat"><dd>2</dd><dt>可玩游戏</dt></div>
-    <div class="stat"><dd>6</dd><dt>核心项目仓库</dt></div>
-    <div class="stat"><dd>3</dd><dt>技术方向 <small>AI Agent · 全栈 · 游戏</small></dt></div>
-  </dl>
   <div class="contact-box">
     <div><h2>联系</h2><p>AI Agent 开发实习 · AI 全栈开发实习</p></div>
     <div class="btns">
@@ -522,12 +564,12 @@
   <div class="dbody" id="demoBody"></div>
 </dialog>
 <script src="assets/vendor/vue.global.prod.js" defer></script>
-<script src="assets/projects.js?v=57" defer></script>
+<script src="assets/projects.js?v=58" defer></script>
 <script src="assets/practice.js?v=5" defer></script>
 <script src="assets/bg.js?v=52" defer></script>
-<script src="assets/edge.js?v=53" defer></script>
+<script src="assets/edge.js?v=54" defer></script>
 <script src="assets/ambient.js?v=46" defer></script>
-<script src="assets/app.js?v=51" defer></script>
+<script src="assets/app.js?v=52" defer></script>
 <script src="assets/activity.js?v=6" defer></script>
 <script src="assets/honors.js?v=6" defer></script>
 </body>

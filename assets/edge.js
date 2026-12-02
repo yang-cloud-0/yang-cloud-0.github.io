@@ -1,4 +1,4 @@
-/* AI 能力区：流式输出、流程节点、关键词跑马灯；另含实机录屏播放、数字滚动与滚动显现 */
+/* AI 协作案例、实机录屏和滚动显现 */
 (function () {
   'use strict';
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -23,21 +23,21 @@
       title: '先看任务传了什么参数',
       text: '两个任务可能指向同一个助手。重复问厂家与规格是一类问题，拿到公告批次号后回查库存则需要下一次派单。',
       proof: '26 题对照里追加派单 7 → 4，覆盖保持 26/26。回放可切换到依赖续查，查看批次号如何传入。',
-      action: '比较真实派单', demo: 'deepsearch'
+      action: '比较真实派单', href: '#route-lab'
     },
     {
       title: '用对照实验证明改变了什么',
-      text: '问数固定题集、样例库和真实模型。修复计数对象与结果格式后，正确数从 36 提升到 40，原正确题全部保持。',
-      proof: '#24 同一个商品有 43 笔已支付订单和 34 位去重用户。分别执行用户数与订单数 SQL，可核对两个指标。',
+      text: '多轮问数里，“苹果的呢”应替换品牌并保留手机品类。比对召回与筛选记录，定位到品类值没被召回、字段随后又被剪掉。',
+      proof: '修复后独立题集从 18/20 到 20/20。原 40 题本轮 39/40，新增错误是退款率输出单位。',
       action: '查看逐题评测与条件',
-      href: 'https://github.com/yang-cloud-0/nl2sql-shop-agent/tree/2b14b40a582962c7cd55af9c7af3136fc234728c/eval/records/2026-12-01-result-shape'
+      href: 'https://github.com/yang-cloud-0/nl2sql-shop-agent/tree/dceb045c1b031b83b772143bc18626b349fb66da/eval/records/2026-12-02-product-scope'
     },
     {
       title: '把变更和验收放在一起',
-      text: '近期提交集中在实现、评测归档和展示更新。面试沟通可从一个失败样例、一处修改、一次复测讲起。',
-      proof: 'RAGFlow 会话清理 PR 集中处理 HTTP 错误、流关闭和临时会话回收，附上正常和中断两种场景的验证。',
+      text: '深度研搜的取消接口会等待后台退出。旧写法等待到期会二次取消任务，可能打断清理。修复限制 HTTP 等待时间，并让后台清理继续。',
+      proof: '用 FastAPI ASGI 接口回归超时、重复取消和立即结束等场景，3 项测试通过。',
       action: '查看上游变更与验证',
-      href: 'https://github.com/didilili/deepsearch-agents/pull/5'
+      href: 'https://github.com/didilili/deepsearch-agents/pull/7'
     }
   ];
 
@@ -57,7 +57,8 @@
     var content = node('div', 'edge-case', '');
     var action = node(item.href ? 'a' : 'button', 'edge-cta', item.action + ' →');
     if (item.href) {
-      action.href = item.href; action.target = '_blank'; action.rel = 'noopener';
+      action.href = item.href;
+      if (!item.href.startsWith('#')) { action.target = '_blank'; action.rel = 'noopener'; }
     } else {
       action.type = 'button'; action.dataset.demo = item.demo;
     }
@@ -100,28 +101,9 @@
     }, { passive: false });
   });
 
-  /* 统计数字滚动 */
-  if (!reduce && hasIO) {
-    var countOb = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        countOb.unobserve(e.target);
-        var end = parseInt(e.target.textContent, 10);
-        if (!end) return;
-        var t0 = performance.now();
-        (function f(now) {
-          var k = Math.min(1, (now - t0) / 900);
-          e.target.textContent = String(Math.round(end * (1 - Math.pow(1 - k, 3))));
-          if (k < 1) requestAnimationFrame(f);
-        })(t0);
-      });
-    }, { threshold: 0.6 });
-    $$('.stats dd').forEach(function (d) { countOb.observe(d); });
-  }
-
   /* 滚动显现 */
   if (!reduce && hasIO) {
-    var els = $$('main section .section-head, .edge-head, .edge-grid, .practice-card, .project-card, .game, .edu, .skill, .stat, .contact-box');
+    var els = $$('main section .section-head, .edge-head, .edge-grid, .practice-card, .project-card, .game, .edu, .skill, .contact-box');
     els.forEach(function (el) { el.classList.add('rv'); });
     var ob = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ob.unobserve(e.target); } });

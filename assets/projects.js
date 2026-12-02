@@ -20,8 +20,8 @@ const projects = [
     "development": "feat/guardrails-eval",
     "commitHistory": "https://github.com/yang-cloud-0/deepsearch-agents/compare/main...feat/guardrails-eval",
     "contributions": [
-      { "number": 6, "label": "按证据来源派单", "url": "https://github.com/didilili/deepsearch-agents/pull/6" },
-      { "number": 7, "label": "取消任务时保留后台清理", "url": "https://github.com/didilili/deepsearch-agents/pull/7" },
+      { "number": 6, "label": "按证据来源派单", "proof": "独立来源对照 · 25/26 → 26/26", "url": "https://github.com/didilili/deepsearch-agents/pull/6" },
+      { "number": 7, "label": "取消任务时保留后台清理", "proof": "FastAPI ASGI · 3 项回归通过", "url": "https://github.com/didilili/deepsearch-agents/pull/7" },
       { "number": 3, "label": "研究报告证据核查技能", "url": "https://github.com/didilili/deepsearch-agents/pull/3" },
       { "number": 4, "label": "PDF 导出保留来源链接", "url": "https://github.com/didilili/deepsearch-agents/pull/4" },
       { "number": 5, "label": "RAGFlow 临时会话清理", "url": "https://github.com/didilili/deepsearch-agents/pull/5" }
@@ -35,7 +35,7 @@ const projects = [
         { "sha": "841bbc7", "title": "核对冗余与必要续查", "result": "追加派单 7 → 4，两版都覆盖 26/26。用夹具另验需要带上批次号的续查。" }
       ],
       "questions": [
-        { "question": "覆盖 26/26，为什么精确命中是 25/26？", "answer": "覆盖只要求所有标注来源都被调用。精确命中要求来源集合完全相等。新版在 edge1 既调用了标注内的数据库，又多派了网络搜索。" },
+        { "question": "覆盖 26/26，为什么精确命中是 25/26？", "answer": "覆盖只要求所有标注来源都被调用。精确命中要求来源集合完全相等。对照版在 edge6 多派通用助手，新版在 edge1 多派网络搜索，两版各有一题多派。" },
         { "question": "同一个助手调用两次一定是重复工作吗？", "answer": "要看第二次是否有新的必要条件。例如先从公告取得召回批次号，再按该批次回查库存，后一次数据库调用有用途。回放中可以看到传入的具体批次号。" },
         { "question": "为什么续查改动没单独提交上游？", "answer": "在 fork 上覆盖符合预期。单独套到上游主分支后，8 题有 1 题漏派数据库，因此先留在 fork。待评审的 PR #6 提交的是来源优先级规则。" }
       ]
@@ -257,13 +257,93 @@ const filters = [
   { id: 'py', label: 'Python' },
 ];
 
+const routeExamples = [
+  { id: 'db2', label: '合并同类查询', takeaway: '三次数据库派单合成一次，首次一并说明需要的返回字段。' },
+  { id: 'mix4', label: '保留多来源', takeaway: '内部研报、公开资料和库存都在题目要求里，两版均派给三类助手。' },
+  { id: 'mix3', label: '仍有重复', takeaway: '新版把相同任务描述再次发给知识库助手。这次实测仍有重复派单。' },
+  { id: 'edge1', label: '仍有多派', takeaway: '两版都查了数据库。新版额外派了网络搜索，这题的标注仅要求数据库。' },
+  { id: 'followup', label: '按批次续查', takeaway: '两版都派了三次。优化版把实际药名和公告批次号交给后续助手，拿到了夹具库存 42 盒。' },
+];
+
+const assistantTypes = {
+  '数据库查询助手': 'db',
+  '网络搜索助手': 'web',
+  'RAGFlow助手': 'kb',
+};
+
 Vue.createApp({
   data() {
-    return { projects, filters, active: 'all' };
+    return {
+      projects, filters, active: 'all', routeExamples,
+      archive: null, routeError: false, routeId: routeExamples[0].id, playback: 0,
+    };
+  },
+  computed: {
+    routeExample() {
+      return routeExamples.find(example => example.id === this.routeId);
+    },
+    routeCase() {
+      if (!this.archive) return null;
+      return this.routeId === 'followup' ? this.archive.followup : this.archive.cases.find(row => row.id === this.routeId);
+    },
+    routeRuns() {
+      if (!this.routeCase) return [];
+      return ['before', 'after'].map((phase, side) => {
+        const run = this.routeCase[phase];
+        const seen = new Set();
+        const calls = run.calls.map(([assistant, description], index) => {
+          const repeat = seen.has(assistant);
+          seen.add(assistant);
+          const necessary = this.routeId === 'followup' && side === 1 && repeat;
+          const extra = run.extra.includes(assistant);
+          const flag = extra ? '多派' : necessary ? '按批次续查' : repeat ? '追加调用' : '';
+          return { assistant, description, type: assistantTypes[assistant] || 'other', flag, tone: extra ? 'extra' : necessary ? 'needed' : repeat ? 'repeat' : '', index };
+        });
+        return { phase, label: side === 0 ? '优化前' : '优化后', calls, missing: run.missing };
+      });
+    },
+    routeStats() {
+      if (!this.archive) return [];
+      const { cases } = this.archive;
+      const perRun = ['before', 'after'].map(phase => ({
+        repeats: cases.reduce((total, row) => total + row[phase].repeats, 0),
+        coverage: cases.filter(row => !row[phase].missing.length).length,
+        exact: cases.filter(row => !row[phase].missing.length && !row[phase].extra.length).length,
+      }));
+      return [
+        { label: '同助手追加', value: perRun.map(run => run.repeats).join(' → ') + ' 次' },
+      { label: '覆盖标注来源', value: this.compareRouteScore(perRun, 'coverage', cases.length) },
+      { label: '精确命中', value: this.compareRouteScore(perRun, 'exact', cases.length) },
+      ];
+    },
+  },
+  mounted() {
+    this.loadRoutes();
   },
   methods: {
     matches(project) {
       return this.active === 'all' || project.categories.includes(this.active);
+    },
+    compareRouteScore(runs, key, total) {
+      const [before, after] = runs.map(run => run[key] + '/' + total);
+      return before === after ? before + '（两版）' : before + ' → ' + after;
+    },
+    async loadRoutes() {
+      this.routeError = false;
+      try {
+        const response = await fetch('demo/deepsearch-replay.json?v=2');
+        if (!response.ok) throw new Error('Route archive unavailable');
+        this.archive = await response.json();
+      } catch {
+        this.routeError = true;
+      }
+    },
+    replayRoute() {
+      this.playback++;
+    },
+    selectRoute(id) {
+      this.routeId = id;
+      this.replayRoute();
     },
   },
 }).mount('#project-showcase');

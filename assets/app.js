@@ -212,11 +212,11 @@ dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
 dlg.addEventListener('close',function(){runId++;});
 document.addEventListener('click',function(e){
   var button=e.target.closest('[data-demo]');
-  if(button)openDemo(button.dataset.demo);
+  if(button)openDemo(button.dataset.demo,button.dataset.routeCase);
 });
-function openDemo(name){
+function openDemo(name,routeCase){
   runId++;dBody.innerHTML='';
-  var d=DEMOS[name];dTitle.textContent=d.title;d.render(dBody);
+  var d=DEMOS[name];dTitle.textContent=d.title;d.render(dBody,routeCase);
   if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
   dBody.scrollTop=0;
 }
@@ -230,12 +230,12 @@ function honest(html){return '<div class="honest">'+html+'</div>';}
 var TK='backend/src/test/java/com/example/ticket/';
 var DEMOS={
 /* ======== DeepSearch ======== */
-deepsearch:{title:'深度研搜 · 26 题派单对照回放',render:function(h){
+deepsearch:{title:'深度研搜 · 26 题派单对照回放',render:function(h,initialCase){
   h.innerHTML=honest('回放 qwen-max 的已归档派单，检索工具使用测试桩。选题可比较两版的助手、任务描述和漏派情况。')+
     '<div class="route-summary"></div><div class="route-controls"><label>选择题目 <select class="route-choice"></select></label><label class="route-filter"><input type="checkbox"> 聚焦派单差异</label><button type="button" class="mini-btn route-play">播放派单</button></div>'+
     '<div class="route-question"></div><div class="route-lanes"></div><div class="route-source"></div>';
   var opening=runId;
-  fetch('demo/deepsearch-replay.json?v=1').then(function(response){
+  fetch('demo/deepsearch-replay.json?v=2').then(function(response){
     if(!response.ok)throw new Error('无法读取评测记录');
     return response.json();
   }).then(function(data){
@@ -253,14 +253,13 @@ deepsearch:{title:'深度研搜 · 26 题派单对照回放',render:function(h){
       var item=el('option',{value:value});item.textContent=label;choice.appendChild(item);
     }
     function rebuildChoices(){
-      var selected=choice.value;choice.replaceChildren();
+      var selected=choice.value||initialCase||'db2';choice.replaceChildren();
       data.cases.filter(function(c){
         return !filter.checked || c.before.repeats!==c.after.repeats ||
           c.before.extra.join()!==c.after.extra.join() || c.before.missing.join()!==c.after.missing.join();
       }).forEach(function(c){option(c.id,c.id+' · '+c.question);});
       option('followup','续查 · 从销量到召回批次再到库存');
       if(Array.from(choice.options).some(function(o){return o.value===selected;}))choice.value=selected;
-      else if(!selected)choice.value='db2';
       render();
     }
     function lane(label,result){
@@ -286,15 +285,20 @@ deepsearch:{title:'深度研搜 · 26 题派单对照回放',render:function(h){
       question.textContent=row.question;
       var expected=el('small');expected.textContent='所需来源 '+row.expected.join('、');question.appendChild(expected);
       if(followup){
-        lane('依赖续查 · 夹具验证',row.run);
+        lane('优化前 · 未查到库存',row.before);
+        lane('优化后 · 查到夹具库存',row.after);
         var result=el('p',{class:'route-outcome'});
-        result.textContent='按公布的批次号返回夹具库存 42 盒。这里最后一次查库存需要前一步的批次号。';
+        result.textContent='两版都派了三次。旧版引用“上一步”的药名，并假设批次号。新版传入实际药名 LAB-MED-K17 和公告批次号 BATCH-D4S-71，返回夹具库存 42 盒。';
         lanes.appendChild(result);
       }else{
         lane('对照版',row.before);lane('续查优化版',row.after);
       }
       var link=el('a',{href:followup?row.source:data.source,target:'_blank',rel:'noopener'});
-      link.textContent=followup?'查看这次续查原始记录':'查看测试条件和原始记录';source.replaceChildren(link);
+      link.textContent=followup?'优化后原始记录':'查看测试条件和原始记录';source.replaceChildren(link);
+      if(followup){
+        var oldLink=el('a',{href:row.beforeSource,target:'_blank',rel:'noopener'});
+        oldLink.textContent='优化前原始记录';source.prepend(oldLink,' · ');
+      }
     }
     play.onclick=async function(){
       var playing=++runId, groups=$$('.route-lane ol',lanes).map(function(node){return Array.from(node.children);});
