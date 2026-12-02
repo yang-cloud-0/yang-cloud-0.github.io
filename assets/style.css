@@ -756,6 +756,10 @@ main section > .wrap > h2::after, main .section-head h2::after { content: ""; po
   box-shadow: 0 20px 46px #10262e24;
 }
 .edge-case { animation: evidence-in .32s ease-out both }
+.edge-stream-text { display: grid }
+.edge-stream-text > span { grid-area: 1 / 1 }
+.edge-stream-text.typing .edge-stream-source { opacity: 0 }
+.edge-stream-output::after { content: ""; display: inline-block; width: .52em; height: 1em; margin-left: 2px; vertical-align: -.12em; background: #86e5bd }
 @keyframes evidence-in { from { opacity: 0; transform: translateY(7px) } to { opacity: 1; transform: none } }
 .edge-case h3 { margin: 0 0 10px; font-size: clamp(21px, 3vw, 29px); letter-spacing: -.02em; color: inherit }
 .edge-case p { margin: 0; font-size: 15px; line-height: 1.75; color: var(--term-ink) }

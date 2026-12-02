@@ -42,6 +42,7 @@
   ];
 
   var evidence = $('#edge-stream'), flow = $$('#edge-flow button');
+  var streamTimer, selected = 0;
   function node(tag, className, text) {
     var el = document.createElement(tag);
     if (className) el.className = className;
@@ -49,6 +50,8 @@
     return el;
   }
   function showCase(index) {
+    clearInterval(streamTimer);
+    selected = index;
     var item = items[index];
     flow.forEach(function (b, i) {
       b.classList.toggle('on', i === index);
@@ -62,12 +65,37 @@
     } else {
       action.type = 'button'; action.dataset.demo = item.demo;
     }
-    content.append(node('h3', null, item.title), node('p', null, item.text), node('p', 'edge-proof', item.proof), action);
+    var paragraph = node('p', 'edge-stream-text', '');
+    var source = node('span', 'edge-stream-source', item.text);
+    paragraph.append(source);
+    content.append(node('h3', null, item.title), paragraph, node('p', 'edge-proof', item.proof), action);
     evidence.replaceChildren(content);
+    if (!reduce && evidence.getBoundingClientRect().top < innerHeight) {
+      var output = node('span', 'edge-stream-output', '');
+      output.setAttribute('aria-hidden', 'true');
+      paragraph.append(output);
+      paragraph.classList.add('typing');
+      var cursor = 0;
+      streamTimer = setInterval(function () {
+        cursor += 2;
+        output.textContent = item.text.slice(0, cursor);
+        if (cursor >= item.text.length) {
+          clearInterval(streamTimer);
+          paragraph.classList.remove('typing');
+          output.remove();
+        }
+      }, 35);
+    }
   }
   if (evidence) {
     flow.forEach(function (b) { b.addEventListener('click', function () { showCase(+b.dataset.step); }); });
     showCase(0);
+    if (!reduce && hasIO && evidence.getBoundingClientRect().top >= innerHeight) {
+      var firstView = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { firstView.disconnect(); showCase(selected); }
+      });
+      firstView.observe(evidence);
+    }
   }
 
   /* 实机录屏：进入视口自动静音播放，按钮切换播放 / 暂停 */
