@@ -65,22 +65,22 @@ const projects = [
     "insight": "#24 的 SQL 能执行，但把 43 笔订单算成了用户数。按 user_id 去重后得到 34 位用户。校验器会拦下常见的直接数订单写法，交给模型纠错。",
     "tags": ["Python", "LangGraph", "FastAPI", "SSE", "MySQL", "Qdrant", "Elasticsearch", "sqlglot", "MCP"],
     "metric": {
-      "context": "同一套 40 题 · 修复后复测",
-      "value": "100%",
+      "context": "原 40 题 · 12 月 2 日复跑",
+      "value": "97.5%",
       "unit": "结果正确率"
     },
     "comparison": [
-      { "label": "上一轮", "correct": 36 },
-      { "label": "本轮", "correct": 40 }
+      { "label": "上一轮", "correct": 40 },
+      { "label": "本轮", "correct": 39 }
     ],
     "source": "https://github.com/yang-cloud-0/nl2sql-shop-agent",
     "development": "feat/metric-condition-check",
-    "revision": "88c3b01",
-    "evidence": { "label": "逐题评测与复现", "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/tree/2b14b40a582962c7cd55af9c7af3136fc234728c/eval/records/2026-12-01-result-shape" },
+    "revision": "dceb045",
+    "evidence": { "label": "原 40 题最新记录", "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/blob/dceb045c1b031b83b772143bc18626b349fb66da/eval/records/2026-12-02-product-scope/after-original-40.json" },
     "holdout": {
-      "score": "18/20",
-      "summary": "混合计数 4/4 · 跨月 4/4 · 多轮 10/12。两道错题均漏了手机品类。",
-      "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/tree/88c3b01aefdf64a1b9f4c3060863a0c001e3be2d/eval/records/2026-12-01-holdout-20"
+      "score": "18/20 → 20/20",
+      "summary": "#312–#314 均保留手机品类，新增跨品类回归 6/6。原 40 题本轮 39/40，#13 因退款率输出单位不同判错。",
+      "url": "https://github.com/yang-cloud-0/nl2sql-shop-agent/tree/dceb045c1b031b83b772143bc18626b349fb66da/eval/records/2026-12-02-product-scope"
     },
     "review": {
       "milestones": [
@@ -89,9 +89,11 @@ const projects = [
         { "sha": "aac0398", "title": "诊断指标筛选", "result": "同题开关检查均只答对 31 题。追踪发现漏条件题在进入校验前就丢了订单量指标。" },
         { "sha": "5673675", "title": "修复指标筛选", "result": "保留显式订单量、遵守用户给出的状态范围，让纯商品查询跳过订单指标。原 40 题从 31 提升到 36 题正确。" },
         { "sha": "2b14b40", "title": "按买家去重，核对结果格式", "result": "修复剩余四题。原题 40/40，独立回归 6/6。" },
-        { "sha": "88c3b01", "title": "用未参与调规则的题集复测", "result": "固定 20 题，按列顺序验收。4 组多轮题保留会话上下文，结果 18/20。" }
+        { "sha": "88c3b01", "title": "独立 20 题评测", "result": "固定题集和判分后实测 18/20，两道错题漏了商品品类。" },
+        { "sha": "dceb045", "title": "追踪和修复品类丢失", "result": "旧版未召回手机值，筛选时又裁掉品类字段。修复后 20 题全部答对。" }
       ],
       "questions": [
+        { "question": "追问保留了‘手机’，为什么 SQL 仍漏筛？", "answer": "旧版只召回品牌和一个商品名，品类字段合并时没有示例值，随后被剪掉。修复先从索引确认对应品类，保留列与取值，最后校验品牌和品类是否同时生效。" },
         { "question": "#24 如何区分用户数和订单数？", "answer": "华为 Mate 70 有 43 笔已支付订单，但买过它的只有 34 位独立用户。明确问购买用户时用 user_id 去重，再用同商品的订单数回归题确认订单计数仍返回 43。" },
         { "question": "另外三题为什么 SQL 能执行还判错？", "answer": "#19 需要按性别分行，#30 只返回城市，#40 的月份需要包含年份。保留原来的结果集判分规则，通过逐题回放能看到多列、少维度和格式差异。" },
         { "question": "为什么先改指标筛选？", "answer": "校验器只检查入选指标。只开校验时，#4、#25、#29、#34 都没收到「订单量」。修复后从元数据保留显式订单量及其依赖字段，四题的首条 SQL 都带已支付条件。" },
@@ -114,7 +116,7 @@ const projects = [
       },
       {
         "label": "评测：",
-        "text": "同一份 SQLite 样例库和标准 SQL，qwen-plus 复测从 36/40 到 40/40，原正确题无退化。新增 6 道回归题独立计分，全部通过。"
+        "text": "计数修复曾将原题从 36/40 提升到 40/40。品类修复后的新一轮是 39/40，标准 SQL 与判分规则保留。"
       },
       {
         "label": "二次开发：",

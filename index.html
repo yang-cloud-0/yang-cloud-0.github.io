@@ -24,7 +24,7 @@
   setInterval(function(){if(root.dataset.timeLock)return;var s=slot();if(root.dataset.time!==s)root.dataset.time=s;},60000);
 })();
 </script>
-<link rel="stylesheet" href="assets/style.css?v=66">
+<link rel="stylesheet" href="assets/style.css?v=67">
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
@@ -81,13 +81,13 @@
       <div class="stream-grid">
         <article class="stream-card sql-card">
           <span class="stream-label">核心项目 · 问数 Agent</span>
-          <h3>问数同题复测从 36 到 40 题正确</h3>
+          <h3>问数原 40 题本轮答对 39 题</h3>
           <div class="stream-visual sql-scene" aria-hidden="true">
             <div class="scene-row" data-scene-step="0.14"><span>检索字段</span><span>生成 SQL</span><span>核对结果</span></div>
-            <div class="hero-score" data-scene-step="0.31"><span>结果正确</span><strong>40 / 40</strong></div>
+            <div class="hero-score" data-scene-step="0.31"><span>结果正确</span><strong>39 / 40</strong></div>
             <div class="hero-score-track"><span></span></div>
           </div>
-          <p class="stream-line"><span class="stream-copy">用 #24 对照 43 笔订单与 34 位买家，再逐题查看 SQL 和查询结果。</span></p>
+          <p class="stream-line"><span class="stream-copy">单题 #13 的退款率输出单位不同。逐题回放可查看各版本的 SQL 与结果。</span></p>
           <button type="button" class="stream-action" data-demo="nl2sql">打开问数评测</button>
         </article>
         <article class="stream-card agent-card">
@@ -172,7 +172,7 @@
             <div v-for="run in project.comparison" :key="run.label" class="nl-compare-row">
               <span>{{ run.label }}</span><span class="score-track" aria-hidden="true"><i :style="{width: run.correct / 40 * 100 + '%'}"></i></span><b>{{ run.correct }}/40</b>
             </div>
-            <div class="nl-compare-note"><b>剩余错题修复 4/4</b><b>新增错题 0</b><span>独立回归 6/6</span></div>
+            <div class="nl-compare-note"><b>新增错题 #13</b><span>跨品类回归 6/6</span></div>
           </div>
           <div v-else-if="project.id === 'mewcode'" class="metric-preview trace-preview" aria-label="一次工具循环示例：读文件、改代码、跑测试">
             <span class="trace" aria-hidden="true">
@@ -204,10 +204,10 @@
           </div>
           <p v-if="project.insight" class="insight"><b>工程判断</b>{{ project.insight }}</p>
           <div v-if="project.holdout" class="project-holdout">
-            <b>独立新题 {{ project.holdout.score }}</b>
+            <b>品类修复 · {{ project.holdout.score }}</b>
             <p>{{ project.holdout.summary }}</p>
             <div class="card-actions">
-              <button type="button" class="btn" data-demo="nl2sqlHoldout">独立评测回放</button>
+              <button type="button" class="btn" data-demo="nl2sqlHoldout">20 题前后对照</button>
               <a :href="project.holdout.url" target="_blank" rel="noopener">题集与逐题记录</a>
             </div>
           </div>
@@ -502,12 +502,12 @@
   <div class="dbody" id="demoBody"></div>
 </dialog>
 <script src="assets/vendor/vue.global.prod.js" defer></script>
-<script src="assets/projects.js?v=56" defer></script>
+<script src="assets/projects.js?v=57" defer></script>
 <script src="assets/practice.js?v=5" defer></script>
 <script src="assets/bg.js?v=52" defer></script>
 <script src="assets/edge.js?v=53" defer></script>
 <script src="assets/ambient.js?v=46" defer></script>
-<script src="assets/app.js?v=49" defer></script>
+<script src="assets/app.js?v=50" defer></script>
 <script src="assets/activity.js?v=5" defer></script>
 <script src="assets/honors.js?v=6" defer></script>
 </body>
