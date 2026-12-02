@@ -536,9 +536,9 @@ nl2sqlHoldout:{title:'问数 Agent · 原 20 题品类修复对照',render:funct
         (c.cause?'<p class="holdout-note"><b>错因</b> '+esc(c.cause)+'</p>':'')+
         (c.observation?'<p class="holdout-note"><b>观察</b> '+esc(c.observation)+'</p>':'')+
         (c.clarification_answer?'<p class="holdout-note"><b>反问应答</b> '+esc(c.clarification_answer)+'</p>':'')+
-        '<div class="nl-result-label">模型 SQL</div><pre class="code">'+esc(c.sql||'未生成 SQL')+'</pre><div class="nl-result-label">标准 SQL</div><pre class="code">'+esc(c.gold)+'</pre>'+
-        '<div class="res"><div><h5>模型结果</h5><div class="tw">'+(query.err?esc(query.err):table(query))+'</div></div><div><h5>预期结果</h5><div class="tw">'+(gold.err?esc(gold.err):table(gold))+'</div></div></div>'+
-        '<div class="row nl-verdict"><span class="verdict '+(correct?'ok':'bad')+'">'+(query.err||gold.err?'未能复算':correct?'浏览器复算一致':'浏览器复算不同')+'</span><span>归档'+(c.correct?'判对':'判错')+'</span>'+(correct===c.correct?'':'<strong>复算与归档有差异</strong>')+'</div>';
+        '<div class="holdout-results"><div class="res"><div><h5>模型结果</h5><div class="tw">'+(query.err?esc(query.err):table(query))+'</div></div><div><h5>预期结果</h5><div class="tw">'+(gold.err?esc(gold.err):table(gold))+'</div></div></div>'+
+        '<div class="row nl-verdict"><span class="verdict '+(correct?'ok':'bad')+'">'+(query.err||gold.err?'未能复算':correct?'浏览器复算一致':'浏览器复算不同')+'</span><span>归档'+(c.correct?'判对':'判错')+'</span>'+(correct===c.correct?'':'<strong>复算与归档有差异</strong>')+'</div></div>'+
+        '<details class="nl-trace holdout-sql"><summary>查看模型 SQL 与标准 SQL</summary><div class="nl-result-label">模型 SQL</div><pre class="code">'+esc(c.sql||'未生成 SQL')+'</pre><div class="nl-result-label">标准 SQL</div><pre class="code">'+esc(c.gold)+'</pre></details>';
     }
     function filter(){
       var selected=cases.filter(function(c){
@@ -641,7 +641,7 @@ function loadSql(){
   sqlP.catch(function(){sqlP=null;});
   return sqlP;
 }
-function runQ(db,q){try{var r=db.exec(q);if(!r.length)return {cols:[],rows:[]};return {cols:r[0].columns,rows:r[0].values};}catch(e){return {err:e.message};}}
+function runQ(db,q,params){try{var r=db.exec(q,params);if(!r.length)return {cols:[],rows:[]};return {cols:r[0].columns,rows:r[0].values};}catch(e){return {err:e.message};}}
 function sameRows(left,right,orderedColumns){
   function normalize(value){
     var text=String(value===null?'None':value).trim();
@@ -668,59 +668,66 @@ function table(r,precise){
   var rows=r.rows.slice(0,50),more=r.rows.length>50?'<div class="src">共 '+r.rows.length+' 行，只显示前 50 行</div>':'';
   return '<table class="t"><tr>'+r.cols.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr>'+rows.map(function(row){return '<tr>'+row.map(function(v){return '<td>'+esc(typeof v==='number'&&!Number.isInteger(v)?(precise?v:Math.round(v*100)/100):v)+'</td>';}).join('')+'</tr>';}).join('')+'</table>'+more;
 }
-})();
 
-/* ---------- hero aside: looping typewriter ---------- */
+/* ---------- compare two real SQLite queries on the homepage ---------- */
 (function(){
-  var card=document.querySelector('.hero-aside');
-  if(!card)return;
-  var reduceM=matchMedia('(prefers-reduced-motion: reduce)');
-  var items=[];
-  [].slice.call(card.querySelectorAll('li')).forEach(function(li){
-    var b=li.querySelector('b');
-    var head=b?b.outerHTML:'';
-    var full=li.textContent||'';
-    var rest=head?full.slice((b.textContent||'').length):full;
-    li.innerHTML=head+'<span class="tw"><span class="tw-out"></span><i class="tw-caret" aria-hidden="true"></i></span>';
-    items.push({li:li,out:li.querySelector('.tw-out'),text:rest});
-  });
-  if(!items.length)return;
-  function settle(){
-    items.forEach(function(o){o.out.textContent=o.text;o.li.classList.remove('on');});
+  var lab=$('#query-lab');
+  if(!lab)return;
+  var options=$$('[data-category]',lab),active=options[0],sequence=0;
+  var steps=$$('.lab-steps li',lab),results=$$('.lab-result',lab),status=$('.lab-status',lab),rerun=$('.lab-run',lab);
+  var sql="SELECT COUNT(DISTINCT o.user_id) AS 去重用户数,\n       COUNT(o.order_id) AS 订单数\nFROM fact_order o\nJOIN dim_product p ON p.product_id = o.product_id\nWHERE o.status = '已支付' AND p.brand = :brand\n  AND o.order_date >= '2026-07-01'\n  AND o.order_date < '2026-09-01'";
+  var scopedSql=sql+'\n  AND p.category = :category';
+
+  function progress(step){
+    steps.forEach(function(el,index){
+      el.dataset.state=index<step?'done':index===step?'active':'pending';
+      if(index===step)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
+    });
   }
-  if(reduceM.matches){settle();return;}
-  var alive=true,running=false;
-  function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
-  async function loop(){
-    if(running)return;running=true;
-    while(alive){
-      var maxLen=0;
-      items.forEach(function(o){maxLen=Math.max(maxLen,o.text.length);});
-      items.forEach(function(o){o.out.textContent='';o.li.classList.add('on');});
-      for(var s=1;s<=maxLen&&alive;s++){
-        while(document.hidden&&alive)await sleep(320);
-        items.forEach(function(o){
-          if(s<=o.text.length)o.out.textContent=o.text.slice(0,s);
-        });
-        await sleep(20);
-      }
-      items.forEach(function(o){o.li.classList.remove('on');});
-      await sleep(3200);
+  function paint(panel,numbers,total){
+    $$('[data-count]',panel).forEach(function(output,index){output.textContent=String(numbers[index]);});
+    panel.style.setProperty('--order-share',(total?numbers[1]/total*100:0)+'%');
+  }
+  async function execute(animate){
+    var id=++sequence,brand=active.dataset.brand,category=active.dataset.category;
+    options.forEach(function(button){button.setAttribute('aria-pressed',String(button===active));});
+    $('.lab-params',lab).textContent='绑定参数 '+brand+' · '+category+'。仅按品牌时去掉最后一行。';
+    $('.lab-code pre',lab).textContent=scopedSql;
+    lab.dataset.state='running';progress(0);
+    results.forEach(function(panel){paint(panel,['—','—'],0);});
+    status.textContent='正在准备查询…';
+    try{
+      var db=await loadSql();
+      if(animate)await wait(130);
+      if(id!==sequence)return;
+      progress(1);
+      var broad=runQ(db,sql,{':brand':brand});
+      var focused=runQ(db,scopedSql,{':brand':brand,':category':category});
+      if(broad.err||focused.err)throw new Error(broad.err||focused.err);
+      var totals=broad.rows[0],filtered=focused.rows[0];
+      if(animate)await wait(200);
+      if(id!==sequence)return;
+      progress(2);
+      paint(results[0],totals,totals[1]);
+      paint(results[1],filtered,totals[1]);
+      lab.dataset.state='ready';
+      status.textContent=totals[1]===filtered[1]?'当前样例下，两种范围的结果相同。':
+        '只按品牌会多计 '+(totals[0]-filtered[0])+' 位用户、'+(totals[1]-filtered[1])+' 笔订单。';
+      progress(3);
+    }catch(error){
+      if(id!==sequence)return;
+      lab.dataset.state='error';progress(-1);
+      status.textContent='查询加载失败，可选择重新运行。';
     }
-    running=false;
   }
-  var started=false,io=null;
-  if('IntersectionObserver' in window){
-    io=new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(e.isIntersecting&&!started){started=true;io.disconnect();loop();}
-      });
-    },{threshold:.3});
-    io.observe(card);
-  }else{started=true;loop();}
-  if(reduceM.addEventListener)reduceM.addEventListener('change',function(){
-    if(reduceM.matches){alive=false;settle();}
+  options.forEach(function(button){
+    button.disabled=false;
+    button.addEventListener('click',function(){active=button;execute(true);});
   });
+  rerun.disabled=false;
+  rerun.addEventListener('click',function(){execute(true);});
+  execute(false);
+})();
 })();
 
 /* 邮件联系：内嵌浏览器/无邮件客户端时 mailto 点了没反应，改为复制邮箱并给提示 */

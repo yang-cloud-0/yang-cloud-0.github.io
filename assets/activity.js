@@ -6,7 +6,7 @@
     '多智能体研搜（二次开发）', '问数 Agent', '工单平台', 'MewCode 编码 Agent', 'termchat'
   ];
   var GAME_ORDER = ['光绳守夜人', '听雨破墨'];
-  var btn, panel, list, chips, summary, data = null, active = 'all';
+  var btn, navBtn, panel, list, chips, summary, data = null, active = 'all';
 
   function el(tag, attrs, html) {
     var n = document.createElement(tag);
@@ -33,6 +33,11 @@
       '<p class="act-note" id="act-note"></p>';
     document.body.appendChild(btn);
     document.body.appendChild(panel);
+    navBtn = document.getElementById('navActivity');
+    if (navBtn) {
+      navBtn.hidden = false;
+      navBtn.addEventListener('click', function () { toggle(panel.hidden); });
+    }
     list = panel.querySelector('#act-list');
     chips = panel.querySelector('#act-chips');
     summary = panel.querySelector('#act-sum');
@@ -45,6 +50,7 @@
     panel.hidden = !open;
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     btn.classList.toggle('on', open);
+    if (navBtn) navBtn.setAttribute('aria-expanded', String(open));
     if (open) load();
   }
 
