@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>郭朝阳 · AI Agent / AI 全栈开发实习</title>
-<meta name="description" content="郭朝阳的 AI Agent / AI 全栈实习作品集，含智能问数 SQL 复算、深度研搜派单对照、Java 工单并发测试及源码。">
+<title>郭朝阳 · Java 后端 / AI Agent 全栈开发实习</title>
+<meta name="description" content="郭朝阳的 Java 后端 / AI Agent 全栈实习作品集，含智能问数 SQL 复算、深度研搜派单对照、Java 工单并发测试及源码。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="郭朝阳 · AI Agent / AI 全栈开发实习">
+<meta property="og:title" content="郭朝阳 · Java 后端 / AI Agent 全栈开发实习">
 <meta property="og:description" content="智能问数和深度研搜的逐题评测与交互回放，附项目源码及迭代记录。">
 <meta property="og:image" content="https://yang-cloud-0.github.io/assets/img/lr31-01.jpg">
 <link rel="icon" href="assets/img/lr-icon.png">
@@ -24,7 +24,8 @@
   setInterval(function(){if(root.dataset.timeLock)return;var s=slot();if(root.dataset.time!==s)root.dataset.time=s;},60000);
 })();
 </script>
-<link rel="stylesheet" href="assets/style.css?v=70">
+<link rel="stylesheet" href="assets/style.css?v=71">
+<link rel="stylesheet" href="assets/dawn.css?v=2">
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
@@ -42,6 +43,35 @@
 </div></nav>
 
 <header class="hero" id="top">
+  <div class="dawn">
+    <canvas id="landscape" aria-hidden="true"></canvas>
+    <div id="keywords" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="intro">
+        <p class="kicker">宁夏大学　/　计算机技术硕士　/　2028 届</p>
+        <h1>郭朝阳<span class="seal" aria-hidden="true">朝<br>阳</span></h1>
+        <p class="h1sub">Java 后端 <span>×</span> AI Agent 全栈开发</p>
+        <p class="availability"><strong>寻找实习</strong><span>一周内到岗 · 每周 5 天 · 6 个月以上</span></p>
+        <div class="belief">
+          <div class="thought-head">
+            <h2>AI 时代，越来越稀缺的能力</h2>
+            <div class="thought-controls">
+              <button id="previousIdea" aria-label="上一句">‹</button>
+              <span id="ideaCount">01 / 05</span>
+              <button id="nextIdea" aria-label="下一句">›</button>
+              <button id="ideaMotion" aria-label="暂停首屏动效">Ⅱ</button>
+            </div>
+          </div>
+          <a id="ideaLink" href="#edge"><span id="idea">把模糊的问题，变成可验证的答案。</span><span class="go" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="btns">
+          <a class="btn primary" href="#projects">查看核心项目 <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="#query-lab">试运行问数 <span aria-hidden="true">↗</span></a>
+          <a class="btn plain" href="https://github.com/yang-cloud-0" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="wrap hero-grid">
     <div class="honors-strip" aria-labelledby="honors-title">
       <h2 id="honors-title">荣誉与奖项</h2>
@@ -51,47 +81,6 @@
         <li>研一学业奖学金二等（2025 级研一最高可获，年级第 4）</li>
         <li>蓝桥杯研究生组省赛二等奖</li>
       </ul>
-    </div>
-    <div class="intro">
-      <p class="kicker">宁夏大学 · 计算机技术硕士 · 2028 届</p>
-      <h1>郭朝阳</h1>
-      <p class="h1sub">AI Agent 开发实习 <span>/</span> AI 全栈</p>
-      <p class="availability"><strong>寻找实习</strong><span>一周内到岗 · 每周 5 天 · 可实习 6 个月以上</span></p>
-      <p class="intro-stack">Python · LangGraph · FastAPI · Spring Boot / Vue 3</p>
-      <p class="intro-summary">用 Claude Code 和 Codex 协作开发 Agent 应用。我把需求拆成可验收的用例，再用逐题结果定位问题。问数演示可复算 SQL，深度研搜演示可回放助手派单。</p>
-      <div class="btns">
-        <a class="btn primary" href="#query-lab">试运行问数 <span aria-hidden="true">↗</span></a>
-        <a class="btn" href="#route-lab">试播助手派单</a>
-        <a class="btn plain" href="#projects">全部核心项目</a>
-      </div>
-    </div>
-    <div class="query-lab" id="query-lab" aria-labelledby="lab-title">
-      <div class="lab-head">
-        <div><p>问数演示</p><h2 id="lab-title">同一品牌，怎么算对品类</h2></div>
-        <span class="lab-runtime">本地 SQLite</span>
-      </div>
-      <div class="lab-options" role="group" aria-label="选择要查询的商品范围">
-        <button type="button" data-brand="苹果" data-category="手机" aria-pressed="true" disabled>苹果手机</button>
-        <button type="button" data-brand="苹果" data-category="电脑" aria-pressed="false" disabled>苹果电脑</button>
-        <button type="button" data-brand="华为" data-category="手机" aria-pressed="false" disabled>华为手机</button>
-      </div>
-      <p class="lab-period">2026 年 7–8 月 · 已支付订单</p>
-      <ol class="lab-steps" aria-label="执行进度"><li>绑定条件</li><li>执行两条 SQL</li><li>比较结果</li></ol>
-      <div class="lab-comparison">
-        <div class="lab-result" data-scope="brand">
-          <h3>只按品牌</h3><dl><div><dt>去重用户</dt><dd data-count>—</dd></div><div><dt>订单数</dt><dd data-count>—</dd></div></dl>
-        </div>
-        <div class="lab-result" data-scope="category">
-          <h3>按品牌和品类</h3><dl><div><dt>去重用户</dt><dd data-count>—</dd></div><div><dt>订单数</dt><dd data-count>—</dd></div></dl>
-        </div>
-      </div>
-      <p class="lab-status" role="status">准备样例库…</p>
-      <div class="lab-actions">
-        <button type="button" class="lab-run" disabled>重新运行</button>
-        <button type="button" class="lab-replay" data-demo="nl2sqlHoldout">查看真实模型对照 <span aria-hidden="true">↗</span></button>
-      </div>
-      <details class="lab-code"><summary>查看示例 SQL</summary><p class="lab-params"></p><pre></pre></details>
-      <noscript><p>启用 JavaScript 后可在浏览器运行 SQL。</p></noscript>
     </div>
     <div class="hero-stream" id="hero-stream" aria-labelledby="stream-title">
       <div class="hero-stream-head">
@@ -122,7 +111,7 @@
           <a class="stream-action" href="#route-lab">试播助手派单 <span aria-hidden="true">↗</span></a>
         </article>
         <article class="stream-card ticket-card">
-          <span class="stream-label">其他 · Java 后端</span>
+          <span class="stream-label">Java 后端 · 工单平台</span>
           <h3>10 路并发，1 条入库</h3>
           <div class="stream-visual ticket-scene" aria-hidden="true">
             <div class="request-input">
@@ -148,6 +137,41 @@
         </article>
       </div>
     </div>
+    <div class="sql-note">
+      <p class="kicker">互动案例　/　智能问数</p>
+      <h2>“苹果的呢？”</h2>
+      <p>上一句问的是华为手机。换了品牌，手机这个条件还在吗？</p>
+      <p>只看品牌，电脑订单也会算进去。切换商品范围，比较两条 SQL 算出的订单数和去重人数。</p>
+      <a href="#route-lab">下一个案例 · 看助手怎么派单 ↗</a>
+    </div>
+    <div class="query-lab" id="query-lab" aria-labelledby="lab-title">
+      <div class="lab-head">
+        <div><p>问数演示</p><h2 id="lab-title">同一品牌，怎么算对品类</h2></div>
+        <span class="lab-runtime">本地 SQLite</span>
+      </div>
+      <div class="lab-options" role="group" aria-label="选择要查询的商品范围">
+        <button type="button" data-brand="苹果" data-category="手机" aria-pressed="true" disabled>苹果手机</button>
+        <button type="button" data-brand="苹果" data-category="电脑" aria-pressed="false" disabled>苹果电脑</button>
+        <button type="button" data-brand="华为" data-category="手机" aria-pressed="false" disabled>华为手机</button>
+      </div>
+      <p class="lab-period">2026 年 7–8 月 · 已支付订单</p>
+      <ol class="lab-steps" aria-label="执行进度"><li>绑定条件</li><li>执行两条 SQL</li><li>比较结果</li></ol>
+      <div class="lab-comparison">
+        <div class="lab-result" data-scope="brand">
+          <h3>只按品牌</h3><dl><div><dt>去重用户</dt><dd data-count>—</dd></div><div><dt>订单数</dt><dd data-count>—</dd></div></dl>
+        </div>
+        <div class="lab-result" data-scope="category">
+          <h3>按品牌和品类</h3><dl><div><dt>去重用户</dt><dd data-count>—</dd></div><div><dt>订单数</dt><dd data-count>—</dd></div></dl>
+        </div>
+      </div>
+      <p class="lab-status" role="status">准备样例库…</p>
+      <div class="lab-actions">
+        <button type="button" class="lab-run" disabled>重新运行</button>
+        <button type="button" class="lab-replay" data-demo="nl2sqlHoldout">查看真实模型对照 <span aria-hidden="true">↗</span></button>
+      </div>
+      <details class="lab-code"><summary>查看示例 SQL</summary><p class="lab-params"></p><pre></pre></details>
+      <noscript><p>启用 JavaScript 后可在浏览器运行 SQL。</p></noscript>
+    </div>
   </div>
 </header>
 
@@ -155,10 +179,11 @@
 <section id="edge" aria-labelledby="edge-title"><div class="wrap">
   <div class="edge-head">
     <h2 id="edge-title">AI 协作中的<span class="grad">工程判断</span></h2>
-    <p class="sub">代码生成加快以后，仍要说清业务口径、验证结果、定位偏差，并交代改动的影响。下面每项都有可以打开核对的案例。</p>
+    <p class="sub">我喜欢把模糊的问题问具体，把 AI 给出的答案放回数据里核对。遇到回退，我也会把失败的那一题留下来。</p>
   </div>
   <div class="edge-grid">
     <div class="edge-evidence">
+      <div class="edge-terminal-bar"><span><i aria-hidden="true">● ● ●</i> ability.md</span><span>文字回放 · <b id="edge-rate">—</b> tok/s</span></div>
       <div class="edge-evidence-body" id="edge-stream" aria-live="polite"></div>
     </div>
     <ol class="edge-flow" id="edge-flow" aria-label="AI 协作开发流程，点击每一步查看对应证据">
@@ -531,7 +556,7 @@
 
 <section id="contact"><div class="wrap">
   <div class="contact-box">
-    <div><h2>联系</h2><p>AI Agent 开发实习 · AI 全栈开发实习</p></div>
+    <div><h2>联系</h2><p>Java 后端实习 · AI Agent 全栈开发实习</p></div>
     <div class="btns">
       <a class="btn primary" href="mailto:13013806823@163.com">13013806823@163.com</a>
       <a class="btn" href="https://github.com/yang-cloud-0" target="_blank" rel="noopener">GitHub · yang-cloud-0</a>
@@ -568,11 +593,12 @@
 <script src="assets/vendor/vue.global.prod.js" defer></script>
 <script src="assets/projects.js?v=60" defer></script>
 <script src="assets/practice.js?v=5" defer></script>
-<script src="assets/bg.js?v=52" defer></script>
-<script src="assets/edge.js?v=55" defer></script>
+<script src="assets/bg.js?v=53" defer></script>
+<script src="assets/edge.js?v=56" defer></script>
 <script src="assets/ambient.js?v=46" defer></script>
-<script src="assets/app.js?v=52" defer></script>
+<script src="assets/app.js?v=53" defer></script>
 <script src="assets/activity.js?v=6" defer></script>
 <script src="assets/honors.js?v=6" defer></script>
+<script src="assets/dawn.js?v=2" defer></script>
 </body>
 </html>

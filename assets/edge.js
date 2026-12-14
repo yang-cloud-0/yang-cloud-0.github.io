@@ -51,6 +51,8 @@
   }
   function showCase(index) {
     clearInterval(streamTimer);
+    var rate = $('#edge-rate');
+    rate.textContent = '—';
     selected = index;
     var item = items[index];
     flow.forEach(function (b, i) {
@@ -75,11 +77,18 @@
       output.setAttribute('aria-hidden', 'true');
       paragraph.append(output);
       paragraph.classList.add('typing');
-      var cursor = 0;
+      // 回放以英文词或单个字符为显示单位，计速仅反映浏览器播放。
+      var tokens = item.text.match(/[A-Za-z0-9_]+|[\s\S]/gu) || [];
+      var cursor = 0, started = performance.now(), lastUpdate = started;
       streamTimer = setInterval(function () {
-        cursor += 2;
-        output.textContent = item.text.slice(0, cursor);
-        if (cursor >= item.text.length) {
+        cursor = Math.min(tokens.length, cursor + 1);
+        output.textContent = tokens.slice(0, cursor).join('');
+        var now = performance.now();
+        if (now - lastUpdate >= 200 || cursor === tokens.length) {
+          rate.textContent = String(Math.round(cursor * 1000 / (now - started)));
+          lastUpdate = now;
+        }
+        if (cursor === tokens.length) {
           clearInterval(streamTimer);
           paragraph.classList.remove('typing');
           output.remove();

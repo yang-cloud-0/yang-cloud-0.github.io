@@ -756,6 +756,10 @@ main section > .wrap > h2::after, main .section-head h2::after { content: ""; po
   box-shadow: 0 20px 46px #10262e24;
 }
 .edge-case { animation: evidence-in .32s ease-out both }
+.edge-evidence { grid-template-rows: auto 1fr; row-gap: 14px }
+.edge-terminal-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; align-items: center; padding-bottom: 9px; border-bottom: 1px solid #ffffff28; color: #c2d9cf; font: 12px var(--mono) }
+.edge-terminal-bar i { font-style: normal; background: linear-gradient(90deg,#ff8984 30%,#ffd070 35% 64%,#6de0ae 70%); color: transparent; background-clip: text }
+.edge-terminal-bar b { color: #8de6cf; font-variant-numeric: tabular-nums }
 .edge-stream-text { display: grid }
 .edge-stream-text > span { grid-area: 1 / 1 }
 .edge-stream-text.typing .edge-stream-source { opacity: 0 }
