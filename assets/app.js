@@ -8,8 +8,25 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function wait(ms){return new Promise(function(r){setTimeout(r,reduce?0:ms);});}
 var GH='https://github.com/yang-cloud-0/';
 
-/* ---------- theme ---------- */
-var root=document.documentElement, themeBtn=$('#themeBtn');
+/* ---------- theme & motion ---------- */
+var root=document.documentElement, themeBtn=$('#themeBtn'), motionBtn=$('#motionBtn');
+function motionOff(){return root.dataset.motion==='off';}
+window.portfolioMotion={isOff:motionOff};
+function syncMotionBtn(){
+  if(!motionBtn)return;
+  var on=!motionOff();
+  motionBtn.setAttribute('aria-pressed',String(on));
+  motionBtn.textContent=on?'动效':'已停';
+}
+if(motionBtn){
+  motionBtn.addEventListener('click',function(){
+    root.dataset.motion=motionOff()?'on':'off';
+    try{localStorage.setItem('portfolio-motion',root.dataset.motion);}catch(e){}
+    syncMotionBtn();
+    window.dispatchEvent(new CustomEvent('portfolio-motion-change',{detail:{off:motionOff()}}));
+  });
+  syncMotionBtn();
+}
 var systemTheme=matchMedia('(prefers-color-scheme: dark)');
 var themeOverride;
 try{
@@ -35,7 +52,6 @@ updateThemeButton();
 /* ---------- hero project highlights ---------- */
 (function(){
   var host=$('#hero-stream'), toggle=$('#stream-toggle');
-  var motion=matchMedia('(prefers-reduced-motion: reduce)');
   var cards=$$('.stream-card',host).map(function(card){
     var copy=$('.stream-copy',card);
     var output=el('span',{class:'stream-output','aria-hidden':'true'});
@@ -53,18 +69,19 @@ updateThemeButton();
 
   function render(){
     clearTimeout(timer);
+    var off=root.dataset.motion==='off';
     var finished=shown>=length;
-    var playing=started&&!finished&&!paused&&!motion.matches&&!document.hidden;
-    toggle.hidden=motion.matches;
+    var playing=started&&!finished&&!paused&&!off&&!document.hidden;
+    toggle.hidden=off;
     toggle.textContent=finished?'重播':paused?'继续':'暂停';
     toggle.setAttribute('aria-label',toggle.textContent+'项目亮点');
-    var progress=motion.matches?1:Math.min(1,shown/length);
+    var progress=off?1:Math.min(1,shown/length);
     cards.forEach(function(item){
       item.card.style.setProperty('--scene-progress',progress);
       item.milestones.forEach(function(milestone){
         milestone.node.classList.toggle('is-pending',progress<milestone.at);
       });
-      if(motion.matches||shown>=item.text.length){
+      if(off||shown>=item.text.length){
         delete item.card.dataset.typing;
         item.output.textContent='';
         return;
@@ -83,7 +100,7 @@ updateThemeButton();
     render();
   });
   document.addEventListener('visibilitychange',render);
-  motion.addEventListener('change',render);
+  window.addEventListener('portfolio-motion-change',function(){if(!motionOff()&&shown>=length)shown=START;render();});
   // 滚动到「项目亮点」进入视口后才开始流式输出，避免用户在下方时才打完
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(entries){

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var root = document.documentElement;
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function motionOff() { return root.dataset.motion === 'off'; }
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -259,7 +259,11 @@
   } catch (e) {}
 
   /* ---------------- 画布特效 ---------------- */
-  if (!reduce) fx = makeFx();
+  if (!motionOff()) fx = makeFx();
+  window.addEventListener('portfolio-motion-change', function (e) {
+    if (e.detail && e.detail.off) { if (fx && fx.stop) fx.stop(); }
+    else { if (!fx) fx = makeFx(); if (fx && fx.rebuild) fx.rebuild(); }
+  });
   refresh(true);
   var YC = { lat: 38.49, lon: 106.23, city: '银川' };
   function getJSON(u) { return fetch(u, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }

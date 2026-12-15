@@ -1,10 +1,10 @@
 /* AI 协作案例、实机录屏和滚动显现 */
 (function () {
   'use strict';
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasIO = 'IntersectionObserver' in window;
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function isOff() { return document.documentElement.dataset.motion === 'off'; }
 
   var items = [
     {
@@ -72,7 +72,7 @@
     paragraph.append(source);
     content.append(node('h3', null, item.title), paragraph, node('p', 'edge-proof', item.proof), action);
     evidence.replaceChildren(content);
-    if (!reduce && evidence.getBoundingClientRect().top < innerHeight) {
+    if (!isOff() && evidence.getBoundingClientRect().top < innerHeight) {
       var output = node('span', 'edge-stream-output', '');
       output.setAttribute('aria-hidden', 'true');
       paragraph.append(output);
@@ -99,7 +99,7 @@
   if (evidence) {
     flow.forEach(function (b) { b.addEventListener('click', function () { showCase(+b.dataset.step); }); });
     showCase(0);
-    if (!reduce && hasIO && evidence.getBoundingClientRect().top >= innerHeight) {
+    if (!isOff() && hasIO && evidence.getBoundingClientRect().top >= innerHeight) {
       var firstView = new IntersectionObserver(function (entries) {
         if (entries[0].isIntersecting) { firstView.disconnect(); showCase(selected); }
       });
@@ -118,7 +118,7 @@
     var pauseV = function () { v.pause(); if (pb) pb.classList.toggle('hide', false); };
     if (pb) pb.addEventListener('click', function () { if (v.paused) playV(); else pauseV(); });
     v.addEventListener('click', function () { if (!v.paused) pauseV(); });
-    if (!reduce && hasIO) {
+    if (!isOff() && hasIO) {
       new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) playV(); else if (!v.paused) pauseV(); });
       }, { threshold: 0.4 }).observe(v);
@@ -139,7 +139,7 @@
   });
 
   /* 滚动显现 */
-  if (!reduce && hasIO) {
+  if (!isOff() && hasIO) {
     var els = $$('main section .section-head, .edge-head, .edge-grid, .practice-card, .project-card, .game, .edu, .skill, .contact-box');
     els.forEach(function (el) { el.classList.add('rv'); });
     var ob = new IntersectionObserver(function (es) {

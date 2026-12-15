@@ -6,33 +6,34 @@
  */
 (function () {
   'use strict';
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  var root = document.documentElement;
   var canvas = document.getElementById('bgfx');
-  if (!canvas || !canvas.getContext || reduce.matches) return;
+  if (!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext('2d');
   var dpr = Math.min(2, window.devicePixelRatio || 1);
   var W = 0, H = 0, pts = [], rain = [], ripples = [];
   var mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999, active: false };
   var lastDraw = 0, raf = 0, scrollY = 0, streaks = [], nextStreak = 0, lastMove = 0;
-  var root = document.documentElement;
 
   /* 文字雨文案：全部来自页面里真实的项目与做法 */
   var WORDS = [
-    'Spring Boot 启动', 'MyBatis 映射 SQL', 'MySQL 联合索引', 'EXPLAIN 命中索引', 'Redis SETNX 去重',
-    'JWT 鉴权链路', '状态机 CAS 更新', '唯一索引兜底', 'PageHelper 分页', 'Vue 3 组件渲染',
-    'axios 统一返回码', 'FastAPI 接口', 'SSE 流式返回', '大模型生成 SQL', '只读账号执行',
-    '单条 SELECT 放行', 'LIMIT 100 截断', '40 题回归评测', '逐题复算 SQL', '10 线程 1 条入库',
-    '请求 ID 幂等', 'RabbitMQ 超时升级', 'Docker Compose 起服务', 'Nginx 反向代理', '日志表可追溯',
-    '接口按角色校验', 'Redisson 分布式锁', '@Version 乐观锁', '32 个测试用例', 'ReAct 工具循环',
-    'tool_call 解析执行', 'OpenAI / Anthropic 流式', '3 类事件统一', 'Claude Code 协作', 'Codex 辅助排障',
-    'TapTap 测试上线', 'Lua 游戏逻辑', 'README 启动说明', '16 个断言', 'git diff 逐行审',
-    'Cocos Creator 3.8', '机器人整局回归', '影子竞速排位', 'Element Plus 表单', 'Pinia 状态管理',
+    'Java 反射 / 注解', 'LinkedHashMap 保序', 'ThreadPoolExecutor', 'Spring AOP 代理', '@Transactional 回滚',
+    'TCP / HTTP / SSE', 'MCP 工具协议', 'LangGraph 状态图', 'Spring Boot 启动', 'MyBatis 映射 SQL',
+    'MySQL 联合索引', 'EXPLAIN 命中索引', 'Redis SETNX 去重', 'JWT 鉴权链路', '状态机 CAS 更新',
+    '唯一索引兜底', 'PageHelper 分页', 'Vue 3 组件渲染', 'axios 统一返回码', 'FastAPI 接口',
+    'SSE 流式返回', '大模型生成 SQL', '只读账号执行', '单条 SELECT 放行', 'LIMIT 100 截断',
+    '40 题回归评测', '逐题复算 SQL', '10 线程 1 条入库', '请求 ID 幂等', 'RabbitMQ 超时升级',
+    'Docker Compose 起服务', 'Nginx 反向代理', '日志表可追溯', '接口按角色校验', 'Redisson 分布式锁',
+    '@Version 乐观锁', '32 个测试用例', 'ReAct 工具循环', 'tool_call 解析执行', 'OpenAI / Anthropic 流式',
+    '3 类事件统一', 'Claude Code 协作', 'Codex 辅助排障', 'TapTap 测试上线', 'Lua 游戏逻辑',
+    'README 启动说明', '16 个断言', 'git diff 逐行审', 'Cocos Creator 3.8', '机器人整局回归',
     '检索字段与指标口径', 'SQL 结果逐题比对', '超时自动升级', '非法状态跳转拒绝', '4 坐席抢 1 单',
-    '工具结果回到上下文', 'text / tool / done 事件', 'GitHub Pages 部署', 'WebAudio 合成雨声',
-    'Canvas 绘制背景', '先写验收标准', 'Prompt 只给只读权限', 'AI 改动先看 diff', '回归测试再合并'
+    '工具结果回到上下文', 'text / tool / done 事件', '先写验收标准', 'Prompt 只给只读权限', '回归测试再合并'
   ];
-  var ABIL = ['需求拆成验收条目', '审读 AI 生成的代码', '用测试证明可用', '端到端交付上线', '验证 Agent 工具循环',
-    '统一流式事件', '评测驱动迭代', 'README 可交接', '定位到表和接口', '并发一致性兜底', 'AI 负责快，我负责对'];
+  var ABIL = [
+    '定义可验收问题', '划定模型权限边界', '沿调用链定位根因', '独立反例验证', '计算成本与取舍', '对交付结果担责',
+    '需求拆成验收条目', '审读 AI 生成的代码', '用测试证明可用', '端到端交付上线', '评测驱动迭代', 'AI 负责快，我负责对'
+  ];
   /* 点击出现的短语：前 6 条按重点顺序，之后打乱轮换，一轮内不重复 */
   var KEY_CLICK = ['AI 负责快，我负责对', '32 个测试用例全部通过', '问数原题本轮 39 / 40', '10 个并发只入库 1 条', '两款游戏已上线可玩', '回放 ReAct 工具循环'];
   var MORE_CLICK = ['需求先拆成验收条目', '逐行审读 AI 的 diff', 'Redisson 锁 + @Version 兜底', '超时工单自动升级', '非法状态跳转被拒绝',
@@ -836,7 +837,7 @@
     var FONT = mob ? '500 11px ui-monospace, Consolas, monospace' : '500 13.5px ui-monospace, "Cascadia Code", Consolas, monospace';
     var FONTB = mob ? '700 12px "PingFang SC", "Microsoft YaHei", sans-serif' : '700 15px "PingFang SC", "Microsoft YaHei", sans-serif';
     ctx.textBaseline = 'top'; ctx.textAlign = 'left';
-    var offset = scrollY * 0.04, baseA = (dk ? 0.3 : (gk === 'night' ? 0.3 : 0.27)) * (mob ? 0.55 : 1), cand = [];
+    var offset = scrollY * 0.04, baseA = (dk ? 0.40 : (gk === 'night' ? 0.39 : 0.37)) * (mob ? 0.62 : 1), cand = [];
     for (var c = 0; c < rain.length; c++) {
       var col = rain[c];
       for (var q = 0; q < col.items.length; q++) {
@@ -887,12 +888,16 @@
   var lastTime = timeKey(), lastTheme = root.dataset.theme || '';
   function loop(now) {
     raf = requestAnimationFrame(loop);
-    if (document.hidden) return;
+    if (document.hidden || root.dataset.motion === 'off') return;
     if (timeKey() !== lastTime || (root.dataset.theme || '') !== lastTheme) { lastTime = timeKey(); lastTheme = root.dataset.theme || ''; buildRain(); }
     if (now - lastDraw < 33) return;
     lastDraw = now;
     draw(now);
   }
+  window.addEventListener('portfolio-motion-change', function (e) {
+    if (e.detail && e.detail.off) { ctx.clearRect(0, 0, W, H); }
+    else { draw(performance.now()); }
+  });
 
   window.addEventListener('resize', resize, { passive: true });
   window.addEventListener('scroll', function () { scrollY = window.scrollY || 0; }, { passive: true });

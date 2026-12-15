@@ -93,6 +93,12 @@ nav .wrap { display: flex; align-items: center; min-height: 66px; gap: 18px }
 nav .links { display: flex; flex: 1 1 auto; justify-content: space-evenly; gap: 5px; font-size: 14px }
 nav .links a { padding: 7px 11px; border-radius: 9px; color: var(--ink-2); text-decoration: none; white-space: nowrap }
 nav .links a:hover, nav .links a[aria-current] { background: var(--accent-soft); color: var(--accent) }
+.nav-tools { display: flex; align-items: center; gap: 6px; flex: none }
+#motionBtn {
+  height: 44px; padding: 0 11px; font-size: 12.5px; font-weight: 700;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink-2); cursor: pointer;
+}
+#motionBtn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent) }
 #themeBtn { width: 44px; height: 44px; flex: none; padding: 0; font-size: 19px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); cursor: pointer }
 
 .hero { padding: 46px 0 0; scroll-margin-top: 76px }
@@ -946,11 +952,13 @@ html[data-weather="storm"] .amb-ico { background: linear-gradient(135deg, #76609
   nav .links a { padding: 6px 8px }
 }
 @media (max-width: 760px) {
-  nav .wrap { min-height: 0; flex-wrap: wrap; gap: 0; padding-top: 7px; position: relative; padding-right: 52px }
-  #themeBtn { position: absolute; right: 0; top: 7px; width: 42px; height: 36px }
+  nav .wrap { min-height: 0; flex-wrap: wrap; gap: 0; padding-top: 7px; position: relative; padding-right: 112px }
+  .nav-tools { position: absolute; right: 0; top: 7px; gap: 5px }
+  #motionBtn { height: 36px; padding: 0 8px; font-size: 12px; border-radius: 9px }
+  #themeBtn { position: static; width: 42px; height: 36px; border-radius: 9px }
   nav .links {
-    order: 3; flex: 0 0 calc(100% + 52px); justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain;
-    scrollbar-width: none; -webkit-overflow-scrolling: touch; gap: 2px; margin: 4px -52px 6px 0;
+    order: 3; flex: 0 0 calc(100% + 112px); justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; gap: 2px; margin: 4px -112px 6px 0;
     -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
             mask-image: linear-gradient(90deg, #000 88%, transparent);
   }
@@ -1220,4 +1228,109 @@ html[data-weather="fog"] .amb-precip { opacity: .9; inset: 36% 0 0; background: 
 .skills-4 .skill { border-top: 3px solid var(--c1, #1d7a55) }
 .skills-4 .skill:nth-child(2) { border-top-color: #7a5cc0 } .skills-4 .skill:nth-child(3) { border-top-color: #2f6fae } .skills-4 .skill:nth-child(4) { border-top-color: #c98a2c }
 @media (max-width: 720px) { .skills.skills-4 { grid-template-columns: minmax(0, 1fr) } }
+/* 首屏流式宣言卡 (.belief-console) */
+.intro {
+  padding: clamp(16px, 2vw, 22px);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--paper) 72%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+}
+.honors-strip {
+  padding: 10px 16px;
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--paper) 74%, transparent);
+  backdrop-filter: blur(10px);
+}
+.belief-console {
+  margin-top: 16px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--c1) 30%, var(--line));
+  background: var(--term);
+  color: var(--term-ink);
+  background-image: radial-gradient(ellipse at 92% 0%, color-mix(in srgb, var(--c1) 24%, transparent), transparent 62%);
+  box-shadow: 0 18px 40px rgba(14, 30, 24, .18);
+  overflow: hidden;
+}
+.belief-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 9px 14px;
+  border-bottom: 1px solid #ffffff1c;
+  font: 12px/1.4 var(--mono);
+  color: #bfd6cc;
+}
+.belief-title { display: inline-flex; align-items: center; gap: 8px; margin-right: auto; font-weight: 700; color: #e2f3eb }
+.belief-title i {
+  font-style: normal;
+  background: linear-gradient(90deg, #ff8984 30%, #ffd070 35% 64%, #6de0ae 70%);
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.belief-meta { display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums }
+.belief-rate { padding: 2px 7px; border-radius: 999px; background: #ffffff14; color: #8be6be; font-size: 11px }
+.belief-count { color: #9eb6ac }
+.belief-controls { display: inline-flex; gap: 3px }
+.belief-controls button {
+  display: grid; place-items: center; min-width: 28px; height: 28px; padding: 0;
+  border: 1px solid #ffffff22; border-radius: 7px; background: #ffffff0a; color: #e8f5ee;
+  font: 15px/1 system-ui, sans-serif; cursor: pointer; transition: background .18s, border-color .18s;
+}
+.belief-controls button:hover { background: #ffffff1f; border-color: #8be6be }
+#ideaMotion { font-size: 11.5px }
+.belief-body { padding: 14px 16px 10px }
+.belief-tag {
+  display: inline-block; margin-bottom: 6px; padding: 2px 8px; border-radius: 6px;
+  background: #8be6be1c; color: #8be6be; font: 700 11.5px/1.4 var(--mono); letter-spacing: .04em;
+}
+.belief-line {
+  margin: 0; min-height: 1.55em;
+  font-size: clamp(19px, 1.8vw, 24px); line-height: 1.45; font-weight: 760; color: #f6fbf8;
+}
+.belief-console.typing #idea::after {
+  content: ""; display: inline-block; width: 7px; height: 1em; margin-left: 3px;
+  background: #8be6be; vertical-align: -.12em; animation: blink-cur .8s steps(2, start) infinite;
+}
+@keyframes blink-cur { to { opacity: 0 } }
+.belief-sub { margin: 5px 0 0; font-size: 13px; line-height: 1.55; color: #b7ccc2 }
+.belief-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 8px 16px 12px;
+}
+.belief-dots { display: flex; gap: 6px; align-items: center }
+.belief-dot {
+  width: 20px; height: 5px; padding: 0; border: 0; border-radius: 999px;
+  background: #ffffff28; cursor: pointer; transition: width .22s, background .22s;
+}
+.belief-dot[aria-current="true"] { width: 32px; background: #8be6be }
+.belief-link {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 8px;
+  border: 1px solid #8be6be4d; background: #8be6be18; color: #9df0ca;
+  font-size: 12.5px; font-weight: 700; text-decoration: none; white-space: nowrap;
+  transition: background .18s, border-color .18s;
+}
+.belief-link:hover { background: #8be6be30; border-color: #8be6be }
+
+@media (max-width: 980px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); row-gap: 20px }
+  .query-lab { grid-column: 1 }
+}
+@media (max-width: 620px) {
+  .hero { padding-top: 20px }
+  .honors-strip { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 10px 12px }
+  .belief-bar { padding: 8px 11px }
+  .belief-rate { display: none }
+  .belief-body { padding: 12px 12px 8px }
+  .belief-foot { padding: 6px 12px 10px }
+  .stream-grid { grid-template-columns: minmax(0, 1fr) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .belief-console.typing #idea::after { animation: none }
+  .belief-dot { transition: none }
+}
+
 @media (max-width: 560px) { .trace-preview { width: min(100%, 250px) } }
